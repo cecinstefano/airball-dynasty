@@ -1,0 +1,1522 @@
+{
+  "week": 5,
+  "dates": "16 a 22 de novembro de 2026",
+  "published": "23 NOV 2026",
+  "updatedAt": "2026-11-23T04:57:52.248Z",
+  "standingsStatus": "provisional",
+  "standingsOrder": "Vitórias e pontos acumulados; desempate editorial, não classificação oficial ESPN.",
+  "standings": [
+    {
+      "teamId": "16",
+      "name": "Revolution francaise",
+      "wins": 5,
+      "losses": 0,
+      "pointsFor": 6126,
+      "pointsAgainst": 5437,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Canalhas do Bem",
+          "score": 1018.5,
+          "against": 952,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "PATOLA BASKA",
+          "score": 1181,
+          "against": 1132,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Chugabum Ironclads",
+          "score": 1239.5,
+          "against": 1229,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Pistons de Pira",
+          "score": 1395.5,
+          "against": 1119.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Nortz",
+          "score": 1291.5,
+          "against": 1004.5,
+          "win": true
+        }
+      ],
+      "position": 1
+    },
+    {
+      "teamId": "3",
+      "name": "Fi du Jequisom",
+      "wins": 4,
+      "losses": 1,
+      "pointsFor": 5734,
+      "pointsAgainst": 5299.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Instituto Popovich",
+          "score": 978,
+          "against": 851,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Paysandu Lobo's",
+          "score": 1447,
+          "against": 1143,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Warlock Jamaicans",
+          "score": 1092.5,
+          "against": 943.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 957.5,
+          "against": 1121,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Canalhas do Bem",
+          "score": 1259,
+          "against": 1241,
+          "win": true
+        }
+      ],
+      "position": 2
+    },
+    {
+      "teamId": "7",
+      "name": "Canalhas do Bem",
+      "wins": 3,
+      "losses": 2,
+      "pointsFor": 5946.5,
+      "pointsAgainst": 5508,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Revolution francaise",
+          "score": 952,
+          "against": 1018.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Ghost of goat",
+          "score": 1251.5,
+          "against": 1123.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Team Djalma Jr",
+          "score": 1189.5,
+          "against": 908,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Charlotte DunkLipe",
+          "score": 1312.5,
+          "against": 1199,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Fi du Jequisom",
+          "score": 1241,
+          "against": 1259,
+          "win": false
+        }
+      ],
+      "position": 3
+    },
+    {
+      "teamId": "4",
+      "name": "Acre Dinosaurs",
+      "wins": 3,
+      "losses": 2,
+      "pointsFor": 5714,
+      "pointsAgainst": 5292.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1001,
+          "against": 956.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Instituto Popovich",
+          "score": 1221.5,
+          "against": 1013.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Paysandu Lobo's",
+          "score": 1203.5,
+          "against": 1215.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Warlock Jamaicans",
+          "score": 1165,
+          "against": 1169,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 1123,
+          "against": 938,
+          "win": true
+        }
+      ],
+      "position": 4
+    },
+    {
+      "teamId": "14",
+      "name": "Chugabum Ironclads",
+      "wins": 3,
+      "losses": 2,
+      "pointsFor": 5658,
+      "pointsAgainst": 5193.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Pistons de Pira",
+          "score": 797.5,
+          "against": 717.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Nortz",
+          "score": 920,
+          "against": 1063.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Revolution francaise",
+          "score": 1229,
+          "against": 1239.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Ghost of goat",
+          "score": 1257,
+          "against": 1240.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Team Djalma Jr",
+          "score": 1454.5,
+          "against": 932.5,
+          "win": true
+        }
+      ],
+      "position": 5
+    },
+    {
+      "teamId": "10",
+      "name": "Charlotte DunkLipe",
+      "wins": 3,
+      "losses": 2,
+      "pointsFor": 5445.5,
+      "pointsAgainst": 5299,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Paysandu Lobo's",
+          "score": 976,
+          "against": 930.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Warlock Jamaicans",
+          "score": 955.5,
+          "against": 1158.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 1222,
+          "against": 1003.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Canalhas do Bem",
+          "score": 1199,
+          "against": 1312.5,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "PATOLA BASKA",
+          "score": 1093,
+          "against": 894,
+          "win": true
+        }
+      ],
+      "position": 6
+    },
+    {
+      "teamId": "17",
+      "name": "Nortz",
+      "wins": 3,
+      "losses": 2,
+      "pointsFor": 5252,
+      "pointsAgainst": 4995.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "PATOLA BASKA",
+          "score": 995.5,
+          "against": 1045,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Chugabum Ironclads",
+          "score": 1063.5,
+          "against": 920,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Pistons de Pira",
+          "score": 1057,
+          "against": 795,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1131.5,
+          "against": 944,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Revolution francaise",
+          "score": 1004.5,
+          "against": 1291.5,
+          "win": false
+        }
+      ],
+      "position": 7
+    },
+    {
+      "teamId": "6",
+      "name": "PATOLA BASKA",
+      "wins": 3,
+      "losses": 2,
+      "pointsFor": 5232.5,
+      "pointsAgainst": 5346.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Nortz",
+          "score": 1045,
+          "against": 995.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Revolution francaise",
+          "score": 1132,
+          "against": 1181,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Ghost of goat",
+          "score": 1058.5,
+          "against": 1032,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Team Djalma Jr",
+          "score": 1103,
+          "against": 1045,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Charlotte DunkLipe",
+          "score": 894,
+          "against": 1093,
+          "win": false
+        }
+      ],
+      "position": 8
+    },
+    {
+      "teamId": "9",
+      "name": "Paysandu Lobo's",
+      "wins": 2,
+      "losses": 3,
+      "pointsFor": 5825,
+      "pointsAgainst": 5939,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Charlotte DunkLipe",
+          "score": 930.5,
+          "against": 976,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Fi du Jequisom",
+          "score": 1143,
+          "against": 1447,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Acre Dinosaurs",
+          "score": 1215.5,
+          "against": 1203.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Instituto Popovich",
+          "score": 1355,
+          "against": 1126.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1181,
+          "against": 1186,
+          "win": false
+        }
+      ],
+      "position": 9
+    },
+    {
+      "teamId": "13",
+      "name": "Warlock Jamaicans",
+      "wins": 2,
+      "losses": 3,
+      "pointsFor": 5398.5,
+      "pointsAgainst": 5480,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Team Djalma Jr",
+          "score": 871,
+          "against": 974.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Charlotte DunkLipe",
+          "score": 1158.5,
+          "against": 955.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Fi du Jequisom",
+          "score": 943.5,
+          "against": 1092.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Acre Dinosaurs",
+          "score": 1169,
+          "against": 1165,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Instituto Popovich",
+          "score": 1256.5,
+          "against": 1292.5,
+          "win": false
+        }
+      ],
+      "position": 10
+    },
+    {
+      "teamId": "5",
+      "name": "Instituto Popovich",
+      "wins": 2,
+      "losses": 3,
+      "pointsFor": 5389,
+      "pointsAgainst": 5882.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Fi du Jequisom",
+          "score": 851,
+          "against": 978,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Acre Dinosaurs",
+          "score": 1013.5,
+          "against": 1221.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1105.5,
+          "against": 1071.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Paysandu Lobo's",
+          "score": 1126.5,
+          "against": 1355,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Warlock Jamaicans",
+          "score": 1292.5,
+          "against": 1256.5,
+          "win": true
+        }
+      ],
+      "position": 11
+    },
+    {
+      "teamId": "18",
+      "name": "Team Djalma Jr",
+      "wins": 2,
+      "losses": 3,
+      "pointsFor": 4879.5,
+      "pointsAgainst": 5586.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Warlock Jamaicans",
+          "score": 974.5,
+          "against": 871,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 1019.5,
+          "against": 968.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Canalhas do Bem",
+          "score": 908,
+          "against": 1189.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "PATOLA BASKA",
+          "score": 1045,
+          "against": 1103,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Chugabum Ironclads",
+          "score": 932.5,
+          "against": 1454.5,
+          "win": false
+        }
+      ],
+      "position": 12
+    },
+    {
+      "teamId": "15",
+      "name": "Pistons de Pira",
+      "wins": 2,
+      "losses": 3,
+      "pointsFor": 4690.5,
+      "pointsAgainst": 5238,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Chugabum Ironclads",
+          "score": 717.5,
+          "against": 797.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 923,
+          "against": 888.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Nortz",
+          "score": 795,
+          "against": 1057,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Revolution francaise",
+          "score": 1119.5,
+          "against": 1395.5,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Ghost of goat",
+          "score": 1135.5,
+          "against": 1099.5,
+          "win": true
+        }
+      ],
+      "position": 13
+    },
+    {
+      "teamId": "2",
+      "name": "Ghost of goat",
+      "wins": 1,
+      "losses": 4,
+      "pointsFor": 5438,
+      "pointsAgainst": 5535.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 942.5,
+          "against": 833,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Canalhas do Bem",
+          "score": 1123.5,
+          "against": 1251.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "PATOLA BASKA",
+          "score": 1032,
+          "against": 1058.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Chugabum Ironclads",
+          "score": 1240.5,
+          "against": 1257,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Pistons de Pira",
+          "score": 1099.5,
+          "against": 1135.5,
+          "win": false
+        }
+      ],
+      "position": 14
+    },
+    {
+      "teamId": "1",
+      "name": "Stéfano's SuperSonics",
+      "wins": 1,
+      "losses": 4,
+      "pointsFor": 5046.5,
+      "pointsAgainst": 5342,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Acre Dinosaurs",
+          "score": 956.5,
+          "against": 1001,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Pistons de Pira",
+          "score": 888.5,
+          "against": 923,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Instituto Popovich",
+          "score": 1071.5,
+          "against": 1105.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Nortz",
+          "score": 944,
+          "against": 1131.5,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Paysandu Lobo's",
+          "score": 1186,
+          "against": 1181,
+          "win": true
+        }
+      ],
+      "position": 15
+    },
+    {
+      "teamId": "12",
+      "name": "Red Hot Blazer Peppers",
+      "wins": 1,
+      "losses": 4,
+      "pointsFor": 4864,
+      "pointsAgainst": 5264.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Ghost of goat",
+          "score": 833,
+          "against": 942.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Team Djalma Jr",
+          "score": 968.5,
+          "against": 1019.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Charlotte DunkLipe",
+          "score": 1003.5,
+          "against": 1222,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Fi du Jequisom",
+          "score": 1121,
+          "against": 957.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Acre Dinosaurs",
+          "score": 938,
+          "against": 1123,
+          "win": false
+        }
+      ],
+      "position": 16
+    }
+  ],
+  "matches": [
+    {
+      "id": "33",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "7",
+        "name": "Canalhas do Bem",
+        "score": 1241
+      },
+      "away": {
+        "teamId": "3",
+        "name": "Fi du Jequisom",
+        "score": 1259
+      },
+      "status": "IN_PROGRESS",
+      "margin": 18
+    },
+    {
+      "id": "34",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "12",
+        "name": "Red Hot Blazer Peppers",
+        "score": 938
+      },
+      "away": {
+        "teamId": "4",
+        "name": "Acre Dinosaurs",
+        "score": 1123
+      },
+      "status": "IN_PROGRESS",
+      "margin": 185
+    },
+    {
+      "id": "35",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "2",
+        "name": "Ghost of goat",
+        "score": 1099.5
+      },
+      "away": {
+        "teamId": "15",
+        "name": "Pistons de Pira",
+        "score": 1135.5
+      },
+      "status": "IN_PROGRESS",
+      "margin": 36
+    },
+    {
+      "id": "36",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "10",
+        "name": "Charlotte DunkLipe",
+        "score": 1093
+      },
+      "away": {
+        "teamId": "6",
+        "name": "PATOLA BASKA",
+        "score": 894
+      },
+      "status": "IN_PROGRESS",
+      "margin": 199
+    },
+    {
+      "id": "37",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "5",
+        "name": "Instituto Popovich",
+        "score": 1292.5
+      },
+      "away": {
+        "teamId": "13",
+        "name": "Warlock Jamaicans",
+        "score": 1256.5
+      },
+      "status": "IN_PROGRESS",
+      "margin": 36
+    },
+    {
+      "id": "38",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "16",
+        "name": "Revolution francaise",
+        "score": 1291.5
+      },
+      "away": {
+        "teamId": "17",
+        "name": "Nortz",
+        "score": 1004.5
+      },
+      "status": "IN_PROGRESS",
+      "margin": 287
+    },
+    {
+      "id": "39",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "9",
+        "name": "Paysandu Lobo's",
+        "score": 1181
+      },
+      "away": {
+        "teamId": "1",
+        "name": "Stéfano's SuperSonics",
+        "score": 1186
+      },
+      "status": "IN_PROGRESS",
+      "margin": 5
+    },
+    {
+      "id": "40",
+      "matchupPeriodId": 5,
+      "home": {
+        "teamId": "14",
+        "name": "Chugabum Ironclads",
+        "score": 1454.5
+      },
+      "away": {
+        "teamId": "18",
+        "name": "Team Djalma Jr",
+        "score": 932.5
+      },
+      "status": "IN_PROGRESS",
+      "margin": 522
+    }
+  ],
+  "ranking": [
+    {
+      "teamId": "14",
+      "name": "Chugabum Ironclads",
+      "score": 1454.5
+    },
+    {
+      "teamId": "5",
+      "name": "Instituto Popovich",
+      "score": 1292.5
+    },
+    {
+      "teamId": "16",
+      "name": "Revolution francaise",
+      "score": 1291.5
+    },
+    {
+      "teamId": "3",
+      "name": "Fi du Jequisom",
+      "score": 1259
+    },
+    {
+      "teamId": "13",
+      "name": "Warlock Jamaicans",
+      "score": 1256.5
+    },
+    {
+      "teamId": "7",
+      "name": "Canalhas do Bem",
+      "score": 1241
+    },
+    {
+      "teamId": "1",
+      "name": "Stéfano's SuperSonics",
+      "score": 1186
+    },
+    {
+      "teamId": "9",
+      "name": "Paysandu Lobo's",
+      "score": 1181
+    },
+    {
+      "teamId": "15",
+      "name": "Pistons de Pira",
+      "score": 1135.5
+    },
+    {
+      "teamId": "4",
+      "name": "Acre Dinosaurs",
+      "score": 1123
+    },
+    {
+      "teamId": "2",
+      "name": "Ghost of goat",
+      "score": 1099.5
+    },
+    {
+      "teamId": "10",
+      "name": "Charlotte DunkLipe",
+      "score": 1093
+    },
+    {
+      "teamId": "17",
+      "name": "Nortz",
+      "score": 1004.5
+    },
+    {
+      "teamId": "12",
+      "name": "Red Hot Blazer Peppers",
+      "score": 938
+    },
+    {
+      "teamId": "18",
+      "name": "Team Djalma Jr",
+      "score": 932.5
+    },
+    {
+      "teamId": "6",
+      "name": "PATOLA BASKA",
+      "score": 894
+    }
+  ],
+  "total": 18382,
+  "topPlayers": [
+    {
+      "id": "3112335",
+      "name": "Nikola Jokic",
+      "teamId": "14",
+      "team": "Chugabum Ironclads",
+      "points": 263,
+      "photo": "./assets/news/quinta-rodada/3112335.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
+      "rank": 1
+    },
+    {
+      "id": "5104157",
+      "name": "Victor Wembanyama",
+      "teamId": "16",
+      "team": "Revolution francaise",
+      "points": 233.5,
+      "photo": "./assets/news/quinta-rodada/5104157.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
+      "rank": 2
+    },
+    {
+      "id": "3936299",
+      "name": "Jamal Murray",
+      "teamId": "17",
+      "team": "Nortz",
+      "points": 223.5,
+      "photo": "./assets/news/quinta-rodada/3936299.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png",
+      "rank": 3
+    },
+    {
+      "id": "4566434",
+      "name": "Franz Wagner",
+      "teamId": "5",
+      "team": "Instituto Popovich",
+      "points": 214.5,
+      "photo": "./assets/news/quinta-rodada/4566434.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
+      "rank": 4
+    },
+    {
+      "id": "6583",
+      "name": "Anthony Davis",
+      "teamId": "15",
+      "team": "Pistons de Pira",
+      "points": 199,
+      "photo": "./assets/news/quinta-rodada/6583.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
+      "rank": 5
+    },
+    {
+      "id": "3059318",
+      "name": "Joel Embiid",
+      "teamId": "18",
+      "team": "Team Djalma Jr",
+      "points": 188.5,
+      "photo": "./assets/news/quinta-rodada/3059318.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
+      "rank": 6
+    },
+    {
+      "id": "3136195",
+      "name": "Karl-Anthony Towns",
+      "teamId": "5",
+      "team": "Instituto Popovich",
+      "points": 187.5,
+      "photo": "./assets/news/quinta-rodada/3136195.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png",
+      "rank": 7
+    },
+    {
+      "id": "4684742",
+      "name": "Ausar Thompson",
+      "teamId": "2",
+      "team": "Ghost of goat",
+      "points": 186,
+      "photo": "./assets/news/quinta-rodada/4684742.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png",
+      "rank": 8
+    },
+    {
+      "id": "4903027",
+      "name": "Cedric Coward",
+      "teamId": "14",
+      "team": "Chugabum Ironclads",
+      "points": 179.5,
+      "photo": "./assets/news/quinta-rodada/4903027.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png",
+      "rank": 9
+    },
+    {
+      "id": "3934672",
+      "name": "Jalen Brunson",
+      "teamId": "2",
+      "team": "Ghost of goat",
+      "points": 179.5,
+      "photo": "./assets/news/quinta-rodada/3934672.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
+      "rank": 9
+    }
+  ],
+  "weeklyLeaders": [
+    {
+      "id": "3112335",
+      "name": "Nikola Jokic",
+      "teamId": "14",
+      "team": "Chugabum Ironclads",
+      "points": 263,
+      "photo": "./assets/news/quinta-rodada/3112335.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
+    },
+    {
+      "id": "5104157",
+      "name": "Victor Wembanyama",
+      "teamId": "16",
+      "team": "Revolution francaise",
+      "points": 233.5,
+      "photo": "./assets/news/quinta-rodada/5104157.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+    },
+    {
+      "id": "3936299",
+      "name": "Jamal Murray",
+      "teamId": "17",
+      "team": "Nortz",
+      "points": 223.5,
+      "photo": "./assets/news/quinta-rodada/3936299.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
+    },
+    {
+      "id": "4566434",
+      "name": "Franz Wagner",
+      "teamId": "5",
+      "team": "Instituto Popovich",
+      "points": 214.5,
+      "photo": "./assets/news/quinta-rodada/4566434.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png"
+    },
+    {
+      "id": "6583",
+      "name": "Anthony Davis",
+      "teamId": "15",
+      "team": "Pistons de Pira",
+      "points": 199,
+      "photo": "./assets/news/quinta-rodada/6583.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+    },
+    {
+      "id": "3059318",
+      "name": "Joel Embiid",
+      "teamId": "18",
+      "team": "Team Djalma Jr",
+      "points": 188.5,
+      "photo": "./assets/news/quinta-rodada/3059318.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
+    },
+    {
+      "id": "3136195",
+      "name": "Karl-Anthony Towns",
+      "teamId": "5",
+      "team": "Instituto Popovich",
+      "points": 187.5,
+      "photo": "./assets/news/quinta-rodada/3136195.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
+    },
+    {
+      "id": "4684742",
+      "name": "Ausar Thompson",
+      "teamId": "2",
+      "team": "Ghost of goat",
+      "points": 186,
+      "photo": "./assets/news/quinta-rodada/4684742.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
+    },
+    {
+      "id": "4903027",
+      "name": "Cedric Coward",
+      "teamId": "14",
+      "team": "Chugabum Ironclads",
+      "points": 179.5,
+      "photo": "./assets/news/quinta-rodada/4903027.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
+    },
+    {
+      "id": "3934672",
+      "name": "Jalen Brunson",
+      "teamId": "2",
+      "team": "Ghost of goat",
+      "points": 179.5,
+      "photo": "./assets/news/quinta-rodada/3934672.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
+    },
+    {
+      "id": "4433627",
+      "name": "Keyonte George",
+      "teamId": "5",
+      "team": "Instituto Popovich",
+      "points": 176.5,
+      "photo": "./assets/news/quinta-rodada/4433627.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+    },
+    {
+      "id": "4431671",
+      "name": "Jaden McDaniels",
+      "teamId": "13",
+      "team": "Warlock Jamaicans",
+      "points": 175.5,
+      "photo": "./assets/news/quinta-rodada/4431671.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
+    },
+    {
+      "id": "5142718",
+      "name": "AJ Dybantsa",
+      "teamId": "14",
+      "team": "Chugabum Ironclads",
+      "points": 175,
+      "photo": "./assets/news/quinta-rodada/5142718.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
+    },
+    {
+      "id": "5105565",
+      "name": "Donovan Clingan",
+      "teamId": "7",
+      "team": "Canalhas do Bem",
+      "points": 174.5,
+      "photo": "./assets/news/quinta-rodada/5105565.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png"
+    },
+    {
+      "id": "4066320",
+      "name": "Desmond Bane",
+      "teamId": "15",
+      "team": "Pistons de Pira",
+      "points": 170.5,
+      "photo": "./assets/news/quinta-rodada/4066320.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png"
+    },
+    {
+      "id": "3995",
+      "name": "Jrue Holiday",
+      "teamId": "3",
+      "team": "Fi du Jequisom",
+      "points": 163,
+      "photo": "./assets/news/quinta-rodada/3995.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png"
+    },
+    {
+      "id": "4871145",
+      "name": "Josh Giddey",
+      "teamId": "1",
+      "team": "Stéfano's SuperSonics",
+      "points": 162,
+      "photo": "./assets/news/quinta-rodada/4871145.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png"
+    },
+    {
+      "id": "4431767",
+      "name": "Christian Braun",
+      "teamId": "7",
+      "team": "Canalhas do Bem",
+      "points": 161.5,
+      "photo": "./assets/news/quinta-rodada/4431767.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4431767.png"
+    },
+    {
+      "id": "5041939",
+      "name": "Cooper Flagg",
+      "teamId": "3",
+      "team": "Fi du Jequisom",
+      "points": 159.5,
+      "photo": "./assets/news/quinta-rodada/5041939.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+    },
+    {
+      "id": "4433083",
+      "name": "Cam Spencer",
+      "teamId": "16",
+      "team": "Revolution francaise",
+      "points": 157.5,
+      "photo": "./assets/news/quinta-rodada/4433083.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png"
+    },
+    {
+      "id": "3992",
+      "name": "James Harden",
+      "teamId": "13",
+      "team": "Warlock Jamaicans",
+      "points": 157,
+      "photo": "./assets/news/quinta-rodada/3992.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+    },
+    {
+      "id": "5144091",
+      "name": "Jeremiah Fears",
+      "teamId": "4",
+      "team": "Acre Dinosaurs",
+      "points": 156,
+      "photo": "./assets/news/quinta-rodada/5144091.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
+    },
+    {
+      "id": "4712849",
+      "name": "Anthony Black",
+      "teamId": "9",
+      "team": "Paysandu Lobo's",
+      "points": 152,
+      "photo": "./assets/news/quinta-rodada/4712849.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4712849.png"
+    },
+    {
+      "id": "5041935",
+      "name": "Cameron Boozer",
+      "teamId": "4",
+      "team": "Acre Dinosaurs",
+      "points": 151,
+      "photo": "./assets/news/quinta-rodada/5041935.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5041935.png"
+    },
+    {
+      "id": "4278562",
+      "name": "Paul Reed",
+      "teamId": "13",
+      "team": "Warlock Jamaicans",
+      "points": 150,
+      "photo": "./assets/news/quinta-rodada/4278562.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png"
+    },
+    {
+      "id": "3064514",
+      "name": "Julius Randle",
+      "teamId": "18",
+      "team": "Team Djalma Jr",
+      "points": 149.5,
+      "photo": "./assets/news/quinta-rodada/3064514.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
+    },
+    {
+      "id": "4869342",
+      "name": "Dyson Daniels",
+      "teamId": "10",
+      "team": "Charlotte DunkLipe",
+      "points": 149,
+      "photo": "./assets/news/quinta-rodada/4869342.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
+    },
+    {
+      "id": "4397189",
+      "name": "Jalen Smith",
+      "teamId": "1",
+      "team": "Stéfano's SuperSonics",
+      "points": 148.5,
+      "photo": "./assets/news/quinta-rodada/4397189.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4397189.png"
+    },
+    {
+      "id": "4066261",
+      "name": "Bam Adebayo",
+      "teamId": "4",
+      "team": "Acre Dinosaurs",
+      "points": 146,
+      "photo": "./assets/news/quinta-rodada/4066261.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+    },
+    {
+      "id": "5174563",
+      "name": "Kyshawn George",
+      "teamId": "1",
+      "team": "Stéfano's SuperSonics",
+      "points": 145,
+      "photo": "./assets/news/quinta-rodada/5174563.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png"
+    },
+    {
+      "id": "4277905",
+      "name": "Trae Young",
+      "teamId": "10",
+      "team": "Charlotte DunkLipe",
+      "points": 141.5,
+      "photo": "./assets/news/quinta-rodada/4277905.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
+    },
+    {
+      "id": "4397014",
+      "name": "Quentin Grimes",
+      "teamId": "3",
+      "team": "Fi du Jequisom",
+      "points": 141,
+      "photo": "./assets/news/quinta-rodada/4397014.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
+    },
+    {
+      "id": "5175737",
+      "name": "Yaxel Lendeborg",
+      "teamId": "6",
+      "team": "PATOLA BASKA",
+      "points": 137.5,
+      "photo": "./assets/news/quinta-rodada/5175737.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+    },
+    {
+      "id": "4701230",
+      "name": "Jalen Johnson",
+      "teamId": "12",
+      "team": "Red Hot Blazer Peppers",
+      "points": 136.5,
+      "photo": "./assets/news/quinta-rodada/4701230.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png"
+    },
+    {
+      "id": "3945274",
+      "name": "Luka Doncic",
+      "teamId": "7",
+      "team": "Canalhas do Bem",
+      "points": 134,
+      "photo": "./assets/news/quinta-rodada/3945274.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
+    },
+    {
+      "id": "5124612",
+      "name": "VJ Edgecombe",
+      "teamId": "9",
+      "team": "Paysandu Lobo's",
+      "points": 132.5,
+      "photo": "./assets/news/quinta-rodada/5124612.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5124612.png"
+    },
+    {
+      "id": "4066383",
+      "name": "Miles Bridges",
+      "teamId": "10",
+      "team": "Charlotte DunkLipe",
+      "points": 126,
+      "photo": "./assets/news/quinta-rodada/4066383.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4066383.png"
+    },
+    {
+      "id": "3149673",
+      "name": "Pascal Siakam",
+      "teamId": "2",
+      "team": "Ghost of goat",
+      "points": 121,
+      "photo": "./assets/news/quinta-rodada/3149673.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+    },
+    {
+      "id": "4432166",
+      "name": "Cade Cunningham",
+      "teamId": "9",
+      "team": "Paysandu Lobo's",
+      "points": 119.5,
+      "photo": "./assets/news/quinta-rodada/4432166.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png"
+    },
+    {
+      "id": "4397136",
+      "name": "Saddiq Bey",
+      "teamId": "15",
+      "team": "Pistons de Pira",
+      "points": 119,
+      "photo": "./assets/news/quinta-rodada/4397136.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4397136.png"
+    },
+    {
+      "id": "6606",
+      "name": "Damian Lillard",
+      "teamId": "12",
+      "team": "Red Hot Blazer Peppers",
+      "points": 118,
+      "photo": "./assets/news/quinta-rodada/6606.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/6606.png"
+    },
+    {
+      "id": "6442",
+      "name": "Kyrie Irving",
+      "teamId": "16",
+      "team": "Revolution francaise",
+      "points": 117,
+      "photo": "./assets/news/quinta-rodada/6442.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/6442.png"
+    },
+    {
+      "id": "4869780",
+      "name": "Derik Queen",
+      "teamId": "17",
+      "team": "Nortz",
+      "points": 116,
+      "photo": "./assets/news/quinta-rodada/4869780.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png"
+    },
+    {
+      "id": "3136193",
+      "name": "Devin Booker",
+      "teamId": "6",
+      "team": "PATOLA BASKA",
+      "points": 115.5,
+      "photo": "./assets/news/quinta-rodada/3136193.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
+    },
+    {
+      "id": "4066648",
+      "name": "Rui Hachimura",
+      "teamId": "17",
+      "team": "Nortz",
+      "points": 106.5,
+      "photo": "./assets/news/quinta-rodada/4066648.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4066648.png"
+    },
+    {
+      "id": "4432816",
+      "name": "LaMelo Ball",
+      "teamId": "12",
+      "team": "Red Hot Blazer Peppers",
+      "points": 100.5,
+      "photo": "./assets/news/quinta-rodada/4432816.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
+    },
+    {
+      "id": "5160992",
+      "name": "Alex Sarr",
+      "teamId": "6",
+      "team": "PATOLA BASKA",
+      "points": 99.5,
+      "photo": "./assets/news/quinta-rodada/5160992.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
+    },
+    {
+      "id": "4065732",
+      "name": "De'Andre Hunter",
+      "teamId": "18",
+      "team": "Team Djalma Jr",
+      "points": 95.5,
+      "photo": "./assets/news/quinta-rodada/4065732.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4065732.png"
+    }
+  ],
+  "portraits": [
+    {
+      "id": "5104157",
+      "name": "Victor Wembanyama",
+      "teamId": "16",
+      "team": "Revolution francaise",
+      "points": 233.5,
+      "photo": "./assets/news/quinta-rodada/5104157.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+    },
+    {
+      "id": "4871145",
+      "name": "Josh Giddey",
+      "teamId": "1",
+      "team": "Stéfano's SuperSonics",
+      "points": 162,
+      "photo": "./assets/news/quinta-rodada/4871145.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png"
+    }
+  ],
+  "sources": {
+    "results": "https://airball-espn-proxy.stefanocecin.workers.dev/matchups?week=5",
+    "players": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+    "weeklyPlayers": "https://fantasy.espn.com/basketball/league/scoreboard?leagueId=1245069102&matchupPeriodId=5",
+    "nbaFinals": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261122",
+    "playerMethod": "Três líderes de cada uma das 16 equipes no placar semanal ESPN. Maior terceiro colocado: 176.5 FP, abaixo do décimo atleta geral (179.5). Logo nenhum quarto colocado pode entrar no top 10. Vínculo de equipe é o do confronto, não o elenco atual."
+  }
+}
