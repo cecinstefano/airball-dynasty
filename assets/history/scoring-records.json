@@ -1,0 +1,22 @@
+{
+  "verifiedOn": "2026-11-23",
+  "currentSeason": "2026–27",
+  "throughRound": 5,
+  "coverage": "Top 3 conferidos por categoria e temporada na ESPN. Apenas pontos que entraram nos confrontos, sem banco.",
+  "daily": [
+    {"season":"2025–26","team":"Acre Dinosaurs","points":367,"date":"2025-10-26","round":1,"opponent":"Team Djalma Jr","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=1&scoringPeriodId=6&seasonId=2026&teamId=18&view=matchup"},
+    {"season":"2025–26","team":"Chugabum Ironclads","points":342.5,"date":"2025-11-05","round":3,"opponent":"PATOLA BASKA","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=3&scoringPeriodId=20&seasonId=2026&teamId=6&view=matchup"},
+    {"season":"2025–26","team":"Acre Dinosaurs","points":337.5,"date":"2026-03-18","round":20,"opponent":"Stéfano's SuperSonics","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=20&scoringPeriodId=153&seasonId=2026&teamId=4&view=matchup"},
+    {"season":"2026–27","team":"Revolution francaise","points":346,"date":"2026-11-04","round":3,"opponent":"Chugabum Ironclads","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=3&scoringPeriodId=16&seasonId=2027&teamId=14&view=scoringperiod"},
+    {"season":"2026–27","team":"Nortz","points":341.5,"date":"2026-10-21","round":1,"opponent":"PATOLA BASKA","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=1&scoringPeriodId=6&seasonId=2027&teamId=6&view=matchup"},
+    {"season":"2026–27","team":"PATOLA BASKA","points":338.5,"date":"2026-10-24","round":1,"opponent":"Nortz","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=1&scoringPeriodId=6&seasonId=2027&teamId=6&view=matchup"}
+  ],
+  "weekly": [
+    {"season":"2025–26","team":"Stéfano's SuperSonics","points":1591,"start":"2025-12-29","end":"2026-01-04","round":11,"opponent":"Chugabum Ironclads","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=11&scoringPeriodId=76&seasonId=2026&teamId=14&view=matchup"},
+    {"season":"2025–26","team":"Nortz","points":1563.5,"start":"2026-01-26","end":"2026-02-01","round":15,"opponent":"Ghost of goat","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=15&scoringPeriodId=104&seasonId=2026&teamId=2&view=matchup"},
+    {"season":"2025–26","team":"Stéfano's SuperSonics","points":1552,"start":"2025-10-27","end":"2025-11-02","round":2,"opponent":"Warlock Jamaicans","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=2&scoringPeriodId=13&seasonId=2026&teamId=13&view=matchup"},
+    {"season":"2026–27","team":"Chugabum Ironclads","points":1454.5,"start":"2026-11-16","end":"2026-11-22","round":5,"opponent":"Team Djalma Jr","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=5&scoringPeriodId=34&seasonId=2027&teamId=18&view=matchup"},
+    {"season":"2026–27","team":"Fi du Jequisom","points":1447,"start":"2026-10-26","end":"2026-11-01","round":2,"opponent":"Paysandu Lobo's","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=2&scoringPeriodId=13&seasonId=2027&teamId=9&view=matchup"},
+    {"season":"2026–27","team":"Revolution francaise","points":1395.5,"start":"2026-11-09","end":"2026-11-15","round":4,"opponent":"Pistons de Pira","url":"https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=4&scoringPeriodId=27&seasonId=2027&teamId=16&view=matchup"}
+  ]
+}
