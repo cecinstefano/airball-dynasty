@@ -1,0 +1,97 @@
+{
+  "publishedOn": "2026-11-28",
+  "source": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+  "updatedAt": "2026-11-28T22:26:45.005Z",
+  "players": [
+    {
+      "id": "3992",
+      "name": "James Harden",
+      "position": "PG/SG",
+      "proTeam": "CLE",
+      "current": 37.94,
+      "espn": 45.28,
+      "games": 18,
+      "status": "ACTIVE",
+      "from": "Warlock Jamaicans",
+      "to": "PATOLA BASKA",
+      "photoUrl": "./assets/news/harden-patola-mobley-warlock/3992.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+    },
+    {
+      "id": "4431671",
+      "name": "Jaden McDaniels",
+      "position": "SF/PF",
+      "proTeam": "MIN",
+      "current": 42.23,
+      "espn": 30.83,
+      "games": 20,
+      "status": "ACTIVE",
+      "from": "Warlock Jamaicans",
+      "to": "PATOLA BASKA",
+      "photoUrl": "./assets/news/harden-patola-mobley-warlock/4431671.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
+    },
+    {
+      "id": "4873138",
+      "name": "Ace Bailey",
+      "position": "SF/PF",
+      "proTeam": "UTA",
+      "current": 28.63,
+      "espn": 27.4,
+      "games": 20,
+      "status": "ACTIVE",
+      "from": "Warlock Jamaicans",
+      "to": "PATOLA BASKA",
+      "photoUrl": "./assets/news/harden-patola-mobley-warlock/4873138.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png"
+    },
+    {
+      "id": "4432158",
+      "name": "Evan Mobley",
+      "position": "PF/C",
+      "proTeam": "CLE",
+      "current": 39.75,
+      "espn": 45.58,
+      "games": 12,
+      "status": "OUT",
+      "from": "PATOLA BASKA",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/harden-patola-mobley-warlock/4432158.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4432158.png"
+    },
+    {
+      "id": "4900671",
+      "name": "Ajay Mitchell",
+      "position": "PG/SG",
+      "proTeam": "OKC",
+      "current": 32.29,
+      "espn": 34.49,
+      "games": 17,
+      "status": "ACTIVE",
+      "from": "PATOLA BASKA",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/harden-patola-mobley-warlock/4900671.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png"
+    },
+    {
+      "id": "5175737",
+      "name": "Yaxel Lendeborg",
+      "position": "SF/PF",
+      "proTeam": "GSW",
+      "current": 38.05,
+      "espn": 35.54,
+      "games": 19,
+      "status": "ACTIVE",
+      "from": "PATOLA BASKA",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/harden-patola-mobley-warlock/5175737.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+    }
+  ],
+  "honestometro": {
+    "warlockSends": 151.8,
+    "patolaSends": 151.1,
+    "differencePercent": 0.5,
+    "source": "Comprovante enviado pelo organizador"
+  }
+}
