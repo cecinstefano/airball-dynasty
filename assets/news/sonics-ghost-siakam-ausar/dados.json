@@ -1,0 +1,91 @@
+{
+  "publishedOn": "2026-11-29",
+  "source": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+  "updatedAt": "2026-11-29T13:31:13.751Z",
+  "players": [
+    {
+      "id": "3149673",
+      "deal": 1,
+      "from": "Ghost of goat",
+      "to": "Stéfano's SuperSonics",
+      "name": "Pascal Siakam",
+      "position": "PF",
+      "proTeam": "IND",
+      "current": 38.24,
+      "espn": 43.66,
+      "games": 19,
+      "photoUrl": "./assets/news/sonics-ghost-siakam-ausar/3149673.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+    },
+    {
+      "id": "4397189",
+      "deal": 1,
+      "from": "Stéfano's SuperSonics",
+      "to": "Ghost of goat",
+      "name": "Jalen Smith",
+      "position": "PF/C",
+      "proTeam": "CHI",
+      "current": 35.09,
+      "espn": 23.21,
+      "games": 16,
+      "photoUrl": "./assets/news/sonics-ghost-siakam-ausar/4397189.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4397189.png"
+    },
+    {
+      "id": "4277956",
+      "deal": 1,
+      "from": "Stéfano's SuperSonics",
+      "to": "Ghost of goat",
+      "name": "Jordan Poole",
+      "position": "PG/SG",
+      "proTeam": "NOP",
+      "current": 25.5,
+      "espn": 23.18,
+      "games": 14,
+      "photoUrl": "./assets/news/sonics-ghost-siakam-ausar/4277956.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4277956.png"
+    },
+    {
+      "id": "4684742",
+      "deal": 2,
+      "from": "Ghost of goat",
+      "to": "Stéfano's SuperSonics",
+      "name": "Ausar Thompson",
+      "position": "SF/PF",
+      "proTeam": "DET",
+      "current": 37.76,
+      "espn": 32.15,
+      "games": 17,
+      "photoUrl": "./assets/news/sonics-ghost-siakam-ausar/4684742.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
+    },
+    {
+      "id": "5061589",
+      "deal": 2,
+      "from": "Stéfano's SuperSonics",
+      "to": "Ghost of goat",
+      "name": "Yves Missi",
+      "position": "C",
+      "proTeam": "NOP",
+      "current": 27,
+      "espn": 25.75,
+      "games": 9,
+      "photoUrl": "./assets/news/sonics-ghost-siakam-ausar/5061589.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5061589.png"
+    },
+    {
+      "id": "5174563",
+      "deal": 2,
+      "from": "Stéfano's SuperSonics",
+      "to": "Ghost of goat",
+      "name": "Kyshawn George",
+      "position": "SG/SF",
+      "proTeam": "WAS",
+      "current": 36.35,
+      "espn": 31.4,
+      "games": 20,
+      "photoUrl": "./assets/news/sonics-ghost-siakam-ausar/5174563.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png"
+    }
+  ]
+}
