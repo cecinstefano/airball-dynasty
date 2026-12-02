@@ -1,0 +1,85 @@
+{
+  "registeredOn": "2026-12-02",
+  "source": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+  "updatedAt": "2026-12-02T03:09:39.160Z",
+  "players": [
+    {
+      "id": "3134907",
+      "name": "Kyle Kuzma",
+      "position": "SF/PF",
+      "proTeam": "MIL",
+      "current": 25.38,
+      "espn": 24.63,
+      "games": 20,
+      "from": "Warlock Jamaicans",
+      "to": "Paysandu Lobo's",
+      "photoUrl": "./assets/news/paysandu-warlock-kuzma-anunoby/3134907.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3134907.png"
+    },
+    {
+      "id": "4395630",
+      "name": "Devin Vassell",
+      "position": "SG/SF",
+      "proTeam": "SAS",
+      "current": 30.02,
+      "espn": 27.83,
+      "games": 20,
+      "from": "Warlock Jamaicans",
+      "to": "Paysandu Lobo's",
+      "photoUrl": "./assets/news/paysandu-warlock-kuzma-anunoby/4395630.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png"
+    },
+    {
+      "id": "4900671",
+      "name": "Ajay Mitchell",
+      "position": "PG/SG",
+      "proTeam": "OKC",
+      "current": 33.42,
+      "espn": 34.49,
+      "games": 19,
+      "from": "Warlock Jamaicans",
+      "to": "Paysandu Lobo's",
+      "photoUrl": "./assets/news/paysandu-warlock-kuzma-anunoby/4900671.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png"
+    },
+    {
+      "id": "5081727",
+      "name": "Sidy Cissoko",
+      "position": "SG",
+      "proTeam": "POR",
+      "current": 21,
+      "espn": 11.16,
+      "games": 20,
+      "from": "Paysandu Lobo's",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/paysandu-warlock-kuzma-anunoby/5081727.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5081727.png"
+    },
+    {
+      "id": "4712849",
+      "name": "Anthony Black",
+      "position": "PG/SG",
+      "proTeam": "ORL",
+      "current": 35.1,
+      "espn": 29.86,
+      "games": 15,
+      "from": "Paysandu Lobo's",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/paysandu-warlock-kuzma-anunoby/4712849.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4712849.png"
+    },
+    {
+      "id": "3934719",
+      "name": "OG Anunoby",
+      "position": "SF/PF",
+      "proTeam": "NYK",
+      "current": 32.59,
+      "espn": 34.74,
+      "games": 17,
+      "from": "Paysandu Lobo's",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/paysandu-warlock-kuzma-anunoby/3934719.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png"
+    }
+  ]
+}
