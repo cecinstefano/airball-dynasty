@@ -1,0 +1,46 @@
+{
+  "registeredOn": "2026-12-03",
+  "source": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+  "updatedAt": "2026-12-03T12:20:30.680Z",
+  "players": [
+    {
+      "id": "6583",
+      "name": "Anthony Davis",
+      "position": "PF/C",
+      "proTeam": "WAS",
+      "current": 50.83,
+      "espn": 52.66,
+      "games": 18,
+      "from": "Pistons de Pira",
+      "to": "PATOLA BASKA",
+      "photoUrl": "./assets/news/davis-patola-booker-pistons/6583.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+    },
+    {
+      "id": "4432810",
+      "name": "Isaiah Stewart",
+      "position": "PF/C",
+      "proTeam": "MEM",
+      "current": 20.32,
+      "espn": 26.41,
+      "games": 17,
+      "from": "Pistons de Pira",
+      "to": "PATOLA BASKA",
+      "photoUrl": "./assets/news/davis-patola-booker-pistons/4432810.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4432810.png"
+    },
+    {
+      "id": "3136193",
+      "name": "Devin Booker",
+      "position": "PG/SG",
+      "proTeam": "PHX",
+      "current": 41.81,
+      "espn": 46.83,
+      "games": 21,
+      "from": "PATOLA BASKA",
+      "to": "Pistons de Pira",
+      "photoUrl": "./assets/news/davis-patola-booker-pistons/3136193.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
+    }
+  ]
+}
