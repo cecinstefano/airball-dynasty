@@ -41,6 +41,21 @@
       "to": "Pistons de Pira",
       "photoUrl": "./assets/news/davis-patola-booker-pistons/3136193.png",
       "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
+    },
+    {
+      "id": "2595516",
+      "name": "Norman Powell",
+      "position": "SG/SF",
+      "proTeam": "CHI",
+      "current": 33.35,
+      "espn": 38.87,
+      "games": 13,
+      "from": "PATOLA BASKA",
+      "to": "Pistons de Pira",
+      "photoUrl": "./assets/news/davis-patola-booker-pistons/2595516.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png",
+      "status": "OUT"
     }
-  ]
+  ],
+  "correctedAt": "2026-12-03T12:26:27.234Z"
 }
