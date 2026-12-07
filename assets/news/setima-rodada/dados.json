@@ -1,0 +1,1721 @@
+{
+  "week": 7,
+  "dates": "30 de novembro a 6 de dezembro de 2026",
+  "published": "07/12/2026",
+  "updatedAt": "2026-12-07T09:34:00.042Z",
+  "standingsStatus": "closed",
+  "standingsOrder": "Classificação oficial ESPN (playoff seed), sem reordenar os desempates por pontos.",
+  "matches": [
+    {
+      "id": "49",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "15",
+        "name": "Pistons de Pira",
+        "score": 728
+      },
+      "away": {
+        "teamId": "10",
+        "name": "Charlotte DunkLipe",
+        "score": 1030
+      },
+      "status": "FINAL",
+      "margin": 302
+    },
+    {
+      "id": "50",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "4",
+        "name": "Acre Dinosaurs",
+        "score": 711.5
+      },
+      "away": {
+        "teamId": "6",
+        "name": "PATOLA BASKA",
+        "score": 974.5
+      },
+      "status": "FINAL",
+      "margin": 263
+    },
+    {
+      "id": "51",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "3",
+        "name": "Fi du Jequisom",
+        "score": 982
+      },
+      "away": {
+        "teamId": "14",
+        "name": "Chugabum Ironclads",
+        "score": 1153
+      },
+      "status": "FINAL",
+      "margin": 171
+    },
+    {
+      "id": "52",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "18",
+        "name": "Team Djalma Jr",
+        "score": 935.5
+      },
+      "away": {
+        "teamId": "17",
+        "name": "Nortz",
+        "score": 901.5
+      },
+      "status": "FINAL",
+      "margin": 34
+    },
+    {
+      "id": "53",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "13",
+        "name": "Warlock Jamaicans",
+        "score": 1107.5
+      },
+      "away": {
+        "teamId": "1",
+        "name": "Stéfano's SuperSonics",
+        "score": 964.5
+      },
+      "status": "FINAL",
+      "margin": 143
+    },
+    {
+      "id": "54",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "12",
+        "name": "Red Hot Blazer Peppers",
+        "score": 961
+      },
+      "away": {
+        "teamId": "9",
+        "name": "Paysandu Lobo's",
+        "score": 795.5
+      },
+      "status": "FINAL",
+      "margin": 165.5
+    },
+    {
+      "id": "55",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "5",
+        "name": "Instituto Popovich",
+        "score": 780.5
+      },
+      "away": {
+        "teamId": "7",
+        "name": "Canalhas do Bem",
+        "score": 962
+      },
+      "status": "FINAL",
+      "margin": 181.5
+    },
+    {
+      "id": "56",
+      "matchupPeriodId": 7,
+      "home": {
+        "teamId": "16",
+        "name": "Revolution francaise",
+        "score": 968
+      },
+      "away": {
+        "teamId": "2",
+        "name": "Ghost of goat",
+        "score": 814.5
+      },
+      "status": "FINAL",
+      "margin": 153.5
+    }
+  ],
+  "standings": [
+    {
+      "teamId": "16",
+      "name": "Revolution francaise",
+      "wins": 7,
+      "losses": 0,
+      "ties": 0,
+      "pointsFor": 8338,
+      "pointsAgainst": 7236,
+      "espnSeed": 1,
+      "winPercentage": 1,
+      "position": 1,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 968,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Canalhas do Bem",
+          "score": 1018.5,
+          "against": 952,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "PATOLA BASKA",
+          "score": 1181,
+          "against": 1132,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Chugabum Ironclads",
+          "score": 1239.5,
+          "against": 1229,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Pistons de Pira",
+          "score": 1395.5,
+          "against": 1119.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Nortz",
+          "score": 1290.5,
+          "against": 1004.5,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1245,
+          "against": 984.5,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Ghost of goat",
+          "score": 968,
+          "against": 814.5,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "14",
+      "name": "Chugabum Ironclads",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "pointsFor": 8065,
+      "pointsAgainst": 7293.5,
+      "espnSeed": 2,
+      "winPercentage": 0.7142857142857143,
+      "position": 2,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 1153,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Pistons de Pira",
+          "score": 797.5,
+          "against": 717.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Nortz",
+          "score": 920,
+          "against": 1063.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Revolution francaise",
+          "score": 1229,
+          "against": 1239.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Ghost of goat",
+          "score": 1257,
+          "against": 1240.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Team Djalma Jr",
+          "score": 1456.5,
+          "against": 932.5,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "Charlotte DunkLipe",
+          "score": 1252,
+          "against": 1118,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Fi du Jequisom",
+          "score": 1153,
+          "against": 982,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "3",
+      "name": "Fi du Jequisom",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "pointsFor": 7919,
+      "pointsAgainst": 7349,
+      "espnSeed": 3,
+      "winPercentage": 0.7142857142857143,
+      "position": 3,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 982,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Instituto Popovich",
+          "score": 978,
+          "against": 851,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Paysandu Lobo's",
+          "score": 1447,
+          "against": 1143,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Warlock Jamaicans",
+          "score": 1092.5,
+          "against": 943.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 957.5,
+          "against": 1121,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Canalhas do Bem",
+          "score": 1259,
+          "against": 1240,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "PATOLA BASKA",
+          "score": 1203,
+          "against": 897.5,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Chugabum Ironclads",
+          "score": 982,
+          "against": 1153,
+          "win": false
+        }
+      ]
+    },
+    {
+      "teamId": "7",
+      "name": "Canalhas do Bem",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "pointsFor": 8026,
+      "pointsAgainst": 7228.5,
+      "espnSeed": 4,
+      "winPercentage": 0.7142857142857143,
+      "position": 4,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 962,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Revolution francaise",
+          "score": 952,
+          "against": 1018.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Ghost of goat",
+          "score": 1251.5,
+          "against": 1123.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Team Djalma Jr",
+          "score": 1189.5,
+          "against": 908,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Charlotte DunkLipe",
+          "score": 1312.5,
+          "against": 1199,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Fi du Jequisom",
+          "score": 1240,
+          "against": 1259,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Acre Dinosaurs",
+          "score": 1118.5,
+          "against": 940,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Instituto Popovich",
+          "score": 962,
+          "against": 780.5,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "13",
+      "name": "Warlock Jamaicans",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "pointsFor": 7695.5,
+      "pointsAgainst": 7281.5,
+      "espnSeed": 5,
+      "winPercentage": 0.5714285714285714,
+      "position": 5,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 1107.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Team Djalma Jr",
+          "score": 871,
+          "against": 974.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Charlotte DunkLipe",
+          "score": 1158.5,
+          "against": 955.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Fi du Jequisom",
+          "score": 943.5,
+          "against": 1092.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Acre Dinosaurs",
+          "score": 1169,
+          "against": 1165,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Instituto Popovich",
+          "score": 1257.5,
+          "against": 1292.5,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Paysandu Lobo's",
+          "score": 1188.5,
+          "against": 837,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1107.5,
+          "against": 964.5,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "10",
+      "name": "Charlotte DunkLipe",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "pointsFor": 7589.5,
+      "pointsAgainst": 7277,
+      "espnSeed": 6,
+      "winPercentage": 0.5714285714285714,
+      "position": 6,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 1030,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Paysandu Lobo's",
+          "score": 976,
+          "against": 930.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Warlock Jamaicans",
+          "score": 955.5,
+          "against": 1158.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 1222,
+          "against": 1003.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Canalhas do Bem",
+          "score": 1199,
+          "against": 1312.5,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "PATOLA BASKA",
+          "score": 1089,
+          "against": 892,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "Chugabum Ironclads",
+          "score": 1118,
+          "against": 1252,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "Pistons de Pira",
+          "score": 1030,
+          "against": 728,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "6",
+      "name": "PATOLA BASKA",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "pointsFor": 7102.5,
+      "pointsAgainst": 7257,
+      "espnSeed": 7,
+      "winPercentage": 0.5714285714285714,
+      "position": 7,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 974.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Nortz",
+          "score": 1045,
+          "against": 995.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Revolution francaise",
+          "score": 1132,
+          "against": 1181,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Ghost of goat",
+          "score": 1058.5,
+          "against": 1032,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Team Djalma Jr",
+          "score": 1103,
+          "against": 1045,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Charlotte DunkLipe",
+          "score": 892,
+          "against": 1089,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Fi du Jequisom",
+          "score": 897.5,
+          "against": 1203,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "Acre Dinosaurs",
+          "score": 974.5,
+          "against": 711.5,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "17",
+      "name": "Nortz",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "pointsFor": 7238,
+      "pointsAgainst": 6728.5,
+      "espnSeed": 8,
+      "winPercentage": 0.5714285714285714,
+      "position": 8,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 901.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "PATOLA BASKA",
+          "score": 995.5,
+          "against": 1045,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Chugabum Ironclads",
+          "score": 1063.5,
+          "against": 920,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Pistons de Pira",
+          "score": 1057,
+          "against": 795,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1131.5,
+          "against": 944,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Revolution francaise",
+          "score": 1004.5,
+          "against": 1290.5,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Ghost of goat",
+          "score": 1084.5,
+          "against": 798.5,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Team Djalma Jr",
+          "score": 901.5,
+          "against": 935.5,
+          "win": false
+        }
+      ]
+    },
+    {
+      "teamId": "4",
+      "name": "Acre Dinosaurs",
+      "wins": 3,
+      "losses": 4,
+      "ties": 0,
+      "pointsFor": 7365.5,
+      "pointsAgainst": 7385.5,
+      "espnSeed": 9,
+      "winPercentage": 0.42857142857142855,
+      "position": 9,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 711.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1001,
+          "against": 956.5,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Instituto Popovich",
+          "score": 1221.5,
+          "against": 1013.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Paysandu Lobo's",
+          "score": 1203.5,
+          "against": 1215.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Warlock Jamaicans",
+          "score": 1165,
+          "against": 1169,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 1123,
+          "against": 938,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "Canalhas do Bem",
+          "score": 940,
+          "against": 1118.5,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "PATOLA BASKA",
+          "score": 711.5,
+          "against": 974.5,
+          "win": false
+        }
+      ]
+    },
+    {
+      "teamId": "5",
+      "name": "Instituto Popovich",
+      "wins": 3,
+      "losses": 4,
+      "ties": 0,
+      "pointsFor": 7211.5,
+      "pointsAgainst": 7809.5,
+      "espnSeed": 10,
+      "winPercentage": 0.42857142857142855,
+      "position": 10,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 780.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Fi du Jequisom",
+          "score": 851,
+          "against": 978,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Acre Dinosaurs",
+          "score": 1013.5,
+          "against": 1221.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1105.5,
+          "against": 1071.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Paysandu Lobo's",
+          "score": 1126.5,
+          "against": 1355,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Warlock Jamaicans",
+          "score": 1292.5,
+          "against": 1257.5,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 1042,
+          "against": 964,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Canalhas do Bem",
+          "score": 780.5,
+          "against": 962,
+          "win": false
+        }
+      ]
+    },
+    {
+      "teamId": "15",
+      "name": "Pistons de Pira",
+      "wins": 3,
+      "losses": 4,
+      "ties": 0,
+      "pointsFor": 6365.5,
+      "pointsAgainst": 7124.5,
+      "espnSeed": 11,
+      "winPercentage": 0.42857142857142855,
+      "position": 11,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 728,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Chugabum Ironclads",
+          "score": 717.5,
+          "against": 797.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 923,
+          "against": 888.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Nortz",
+          "score": 795,
+          "against": 1057,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Revolution francaise",
+          "score": 1119.5,
+          "against": 1395.5,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Ghost of goat",
+          "score": 1136.5,
+          "against": 1100.5,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "Team Djalma Jr",
+          "score": 946,
+          "against": 855.5,
+          "win": true
+        },
+        {
+          "week": 7,
+          "opponent": "Charlotte DunkLipe",
+          "score": 728,
+          "against": 1030,
+          "win": false
+        }
+      ]
+    },
+    {
+      "teamId": "18",
+      "name": "Team Djalma Jr",
+      "wins": 3,
+      "losses": 4,
+      "ties": 0,
+      "pointsFor": 6670.5,
+      "pointsAgainst": 7436,
+      "espnSeed": 12,
+      "winPercentage": 0.42857142857142855,
+      "position": 12,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 935.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Warlock Jamaicans",
+          "score": 974.5,
+          "against": 871,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 1019.5,
+          "against": 968.5,
+          "win": true
+        },
+        {
+          "week": 3,
+          "opponent": "Canalhas do Bem",
+          "score": 908,
+          "against": 1189.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "PATOLA BASKA",
+          "score": 1045,
+          "against": 1103,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Chugabum Ironclads",
+          "score": 932.5,
+          "against": 1456.5,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Pistons de Pira",
+          "score": 855.5,
+          "against": 946,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "Nortz",
+          "score": 935.5,
+          "against": 901.5,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "12",
+      "name": "Red Hot Blazer Peppers",
+      "wins": 2,
+      "losses": 5,
+      "ties": 0,
+      "pointsFor": 6789,
+      "pointsAgainst": 7102,
+      "espnSeed": 13,
+      "winPercentage": 0.2857142857142857,
+      "position": 13,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 961,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Ghost of goat",
+          "score": 833,
+          "against": 942.5,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Team Djalma Jr",
+          "score": 968.5,
+          "against": 1019.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Charlotte DunkLipe",
+          "score": 1003.5,
+          "against": 1222,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Fi du Jequisom",
+          "score": 1121,
+          "against": 957.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Acre Dinosaurs",
+          "score": 938,
+          "against": 1123,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Instituto Popovich",
+          "score": 964,
+          "against": 1042,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "Paysandu Lobo's",
+          "score": 961,
+          "against": 795.5,
+          "win": true
+        }
+      ]
+    },
+    {
+      "teamId": "9",
+      "name": "Paysandu Lobo's",
+      "wins": 2,
+      "losses": 5,
+      "ties": 0,
+      "pointsFor": 7455.5,
+      "pointsAgainst": 8089.5,
+      "espnSeed": 14,
+      "winPercentage": 0.2857142857142857,
+      "position": 14,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 795.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Charlotte DunkLipe",
+          "score": 930.5,
+          "against": 976,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Fi du Jequisom",
+          "score": 1143,
+          "against": 1447,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Acre Dinosaurs",
+          "score": 1215.5,
+          "against": 1203.5,
+          "win": true
+        },
+        {
+          "week": 4,
+          "opponent": "Instituto Popovich",
+          "score": 1355,
+          "against": 1126.5,
+          "win": true
+        },
+        {
+          "week": 5,
+          "opponent": "Stéfano's SuperSonics",
+          "score": 1179,
+          "against": 1187,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Warlock Jamaicans",
+          "score": 837,
+          "against": 1188.5,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 795.5,
+          "against": 961,
+          "win": false
+        }
+      ]
+    },
+    {
+      "teamId": "2",
+      "name": "Ghost of goat",
+      "wins": 1,
+      "losses": 6,
+      "ties": 0,
+      "pointsFor": 7052,
+      "pointsAgainst": 7589,
+      "espnSeed": 15,
+      "winPercentage": 0.14285714285714285,
+      "position": 15,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 814.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Red Hot Blazer Peppers",
+          "score": 942.5,
+          "against": 833,
+          "win": true
+        },
+        {
+          "week": 2,
+          "opponent": "Canalhas do Bem",
+          "score": 1123.5,
+          "against": 1251.5,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "PATOLA BASKA",
+          "score": 1032,
+          "against": 1058.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Chugabum Ironclads",
+          "score": 1240.5,
+          "against": 1257,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Pistons de Pira",
+          "score": 1100.5,
+          "against": 1136.5,
+          "win": false
+        },
+        {
+          "week": 6,
+          "opponent": "Nortz",
+          "score": 798.5,
+          "against": 1084.5,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "Revolution francaise",
+          "score": 814.5,
+          "against": 968,
+          "win": false
+        }
+      ]
+    },
+    {
+      "teamId": "1",
+      "name": "Stéfano's SuperSonics",
+      "wins": 1,
+      "losses": 6,
+      "ties": 0,
+      "pointsFor": 6996.5,
+      "pointsAgainst": 7692.5,
+      "espnSeed": 16,
+      "winPercentage": 0.14285714285714285,
+      "position": 16,
+      "rankSource": "espn-playoff-seed",
+      "weekPoints": 964.5,
+      "history": [
+        {
+          "week": 1,
+          "opponent": "Acre Dinosaurs",
+          "score": 956.5,
+          "against": 1001,
+          "win": false
+        },
+        {
+          "week": 2,
+          "opponent": "Pistons de Pira",
+          "score": 888.5,
+          "against": 923,
+          "win": false
+        },
+        {
+          "week": 3,
+          "opponent": "Instituto Popovich",
+          "score": 1071.5,
+          "against": 1105.5,
+          "win": false
+        },
+        {
+          "week": 4,
+          "opponent": "Nortz",
+          "score": 944,
+          "against": 1131.5,
+          "win": false
+        },
+        {
+          "week": 5,
+          "opponent": "Paysandu Lobo's",
+          "score": 1187,
+          "against": 1179,
+          "win": true
+        },
+        {
+          "week": 6,
+          "opponent": "Revolution francaise",
+          "score": 984.5,
+          "against": 1245,
+          "win": false
+        },
+        {
+          "week": 7,
+          "opponent": "Warlock Jamaicans",
+          "score": 964.5,
+          "against": 1107.5,
+          "win": false
+        }
+      ]
+    }
+  ],
+  "ranking": [
+    {
+      "teamId": "14",
+      "name": "Chugabum Ironclads",
+      "score": 1153
+    },
+    {
+      "teamId": "13",
+      "name": "Warlock Jamaicans",
+      "score": 1107.5
+    },
+    {
+      "teamId": "10",
+      "name": "Charlotte DunkLipe",
+      "score": 1030
+    },
+    {
+      "teamId": "3",
+      "name": "Fi du Jequisom",
+      "score": 982
+    },
+    {
+      "teamId": "6",
+      "name": "PATOLA BASKA",
+      "score": 974.5
+    },
+    {
+      "teamId": "16",
+      "name": "Revolution francaise",
+      "score": 968
+    },
+    {
+      "teamId": "1",
+      "name": "Stéfano's SuperSonics",
+      "score": 964.5
+    },
+    {
+      "teamId": "7",
+      "name": "Canalhas do Bem",
+      "score": 962
+    },
+    {
+      "teamId": "12",
+      "name": "Red Hot Blazer Peppers",
+      "score": 961
+    },
+    {
+      "teamId": "18",
+      "name": "Team Djalma Jr",
+      "score": 935.5
+    },
+    {
+      "teamId": "17",
+      "name": "Nortz",
+      "score": 901.5
+    },
+    {
+      "teamId": "2",
+      "name": "Ghost of goat",
+      "score": 814.5
+    },
+    {
+      "teamId": "9",
+      "name": "Paysandu Lobo's",
+      "score": 795.5
+    },
+    {
+      "teamId": "5",
+      "name": "Instituto Popovich",
+      "score": 780.5
+    },
+    {
+      "teamId": "15",
+      "name": "Pistons de Pira",
+      "score": 728
+    },
+    {
+      "teamId": "4",
+      "name": "Acre Dinosaurs",
+      "score": 711.5
+    }
+  ],
+  "daily": {
+    "1": [
+      136,
+      305.5,
+      174.5,
+      135.5,
+      24.5,
+      63.5,
+      125
+    ],
+    "2": [
+      73.5,
+      196.5,
+      168.5,
+      128.5,
+      125,
+      21,
+      101.5
+    ],
+    "3": [
+      227.5,
+      220.5,
+      226.5,
+      54.5,
+      116.5,
+      91.5,
+      45
+    ],
+    "4": [
+      158,
+      86.5,
+      220,
+      91.5,
+      29.5,
+      0,
+      126
+    ],
+    "5": [
+      16.5,
+      174.5,
+      157.5,
+      64,
+      114,
+      10,
+      244
+    ],
+    "6": [
+      105,
+      150.5,
+      230.5,
+      230,
+      0,
+      55.5,
+      203
+    ],
+    "7": [
+      142.5,
+      164,
+      218,
+      95,
+      0,
+      123.5,
+      219
+    ],
+    "9": [
+      156,
+      117,
+      245,
+      2.5,
+      65,
+      80.5,
+      129.5
+    ],
+    "10": [
+      202,
+      219,
+      214,
+      42.5,
+      50,
+      12.5,
+      290
+    ],
+    "12": [
+      105.5,
+      248,
+      214,
+      117.5,
+      44.5,
+      26.5,
+      205
+    ],
+    "13": [
+      226.5,
+      293.5,
+      224.5,
+      132.5,
+      37.5,
+      6,
+      187
+    ],
+    "14": [
+      287,
+      128.5,
+      258,
+      89,
+      33,
+      106.5,
+      251
+    ],
+    "15": [
+      165.5,
+      148.5,
+      183.5,
+      0,
+      35,
+      0,
+      195.5
+    ],
+    "16": [
+      225,
+      117,
+      225.5,
+      40,
+      180.5,
+      46,
+      134
+    ],
+    "17": [
+      131,
+      176,
+      230.5,
+      78.5,
+      0,
+      108,
+      177.5
+    ],
+    "18": [
+      137,
+      248,
+      135.5,
+      52.5,
+      127,
+      0,
+      235.5
+    ]
+  },
+  "topPlayers": [
+    {
+      "id": "5041939",
+      "name": "Cooper Flagg",
+      "points": 195.5,
+      "rank": 1,
+      "photo": "./assets/news/setima-rodada/5041939.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
+      "contributions": [
+        {
+          "teamId": "3",
+          "team": "Fi du Jequisom",
+          "points": 195.5
+        }
+      ]
+    },
+    {
+      "id": "3112335",
+      "name": "Nikola Jokic",
+      "points": 190,
+      "rank": 2,
+      "photo": "./assets/news/setima-rodada/3112335.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
+      "contributions": [
+        {
+          "teamId": "14",
+          "team": "Chugabum Ironclads",
+          "points": 190
+        }
+      ]
+    },
+    {
+      "id": "6583",
+      "name": "Anthony Davis",
+      "points": 190,
+      "rank": 2,
+      "photo": "./assets/news/setima-rodada/6583.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
+      "contributions": [
+        {
+          "teamId": "15",
+          "team": "Pistons de Pira",
+          "points": 57.5
+        },
+        {
+          "teamId": "6",
+          "team": "PATOLA BASKA",
+          "points": 132.5
+        }
+      ]
+    },
+    {
+      "id": "3945274",
+      "name": "Luka Doncic",
+      "points": 188,
+      "rank": 4,
+      "photo": "./assets/news/setima-rodada/3945274.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
+      "contributions": [
+        {
+          "teamId": "7",
+          "team": "Canalhas do Bem",
+          "points": 188
+        }
+      ]
+    },
+    {
+      "id": "4871144",
+      "name": "Alperen Sengun",
+      "points": 179,
+      "rank": 5,
+      "photo": "./assets/news/setima-rodada/4871144.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
+      "contributions": [
+        {
+          "teamId": "10",
+          "team": "Charlotte DunkLipe",
+          "points": 179
+        }
+      ]
+    },
+    {
+      "id": "4278073",
+      "name": "Shai Gilgeous-Alexander",
+      "points": 175,
+      "rank": 6,
+      "photo": "./assets/news/setima-rodada/4278073.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
+      "contributions": [
+        {
+          "teamId": "10",
+          "team": "Charlotte DunkLipe",
+          "points": 175
+        }
+      ]
+    },
+    {
+      "id": "5041955",
+      "name": "Darryn Peterson",
+      "points": 157,
+      "rank": 7,
+      "photo": "./assets/news/setima-rodada/5041955.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5041955.png",
+      "contributions": [
+        {
+          "teamId": "12",
+          "team": "Red Hot Blazer Peppers",
+          "points": 157
+        }
+      ]
+    },
+    {
+      "id": "4683021",
+      "name": "Deni Avdija",
+      "points": 152,
+      "rank": 8,
+      "photo": "./assets/news/setima-rodada/4683021.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
+      "contributions": [
+        {
+          "teamId": "17",
+          "team": "Nortz",
+          "points": 152
+        }
+      ]
+    },
+    {
+      "id": "4431678",
+      "name": "Tyrese Maxey",
+      "points": 150,
+      "rank": 9,
+      "photo": "./assets/news/setima-rodada/4431678.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
+      "contributions": [
+        {
+          "teamId": "13",
+          "team": "Warlock Jamaicans",
+          "points": 150
+        }
+      ]
+    },
+    {
+      "id": "5104157",
+      "name": "Victor Wembanyama",
+      "points": 148,
+      "rank": 10,
+      "photo": "./assets/news/setima-rodada/5104157.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
+      "contributions": [
+        {
+          "teamId": "16",
+          "team": "Revolution francaise",
+          "points": 148
+        }
+      ]
+    }
+  ],
+  "portraits": [
+    {
+      "id": "5104157",
+      "name": "Victor Wembanyama",
+      "team": "Revolution francaise",
+      "photo": "./assets/news/setima-rodada/5104157.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+    },
+    {
+      "id": "3032977",
+      "name": "Giannis Antetokounmpo",
+      "team": "Stéfano's SuperSonics",
+      "photo": "./assets/news/setima-rodada/3032977.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
+    }
+  ],
+  "total": 14769.5,
+  "nextMatches": [
+    {
+      "id": "57",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "3",
+        "name": "Fi du Jequisom",
+        "score": 0
+      },
+      "away": {
+        "teamId": "15",
+        "name": "Pistons de Pira",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "58",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "2",
+        "name": "Ghost of goat",
+        "score": 0
+      },
+      "away": {
+        "teamId": "1",
+        "name": "Stefano's SuperSonics",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "59",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "12",
+        "name": "Red Hot Blazer Peppers",
+        "score": 0
+      },
+      "away": {
+        "teamId": "13",
+        "name": "Warlock Jamaicans",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "60",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "6",
+        "name": "PATOLA BASKA",
+        "score": 0
+      },
+      "away": {
+        "teamId": "5",
+        "name": "Instituto Popovich",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "61",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "9",
+        "name": "Paysandu Lobo's",
+        "score": 0
+      },
+      "away": {
+        "teamId": "7",
+        "name": "Canalhas do Bem",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "62",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "14",
+        "name": "Chugabum Ironclads",
+        "score": 0
+      },
+      "away": {
+        "teamId": "4",
+        "name": "Acre Dinosaurs",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "63",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "10",
+        "name": "Charlotte DunkLipe",
+        "score": 0
+      },
+      "away": {
+        "teamId": "17",
+        "name": "Nortz",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "64",
+      "matchupPeriodId": 8,
+      "home": {
+        "teamId": "16",
+        "name": "Revolution francaise",
+        "score": 0
+      },
+      "away": {
+        "teamId": "18",
+        "name": "Team Djalma'Jr",
+        "score": 0
+      },
+      "status": "IN_PROGRESS"
+    }
+  ],
+  "sources": {
+    "results": "https://airball-espn-proxy.stefanocecin.workers.dev/matchups?week=7",
+    "standings": "https://airball-espn-proxy.stefanocecin.workers.dev/standings",
+    "players": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+    "weeklyPlayers": "https://fantasy.espn.com/basketball/league/scoreboard?leagueId=1245069102&matchupPeriodId=7",
+    "boxscores": [
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=1&view=matchup",
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=10&view=matchup",
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=6&view=matchup",
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=14&view=matchup",
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=17&view=matchup",
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=9&view=matchup",
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=7&view=matchup",
+      "https://fantasy.espn.com/basketball/boxscore?leagueId=1245069102&matchupPeriodId=7&scoringPeriodId=48&seasonId=2027&teamId=2&view=matchup"
+    ],
+    "method": "Placares e classificação do Worker, conferidos nos oito box scores ESPN (Total). Ranking individual soma os fantasy points creditados nos elencos titulares; um jogador negociado pode ter créditos em mais de uma franquia. Davis: 57,5 Pistons + 132,5 Patola = 190. O endpoint week-recap não disponibilizou atletas; totais individuais e diários conferidos diretamente nas tabelas visíveis da ESPN."
+  }
+}
