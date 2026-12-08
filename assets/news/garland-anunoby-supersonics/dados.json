@@ -1,0 +1,77 @@
+{
+  "registeredOn": "2026-12-08",
+  "source": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+  "updatedAt": "2026-12-08T15:59:15.900Z",
+  "players": [
+    {
+      "id": "4396907",
+      "name": "Darius Garland",
+      "position": "PG",
+      "proTeam": "LAC",
+      "current": 33.77,
+      "espn": 42.13,
+      "projectionFallback": false,
+      "games": 22,
+      "status": "ACTIVE",
+      "from": "Warlock Jamaicans",
+      "to": "Stéfano's SuperSonics",
+      "photoUrl": "./assets/news/garland-anunoby-supersonics/4396907.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+    },
+    {
+      "id": "3934719",
+      "name": "OG Anunoby",
+      "position": "SF/PF",
+      "proTeam": "NYK",
+      "current": 34.22,
+      "espn": 34.74,
+      "projectionFallback": false,
+      "games": 18,
+      "status": "DAY_TO_DAY",
+      "from": "Warlock Jamaicans",
+      "to": "Stéfano's SuperSonics",
+      "photoUrl": "./assets/news/garland-anunoby-supersonics/3934719.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png"
+    },
+    {
+      "id": "4870562",
+      "name": "Dominick Barlow",
+      "position": "PF/C",
+      "proTeam": "PHI",
+      "current": 30.25,
+      "espn": 30.25,
+      "projectionFallback": true,
+      "games": 6,
+      "status": "ACTIVE",
+      "from": "Stéfano's SuperSonics",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/garland-anunoby-supersonics/4870562.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4870562.png"
+    },
+    {
+      "id": "3149673",
+      "name": "Pascal Siakam",
+      "position": "PF",
+      "proTeam": "IND",
+      "current": 39.73,
+      "espn": 43.66,
+      "projectionFallback": false,
+      "games": 22,
+      "status": "ACTIVE",
+      "from": "Stéfano's SuperSonics",
+      "to": "Warlock Jamaicans",
+      "photoUrl": "./assets/news/garland-anunoby-supersonics/3149673.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+    }
+  ],
+  "sums": {
+    "Stéfano's SuperSonics": [
+      67.99,
+      76.87
+    ],
+    "Warlock Jamaicans": [
+      69.98,
+      73.91
+    ]
+  }
+}
