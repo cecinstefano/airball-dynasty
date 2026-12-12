@@ -1,0 +1,46 @@
+{
+  "registeredOn": "2026-12-12",
+  "source": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+  "updatedAt": "2026-12-12T21:24:56.925Z",
+  "players": [
+    {
+      "id": "4395712",
+      "name": "Andrew Nembhard",
+      "position": "PG/SG",
+      "proTeam": "IND",
+      "current": 30.15,
+      "espn": 29.38,
+      "games": 20,
+      "from": "Nortz",
+      "to": "Stéfano's SuperSonics",
+      "photoUrl": "./assets/news/nembhard-queta-sharpe/4395712.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
+    },
+    {
+      "id": "4397424",
+      "name": "Neemias Queta",
+      "position": "C",
+      "proTeam": "BOS",
+      "current": 26.96,
+      "espn": 28.24,
+      "games": 23,
+      "from": "Nortz",
+      "to": "Stéfano's SuperSonics",
+      "photoUrl": "./assets/news/nembhard-queta-sharpe/4397424.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png"
+    },
+    {
+      "id": "4432194",
+      "name": "Day'Ron Sharpe",
+      "position": "C",
+      "proTeam": "BKN",
+      "current": 33.96,
+      "espn": 28.08,
+      "games": 23,
+      "from": "Stéfano's SuperSonics",
+      "to": "Nortz",
+      "photoUrl": "./assets/news/nembhard-queta-sharpe/4432194.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
+    }
+  ]
+}
