@@ -1,0 +1,49 @@
+{
+  "registeredOn": "2026-12-11",
+  "source": "https://airball-espn-proxy.stefanocecin.workers.dev/players",
+  "updatedAt": "2026-12-12T01:30:25.426Z",
+  "players": [
+    {
+      "id": "2595516",
+      "name": "Norman Powell",
+      "position": "SG/SF",
+      "proTeam": "CHI",
+      "current": 32.07,
+      "espn": 38.87,
+      "games": 14,
+      "status": "ACTIVE",
+      "from": "Pistons de Pira",
+      "to": "Stéfano's SuperSonics",
+      "photoUrl": "./assets/news/powell-rollins-supersonics/2595516.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png"
+    },
+    {
+      "id": "4591725",
+      "name": "Ryan Rollins",
+      "position": "PG/SG",
+      "proTeam": "MIL",
+      "current": 25.28,
+      "espn": 32.75,
+      "games": 23,
+      "status": "ACTIVE",
+      "from": "Pistons de Pira",
+      "to": "Stéfano's SuperSonics",
+      "photoUrl": "./assets/news/powell-rollins-supersonics/4591725.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/4591725.png"
+    },
+    {
+      "id": "3934719",
+      "name": "OG Anunoby",
+      "position": "SF/PF",
+      "proTeam": "NYK",
+      "current": 34.22,
+      "espn": 34.74,
+      "games": 18,
+      "status": "DAY_TO_DAY",
+      "from": "Stéfano's SuperSonics",
+      "to": "Pistons de Pira",
+      "photoUrl": "./assets/news/powell-rollins-supersonics/3934719.png",
+      "sourcePhoto": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png"
+    }
+  ]
+}
