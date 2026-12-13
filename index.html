@@ -10515,6 +10515,8 @@ input::placeholder,textarea::placeholder{color:#aaa5bb}
 @media(max-width:740px){.arena31{padding:0 7px;margin:12px auto 35px}.arCapture{padding:7px}.arSides{grid-template-columns:1fr;gap:6px}.arPanel{padding:12px}.arHead h1{font-size:27px}.arHead{padding:8px 5px 14px}.arHead small{font-size:9px}.arTeam{margin-bottom:8px}.arTeam input,.arPrintName{font-size:19px}.arEmpty{min-height:0}.arEmpty span{display:none}.arTotal{margin-top:8px}.arTotal b{font-size:25px}.arAthlete>.trade-player-photo{max-width:150px}.arVerdict{flex-wrap:wrap;gap:10px 22px;padding:14px 4px}.arVerdict strong{font-size:22px}.arTools span{width:100%}.arTools button{flex:1;padding:12px 4px}.arAthlete>b{font-size:14px}.arMenu{max-height:215px}}
 @media print{.arPrintName{display:block}.arena31 [data-html2canvas-ignore],.arTools,.arena31 details{display:none}}
 .arena31 .arTeam input:not(:focus):not(:hover),.arena31 .arSearch input{background:transparent!important}.arTeam input{width:clamp(180px,27vw,340px);max-width:100%}.arTeam>div{flex:0 1 auto}.arena31:has(.arMenu){padding-bottom:225px}.arMenu{overscroll-behavior:contain}
+</style><style>.m32{max-width:1080px;margin:22px auto 60px;padding:0 14px;color:white;font:15px/1.45 Arial,sans-serif}.m32head,.m32row,.m32actions,.m32tabs{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.m32head{justify-content:space-between;background:linear-gradient(118deg,#1d1937,#2e254c);border-radius:18px;padding:24px}.m32head h1{margin:4px 0;font:italic bold clamp(26px,5vw,42px) Oswald,sans-serif;text-transform:uppercase}.m32 small{display:block;color:#c4c4d9;font-size:13px}.m32head>div>small{color:#ffad61;letter-spacing:2px;font-weight:bold}.m32tabs{margin:18px 0}.m32 button:not(.arena31 *),.m32 select,.m32 input:not(.arena31 *),.m32link{color:white;background:#242039;border:1px solid #ffffff26;padding:11px 14px;border-radius:9px;font-weight:600;cursor:pointer;max-width:100%}.m32 button:hover:not(:disabled){border-color:#fca966}.m32 button:disabled{opacity:.6}.m32 button.on,.m32 button.cta,.m32 .on{background:#ffad61;color:#1c172f}.m32 .m32tabs button.on,.m32 .m32actions button.cta,.m32 .m32row button.cta,.m32 .m32offer button.cta{background:#ffad61;color:#161126}.m32 input[type=search]:not(.arena31 *){width:100%;padding:15px;cursor:text}.m32row,.m32offer{padding:16px;background:#1b192e;border:1px solid #ffffff14;border-radius:12px;margin:7px 0}.m32name{flex:1;min-width:140px;overflow-wrap:anywhere}.m32row strong{font-size:17px}.m32msg,.m32link{display:block;background:#283447;color:#a9e9ff;padding:14px;border-radius:10px;margin:12px 0}.m32link{text-decoration:none}.m32 .arTools{gap:8px}.m32 .arTools button{background:#26223c;color:white}.m32 .arTools .send32{background:#c8fb56;color:#16172a}.m32 .arTools button:hover{color:#ffad61}.m32 .arTools .send32:hover{color:#16172a}.m32 .m32head small{overflow-wrap:anywhere}
+@media(max-width:650px){.m32{padding:0 8px}.m32head,.m32row{padding:12px}.m32row .m32actions{width:100%}.m32name{min-width:110px}.m32tabs{gap:5px}.m32 .m32tabs button{padding:9px;font-size:13px}.m32 select{width:100%}.m32 .arTools button{flex:1 0 42%}.m32head>div{max-width:100%}}
 </style></head>
 <body>
 <div id="root"></div>
@@ -18408,16 +18410,7 @@ function RulesPage() {
                         ", ferramenta oficial de auditoria da liga."),
                     React.createElement("div", { className: "rule-list-item" }, "O Honest\u00F4metro ser\u00E1 o filtro inicial para validar se uma negocia\u00E7\u00E3o est\u00E1 dentro dos par\u00E2metros de equil\u00EDbrio definidos pela AirBall."),
                     React.createElement("div", { className: "rule-list-item" }, "Caso a troca seja aprovada pelo sistema, os GMs dever\u00E3o exportar ou printar o resultado e enviar no grupo oficial.")),
-                React.createElement("div", { className: "rule-subtitle" }, "Regra do Atravessamento"),
-                React.createElement("div", { className: "rule-list" },
-                    React.createElement("div", { className: "rule-list-item" }, "Toda troca aprovada dever\u00E1 ser postada no grupo oficial da liga antes de ser consumada."),
-                    React.createElement("div", { className: "rule-list-item" },
-                        "Ap\u00F3s a postagem, haver\u00E1 uma janela de ",
-                        React.createElement("strong", null, "12 horas"),
-                        " para outros GMs atravessarem a negocia\u00E7\u00E3o com uma proposta melhor."),
-                    React.createElement("div", { className: "rule-list-item" }, "Caso haja atravessamento, o GM envolvido poder\u00E1 escolher a proposta que preferir."),
-                    React.createElement("div", { className: "rule-list-item" }, "Caso ningu\u00E9m atravesse dentro do prazo, a troca ser\u00E1 confirmada.")),
-                React.createElement("div", { className: "rule-note" }, "Para ser confirmada, a troca precisa ser aprovada pelo Honest\u00F4metro, ter print ou comprovante enviado no grupo, respeitar as 12 horas de atravessamento e n\u00E3o ser substitu\u00EDda por uma proposta escolhida como melhor pelos GMs envolvidos.")),
+                React.createElement("div",{className:"rule-note"},"Com o acordo dos dois GMs e a aprovação do Honestômetro, envie o comprovante no grupo oficial e conclua a troca na ESPN.")),
             React.createElement(RuleSection, { num: "6", title: "Keepers", sub: "Regra de manuten\u00E7\u00E3o de jogadores entre temporadas" },
                 React.createElement("div", { className: "rulebook-grid" },
                     React.createElement("div", { className: "rule-info-card" },
@@ -18562,7 +18555,7 @@ const PulseCalculator=(()=>{
     return {sum,gain,suggestions,targets};
 })();
 
-function HonestometroPage() {
+function HonestometroPage({market}={}) {
     var _a, _b;
     const HONESTOMETRO_CONFIG = {
         leagueId: '1245069102',
@@ -18646,10 +18639,10 @@ function HonestometroPage() {
     const [players, setPlayers] = useState([]);
     const [dataStatus, setDataStatus] = useState(HONESTOMETRO_CONFIG.playersApiUrl ? 'Carregando jogadores da ESPN...' : 'Modo demonstração — configure o Worker para dados reais');
     const [dataLive, setDataLive] = useState(false);
-    const [teamA, setTeamA] = useState('Time A');
-    const [teamB, setTeamB] = useState('Time B');
-    const [sideA, setSideA] = useState([]);
-    const [sideB, setSideB] = useState([]);
+    const [teamA, setTeamA] = useState(market?.nameA||'Time A');
+    const [teamB, setTeamB] = useState(market?.nameB||'Time B');
+    const [sideA, setSideA] = useState(market?.give||[]);
+    const [sideB, setSideB] = useState(market?.get||[]);
     const [queryA, setQueryA] = useState('');
     const [queryB, setQueryB] = useState('');
     const [manualA, setManualA] = useState('');
@@ -18774,7 +18767,7 @@ function HonestometroPage() {
         if (oneForOneException)
             return { label: 'Aprovada', note: `Regra especial 1x1 aplicada: a diferença de AVG entre os ativos é de ${oneForOneAvgDiff} fantasy points, abaixo de 3. A troca é aceita mesmo se passar da margem percentual.`, cls: 'good', status: 'Trade aprovada pela regra 1x1' };
         if (diffPct < APPROVAL_LIMIT)
-            return { label: 'Aprovada', note: 'Diferença abaixo de 10%. Pode exportar/postar e iniciar a janela de 12h para atravessamento.', cls: 'good', status: 'Trade aprovada pelo cálculo' };
+            return { label: 'Aprovada', note: 'Diferença abaixo de 10%. Com o acordo dos GMs, envie o comprovante no grupo e conclua a troca na ESPN.', cls: 'good', status: 'Trade aprovada pelo cálculo' };
         return { label: 'Reprovada', note: `Diferença de ${diffPct}% entre os pacotes. O maior pacote é de ${largerPackage}. Ajuste a troca até ficar abaixo de 10%, exceto em trocas 1x1 com diferença de AVG menor que 3 fantasy points.`, cls: 'bad', status: 'Trade fora da margem' };
     })();
     const suggest = (query, side) => {
@@ -18782,7 +18775,7 @@ function HonestometroPage() {
         if (!q)
             return [];
         const used = new Set([...sideA, ...sideB].map(p => p.id));
-        return tradeAssetPool
+        return tradeAssetPool.filter(p=>!market||getTeam(p.fantasyTeam).slug===getTeam(side===sideA?market.nameA:market.nameB).slug)
             .filter(p => !used.has(p.id) || side.some(item => item.id === p.id))
             .map(p => ({
             ...p,
@@ -18950,7 +18943,7 @@ function HonestometroPage() {
             const pickInfo = isPickAsset(p) ? ` | equivale a ${p.projectedPlayerName}` : '';
             return `• ${p.name} — AVG ${c.rawAvg}${totalInfo}${floorNote}${pickInfo} × ${c.multiplierLabel} = ${c.value}`;
         }).join('\n') : '• Nenhum ativo';
-        return `⚖️ HONESTÔMETRO AIRBALL\n\nBase: média atual ESPN 2026–27; sem média atual, projeção Yahoo.\n\nRegras: piso ${FLOOR_AVG} pts, multiplicadores por AVG, compensação de ${SLOT_COMPENSATION} pts por slot de diferença, aprovação se diferença < ${APPROVAL_LIMIT}% e regra especial 1x1: se a diferença de AVG for menor que 3 fantasy points, a troca é aceita. Picks R1-R10 valem o jogador projetado na posição do board e só são válidas com a mesma quantidade de picks e jogadores dos dois lados.\n\n${teamA}\n${getTradeGmLabel(teamA)}\nenvia:\n${list(sideA)}\nSubtotal jogadores: ${playerSubtotalA}\nCompensação de slot: +${slotCompA}\nTotal: ${totalA}\n\n${teamB}\n${getTradeGmLabel(teamB)}\nenvia:\n${list(sideB)}\nSubtotal jogadores: ${playerSubtotalB}\nCompensação de slot: +${slotCompB}\nTotal: ${totalB}\n\nDiferença: ${diffPct}%${oneForOneAvgDiff !== null ? `\nDiferença de AVG 1x1: ${oneForOneAvgDiff}` : ''}\nResultado: ${verdict.label}\nParecer: ${verdict.note}\n\nApós postagem, começa a janela de 12 horas para atravessamento.`;
+        return `⚖️ HONESTÔMETRO AIRBALL\n\nBase: média atual ESPN 2026–27; sem média atual, projeção Yahoo.\n\nRegras: piso ${FLOOR_AVG} pts, multiplicadores por AVG, compensação de ${SLOT_COMPENSATION} pts por slot de diferença, aprovação se diferença < ${APPROVAL_LIMIT}% e regra especial 1x1: se a diferença de AVG for menor que 3 fantasy points, a troca é aceita. Picks R1-R10 valem o jogador projetado na posição do board e só são válidas com a mesma quantidade de picks e jogadores dos dois lados.\n\n${teamA}\n${getTradeGmLabel(teamA)}\nenvia:\n${list(sideA)}\nSubtotal jogadores: ${playerSubtotalA}\nCompensação de slot: +${slotCompA}\nTotal: ${totalA}\n\n${teamB}\n${getTradeGmLabel(teamB)}\nenvia:\n${list(sideB)}\nSubtotal jogadores: ${playerSubtotalB}\nCompensação de slot: +${slotCompB}\nTotal: ${totalB}\n\nDiferença: ${diffPct}%${oneForOneAvgDiff !== null ? `\nDiferença de AVG 1x1: ${oneForOneAvgDiff}` : ''}\nResultado: ${verdict.label}\nParecer: ${verdict.note}\n\nApós o acordo, publique o comprovante no grupo e finalize na ESPN.`;
     };
     const copyResult = async () => {
         const text = exportText();
@@ -18996,18 +18989,18 @@ function HonestometroPage() {
     const el=React.createElement,clean={'data-html2canvas-ignore':'true'},num=n=>Number(n).toFixed(1).replace('.',',');
     const ready=!!(sideA.length&&sideB.length);
     const panel=(key,team,setTeam,side,query,setQuery,suggestions,selected,comp,total)=>{
-      const add=p=>addPlayer(key,p), label=key==='A'?'esquerda':'direita';
-      const choice=selected||suggestions[0];
+      const add=p=>{if(!market||p)addPlayer(key,p)}, label=key==='A'?'esquerda':'direita';
+      if(market){team=key==='A'?market.nameA:market.nameB;suggestions=suggest(query,side).filter(p=>getTeam(p.fantasyTeam).slug===getTeam(team).slug&&!side.some(x=>x.id===p.id))}const choice=selected||suggestions[0];
       const input=el('div',{className:'arSearch',...clean},
         el('input',{type:'search',autoComplete:'off',value:query,placeholder:'Jogador, franquia ou nº da pick','aria-label':'Buscar jogador do time '+key,
           onChange:e=>{setQuery(e.target.value);(key==='A'?setSelectedA:setSelectedB)(null)},
           onKeyDown:e=>{if(e.key==='Escape')setQuery('');if(e.key==='Enter'&&query.trim()){e.preventDefault();add(choice)}}}),
-        el('button',{disabled:!query.trim(),onClick:()=>add(choice),'aria-label':'Adicionar ao time '+key},'+'),
+        el('button',{disabled:!query.trim()||!!market&&!choice,onClick:()=>add(choice),'aria-label':'Adicionar ao time '+key},'+'),
         query.trim()&&el('div',{className:'arMenu'},suggestions.length?suggestions.map(p=>el('button',{key:p.id,onClick:()=>add(p)},
-          el(PlayerPhoto,{player:p,size:38}),el('span',null,el('b',null,p.name),el('small',null,[p.fantasyTeam,p.position,p.draftOverall?'Pick '+p.draftOverall:''].filter(Boolean).join(' · '))),el('b',null,num(p.fantasyPoints)))):el('button',{onClick:()=>add()},'Adicionar manualmente com piso de '+FLOOR_AVG+' pts')));
+          el(PlayerPhoto,{player:p,size:38}),el('span',null,el('b',null,p.name),el('small',null,[p.fantasyTeam,p.position,p.draftOverall?'Pick '+p.draftOverall:''].filter(Boolean).join(' · '))),el('b',null,num(p.fantasyPoints)))):market?el('button',{disabled:true},'Nenhum jogador desta franquia'):el('button',{onClick:()=>add()},'Adicionar manualmente com piso de '+FLOOR_AVG+' pts')));
       return el('section',{className:'arPanel ar'+key},
        el('div',{className:'arTeam'},getTeam(team).logo&&!getTeam(team).logo.endsWith('default-team.png')?el(TeamLogo,{team,size:54}):el('b',{className:'arLetter'},key),
-         el('div',null,el('input',{...clean,value:team,'aria-label':'Nome do time '+key,onChange:e=>setTeam(e.target.value),onFocus:e=>e.target.select()}),
+         el('div',null,el('input',{...clean,readOnly:!!market,value:team,'aria-label':'Nome do time '+key,onChange:e=>setTeam(e.target.value),onFocus:e=>e.target.select()}),
           el('strong',{className:'arPrintName'},team),el('small',null,'ENVIA'))),
        el('div',{className:'arPlayers'},side.length?side.map(p=>{
         const c=calcPlayer(p);
@@ -19029,7 +19022,7 @@ function HonestometroPage() {
         el('strong',null,ready?(verdict.cls==='good'?'✓ ':'× ')+verdict.label:'Monte a troca'),
         ready&&el('b',null,num(diffPct)+'%',el('small',null,'Diferença')),
         el('span',null,!ready?'Selecione jogadores dos dois times':!pickStructureValid?pickStructureNote:oneForOneException?'Regra 1 × 1 · diferença de '+num(oneForOneAvgDiff)+' AVG':diffPct<APPROVAL_LIMIT?'Diferença abaixo de '+APPROVAL_LIMIT+'%':'A diferença precisa ficar abaixo de '+APPROVAL_LIMIT+'%'))),
-      el('div',{className:'arTools'},el('span',{className:dataLive?'arOnline':''},dataLive?'ESPN · 2026/27':dataStatus),
+      el('div',{className:'arTools'},market&&el('button',{className:'send32',disabled:market.busy||!ready||verdict.cls!=='good',onClick:()=>market.send(sideA,sideB)},market.parent?'Enviar contraproposta':'Enviar proposta'),el('span',{className:dataLive?'arOnline':''},dataLive?'ESPN · 2026/27':dataStatus),
        el('button',{disabled:!ready,onClick:copyResult},copied?'Copiado!':'Copiar resultado'),
        el('button',{disabled:!ready||printing,onClick:printResultCard},printing?'Gerando…':'Salvar imagem')),
       el('details',null,el('summary',null,'Como é calculado?'),ready&&el('p',null,verdict.note),
@@ -19087,6 +19080,100 @@ function HallOfFamePage() {
                         React.createElement("span", null, "Primeira franquia campe\u00E3 da nova era da AirBall"),
                         React.createElement("span", null, "Temporada encerrada com campanha de 14 vit\u00F3rias e 3 derrotas"),
                         React.createElement("span", null, "Sequ\u00EAncia invicta de 12 vit\u00F3rias seguidas (12-0)")))))));
+}
+
+const marketHost32='https://airball-trades.stefanocecin.workers.dev';
+let credential32='',google32;
+async function api32(path,body){
+ const token=credential32;
+ const r=await fetch(marketHost32+'/'+path,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(18000)});
+ if(token!==credential32)throw Error('Conta alterada.');
+ if(r.status===401)credential32='';
+ const data=await r.json();if(!r.ok)throw Error(data.error||'Não foi possível atualizar.');return data
+}
+function Market32(){
+ const e=React.createElement,[d,set]=useState(null),[client,C]=useState(''),[tab,T]=useState('Mercado'),[msg,M]=useState(''),[q,Q]=useState(''),[busy,B]=useState(false),[draft,D]=useState(null),[team,F]=useState(''),button=React.useRef(null),seq=React.useRef(0);
+ const my=d?.my,teamName=t=>TEAMS_MASTER.find(x=>x.slug===t)?.name||t,all=d?.players||[],offers=d?.offers||[],fmt=n=>n==null?'—':n.toFixed(1).replace('.',',');
+ const btn=(label,fn,disabled=false,cls='')=>e('button',{onClick:fn,disabled:busy||disabled,className:cls},label);
+ async function refresh(path,body,note){
+ const id=++seq.current;
+ B(true);M('');
+ try{
+ if(path)await api32(path,body);
+ if(path==='offer'){D(null);T('Propostas')}
+ const state=await api32('state');if(id!==seq.current)return;
+ set(state);if(note)M(note)
+ }catch(err){if(id!==seq.current)return;if(!credential32){set(null);D(null);T('Mercado')}M(err.message+' Use Atualizar para conferir o estado da negociação.')}
+ finally{if(id===seq.current)B(false)}
+ }
+ function start(){M('');api32('config').then(c=>{C(c.client);refresh()}).catch(()=>M('O mercado ainda não está conectado. O histórico da liga continua disponível.'))}
+ useEffect(()=>{start();return()=>{seq.current++}},[]);
+ useEffect(()=>{if(!client||d?.email)return;let current=true;
+ if(!google32)google32=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ google32.then(()=>{if(!current||!button.current)return;const g=window.google.accounts.id;
+ g.initialize({client_id:client,callback:x=>{if(current){credential32=x.credential;refresh()}}});
+ button.current.replaceChildren();g.renderButton(button.current,{theme:'filled_black',size:'large',locale:'pt-BR',text:'signin_with'})}).catch(()=>M('Não foi possível carregar o login Google. Reabra a página.'));return()=>{current=false}
+ },[client,d?.email]);
+ useEffect(()=>{if(!d||busy||draft)return;const timeout=setInterval(()=>{if(!document.hidden)refresh()},60000);return()=>clearInterval(timeout)},[d,busy,draft]);
+ const sale={neutral:'Neutro',available:'Disponível',listen:'Escuto propostas',locked:'Intocável'},states={accepted:'Aceita',cancelled:'Cancelada',countered:'Contraproposta enviada',declined:'Recusada',pending:'Pendente'};
+ const pending=offers.filter(o=>o.receiver===my&&o.status==='pending').length;
+ const alerts=all.filter(p=>p.star&&p.sale==='available');
+ const tabs=['Mercado','Mais cobiçados','Jogadores',...(my?['Meu elenco','Meus interesses','Propostas']:[]),...(d?.admin?['Comissário']:[]),'Histórico'];
+ const search=p=>normalizeTeamKey([p.name,teamName(p.team),p.position].join(' ')).includes(normalizeTeamKey(q));
+ const display=all.filter(p=>search(p)&&({'Mercado':p.sale==='available'||p.sale==='listen','Mais cobiçados':p.count>0,'Jogadores':true,'Meu elenco':p.team===my,'Meus interesses':p.star}[tab])).sort((a,b)=>(tab==='Mais cobiçados'?b.count-a.count:0)||b.fantasyPoints-a.fantasyPoints);
+ function open(to,give,get,parent){
+ const asPlayer=p=>({...p,fantasyTeam:teamName(p.team),team:'NBA'});
+ D({to,give:give.map(asPlayer),get:get.map(asPlayer),parent});M('');window.scrollTo(0,0)
+ }
+ const row=p=>e('div',{key:p.id,className:'m32row'},
+ e(PlayerPhoto,{player:p,size:50}),e('div',{className:'m32name'},e('strong',null,p.name),e('small',null,teamName(p.team)+' · '+p.position),
+ !!p.interested?.length&&e('small',null,'Interesse de '+p.interested.map(teamName).join(', '))),
+ e('div',null,e('b',null,fmt(p.fantasyPoints)+' AVG'),e('small',null,p.count+' '+(p.count===1?'interessado':'interessados'))),
+ p.team===my?e('select',{'aria-label':'Disponibilidade de '+p.name,value:p.sale,disabled:busy,onChange:x=>refresh('sale',{id:p.id,status:x.target.value},'Disponibilidade atualizada.')},Object.entries(sale).map(([id,n])=>e('option',{key:id,value:id},n))):
+ e('div',{className:'m32actions'},p.sale!=='neutral'&&e('small',null,sale[p.sale]),my&&btn(p.star?'★ Seguindo':'☆ Interesse',()=>refresh('star',{id:p.id,on:!p.star}),false,p.star?'on':''),my&&btn('Propor',()=>open(p.team,[],[p]),false,'cta')));
+ function renderOffer(o){
+ const own=o.sender===my,pack=o.package,reply=status=>{if(confirm(({accepted:'Aceitar a troca? A execução será feita na ESPN.',declined:'Recusar a proposta?',cancelled:'Cancelar a proposta?'})[status]))refresh('reply',{id:o.id,status})};
+ const side=(t,ps,total)=>e('p',null,e('b',null,teamName(t)+' envia '),ps.map(p=>p.name).join(' + '),' · '+fmt(total));
+ return e('section',{key:o.id,className:'m32offer'},e('small',null,(own?'Enviada':'Recebida')+' · '+new Date(o.created).toLocaleString('pt-BR')+' · '+states[o.status]),
+ side(o.sender,pack.give,pack.check.totalSent),side(o.receiver,pack.get,pack.check.totalReceived),
+ e('small',null,'Honestômetro · '+fmt(pack.check.diffPct)+'% de diferença no envio'),
+ o.status==='accepted'&&e('p',null,'Acordo aceito. Envie o comprovante no grupo e conclua a troca na ESPN.'),
+ o.status==='pending'&&e('div',{className:'m32actions'},own?btn('Cancelar',()=>reply('cancelled')):e(React.Fragment,null,btn('Aceitar',()=>reply('accepted'),false,'cta'),btn('Contraproposta',()=>open(o.sender,pack.get,pack.give,o.id)),btn('Recusar',()=>reply('declined')))))
+ }
+ const banner=msg&&e('p',{role:'status',className:'m32msg'},msg);
+ if(draft&&my)return e('div',{className:'main-wrap m32'},btn('← Voltar ao mercado',()=>D(null)),e('p',null,teamName(my)+' → '+teamName(draft.to)),banner,
+ e(HonestometroPage,{market:{...draft,nameA:teamName(my),nameB:teamName(draft.to),busy,send:(a,b)=>{if(confirm('Enviar proposta para '+teamName(draft.to)+'?'))refresh('offer',{to:draft.to,give:a.map(p=>p.id),get:b.map(p=>p.id),parent:draft.parent},'Proposta enviada.')}}}));
+ return e('div',{className:'main-wrap m32'},
+ e('div',{className:'m32head'},e('div',null,e('small',null,'AIRBALL / DYNASTY LEAGUE'),e('h1',null,'Mercado de trades'),e('span',null,my?teamName(my):'Consulta pública')),
+ e('div',null,d?.email?e('div',{className:'m32actions'},e('small',null,d.email),btn('Sair',()=>{credential32='';window.google?.accounts.id.disableAutoSelect();set(null);T('Mercado');refresh()})):e('div',{ref:button}),btn('Atualizar',()=>client?refresh():start()))),
+ banner,
+ d?.email&&!my&&e('section',{className:'m32offer'},e('b',null,d.pending?'Aguardando aprovação para '+teamName(d.pending):'Solicite acesso à sua franquia'),e('p',null,'O comissário confere sua conta Google antes de liberar negociações.'),
+ e('select',{value:team,onChange:x=>F(x.target.value)},e('option',{value:''},'Escolher franquia'),TEAMS_MASTER.map(t=>e('option',{key:t.slug,value:t.slug},t.name))),btn('Solicitar acesso',()=>refresh('request',{team}),!team,'cta')),
+ my&&(alerts.length>0||pending>0)&&e('div',{className:'m32msg'},pending+' proposta(s) recebida(s) em aberto',alerts.length?' · Disponíveis na sua lista: '+alerts.map(x=>x.name).join(', '):''),
+ e('div',{className:'m32tabs'},tabs.map(t=>e('button',{key:t,className:t===tab?'on':'',onClick:()=>{T(t);Q('');M('')}},t,t==='Propostas'&&pending?' ('+pending+')':''))),
+ tab==='Histórico'||(!client&&msg)?e(TradesPage):!d?e('p',null,busy?'Carregando mercado…':''):tab==='Comissário'?
+ e('div',null,e('p',null,'Confirme com cada GM se o e-mail é dele antes de aprovar. Revogar cancela as propostas em aberto da franquia.'),d.members?.map(x=>e('div',{className:'m32row',key:x.sub},e('div',{className:'m32name'},e('b',null,teamName(x.team)),e('small',null,x.email+' · '+(x.approved?'Ativo':'Pedido'))),!x.approved&&btn('Aprovar',()=>{if(confirm('Vincular '+x.email+' a '+teamName(x.team)+'?'))refresh('approve',x)},false,'cta'),btn(x.approved?'Revogar':'Negar',()=>{if(confirm('Remover vínculo de '+x.email+'?'))refresh('remove',x)})))):
+ tab==='Propostas'?(offers.length?offers.map(renderOffer):e('p',null,'Nenhuma proposta recebida ou enviada.')):
+ e('div',null,e('input',{type:'search',value:q,placeholder:'Buscar jogador, time ou posição',onChange:x=>Q(x.target.value)}),
+ e('p',null,my?'Seu interesse fica visível para o dono do jogador. A liga vê apenas a contagem.':'Entre com Google para marcar interesse ou enviar propostas.'),
+ display.length?display.map(row):e('p',null,tab==='Mercado'?'Nenhum jogador anunciado com esses filtros. Consulte a aba Jogadores.':'Nenhum resultado.')))
+}
+function TradeAlerts32(){
+ const e=React.createElement,[note,N]=useState('');
+ useEffect(()=>{
+ if(!credential32)return;
+ let alive=true;
+ async function sync(){if(document.hidden)return;
+ try{const d=await api32('state');if(!alive||!d.my)return;
+ const n=d.offers.filter(o=>o.receiver===d.my&&o.status==='pending').length;
+ const names=d.players.filter(p=>p.star&&p.sale==='available').map(p=>p.name);
+ const mine=d.players.filter(p=>p.team===d.my&&p.interested?.length).length;
+ N([TEAMS_MASTER.find(t=>t.slug===d.my)?.name,n+' proposta(s) em aberto',mine+' atleta(s) com interessados',names.length?'Disponíveis na sua lista: '+names.join(', '):''].filter(Boolean).join(' · '))}
+ catch{if(alive)N('Entre novamente para consultar os avisos.')}
+ }
+ sync();const t=setInterval(sync,60000);return()=>{alive=false;clearInterval(t)}
+ },[]);
+ return e('a',{href:'#/trades',className:'m32link'},e('b',null,'Mercado de trades →'),e('div',null,note||(credential32?'Abrir negociações':'Entrar com Google para negociar')))
 }
 
 function TradesPage() {
@@ -24175,14 +24262,14 @@ function GMReport({roster,cal,feed}){
 
 function VGM(){
  const s=vUse(),{fav,pick,people,matches,rank,live,cal,err}=s,[edit,E]=useState(false),name=getTeamNameFromRouteSlug(fav);
- if(!name||edit)return V('main',{className:'abWrap vx'},vHead('Escolha sua franquia','CENTRAL DO GM',vLink('#/inicio','Voltar')),vNote('A preferência fica neste navegador. Você pode mudar quando quiser.'),V('div',{onClick:e=>{if(e.target.closest('button')){E(false);window.scrollTo(0,0)}}},V(VPick)),V('button',{onClick:()=>{pick('');location.hash='#/inicio'}},'Continuar como visitante'));
+ if(!name||edit)return V('main',{className:'abWrap vx'},vHead('Escolha sua franquia','CENTRAL DO GM',vLink('#/inicio','Voltar')),vNote('Esta escolha personaliza a Central. Para negociar, entre com o Google na aba Trades.'),V('div',{onClick:e=>{if(e.target.closest('button')){E(false);window.scrollTo(0,0)}}},V(VPick)),V('button',{onClick:()=>{pick('');location.hash='#/inicio'}},'Continuar como visitante'));
  const roster=people.filter(p=>p.owner===fav),r=rank.find(x=>vKey(x.team)===fav),m=matches.find(x=>vIs(x,fav)),w=cal.weeks.find(x=>x.number===live),out=roster.filter(x=>x.status==='OUT'),dtd=roster.filter(x=>x.status==='DAY_TO_DAY');
  const sum=n=>{const a=roster.filter(p=>p.a!=null).slice(0,n);return a.length>=n?vFmt(a.reduce((v,p)=>v+p.a,0)):'—'};
  const active=roster.filter(x=>x.status!=='OUT'),best=MP.optimize(active.map(x=>({...x,central:x.a}))),floor=Math.min(...active.filter(p=>p.a!=null).map(p=>p.a)),free=people.filter(p=>!p.owner&&p.status!=='OUT'&&p.a>floor&&p.gp>=5).slice(0,3);
  const plan=vPlan(people,cal,w,fav,m?.status==='ENCERRADO');
  return V('main',{className:'abWrap vx gmcentral'},V(GMHero,{name,roster,change:()=>E(true)}),
  vStats([['Posição',r?r.position+'º':'—'],['Campanha',r?r.w+'V · '+r.l+'D':'—'],['Zona de playoffs',r?r.position<=8?'Dentro':'Fora':'—'],['Jogos a iniciar',plan?.count??'—']]),
- m&&V(VCard,{m,n:live,w}),V(Agenda26,{out,dtd,free,roster,cal,err}),
+ V(TradeAlerts32),m&&V(VCard,{m,n:live,w}),V(Agenda26,{out,dtd,free,roster,cal,err}),
 
  roster.length>0&&V(GMReport,{key:fav,roster,cal,feed:s.feed}),V(VForm,{team:fav}),!roster.length?vNote(err?'Elencos indisponíveis.':'Atualizando elenco…'):V(React.Fragment,null,vStats([['Melhores 7 · AVG',sum(7)],['Melhores 8 · AVG',sum(8)],['AVG com posições',best.lineup.every(Boolean)?vFmt(best.total):'—'],['Ativos / elenco',(active.length-dtd.length)+' / '+roster.length]]),
  vBox('Elenco e disponibilidade',vNote('AVG de 2026/27. A soma com posições respeita os sete slots, exclui OUT e inclui dúvidas. GP indica partidas disputadas. Saúde histórica disponível para keepers com registro no arquivo da liga.'),vTable(['Jogador','Status','GP','AVG','Proj. ESPN','Δ','Saúde histórica'],roster.map(p=>[vPlayer(p),vStatus(p),p.gp??'—',vFmt(p.a),vFmt(p.proj),vFmt(p.delta),p.health]))),
@@ -24586,7 +24673,7 @@ function App() {
             case 'HONESTÔMETRO': return React.createElement(HonestometroPage, null);
             case 'CALENDÁRIO': return V(VCalendar,{key:location.hash});case 'GM':return V(VGM);case 'GAME':return V(VGame,{key:location.hash});
             case 'HALL DA FAMA': return React.createElement(HallOfFamePage, null);
-            case 'TRADES': return React.createElement(TradesPage, null);
+            case 'TRADES': return React.createElement(Market32, null);
             case 'DRAFT': return React.createElement(DraftPage, null);
             case 'PALPITES DA TEMPORADA': return React.createElement(SeasonPredictionsPage);
             case 'PREVISÕES DA GALERA': return React.createElement(CommunityPredictionsPage);
