@@ -10496,6 +10496,17 @@ input::placeholder,textarea::placeholder{color:#aaa5bb}
 @media(max-width:760px){.xstories,.xrelated{grid-template-columns:1fr;gap:12px}.xlead{grid-column:auto;grid-row:auto}.xstory:not(.xlead){flex-direction:row;align-items:center}.xstory:not(.xlead) img,.xstory:not(.xlead) i{width:25%;flex-shrink:0;font-size:24px;height:100%;min-height:100px}.xstory>div{padding:12px}.xstory h3{font-size:16px}.xstory h2{font-size:24px}.xlead img,.xlead i{height:176px}.xstory small{font-size:10px}.xnav{gap:5px}.xnav a{padding:9px;font-size:12px}.xpdetail summary{grid-template-columns:19px 32px 1fr auto 24px;gap:5px;font-size:12px}.xpdetail summary strong{font-size:17px}.xbar{grid-template-columns:115px 1fr 45px;font-size:11px}.xbar small{display:none}.xprofile h2{font-size:18px}.vx .xtrial .abClub{font-size:20px}.vx .vstats strong{font-size:18px}.xprofile .vlink{margin-left:0}}
 
 </style><script id="air-editions" type="application/json">[]</script><style>.gmcentral .vperson .trade-player-photo{width:48px!important;height:48px!important;flex:0 0 48px!important}.gmcentral .vperson{gap:11px}.gmcentral .vperson b{white-space:normal;overflow-wrap:anywhere}.gmcentral .gmhero{min-height:310px}.gmcentral>.vcard{margin:16px 0;display:block}
+
+.gm28grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px}
+.gm28card{display:block;min-width:0;padding:16px;border:1px solid #ffffff25;background:linear-gradient(115deg,#ffffff09,#ffffff03);border-radius:16px;color:#f8f6ff!important;text-decoration:none;font-variant-numeric:tabular-nums}
+.gm28card:hover,.gm28card:focus-visible{border-color:#ffac60}
+.gm28head,.gm28row>span:first-child{display:flex;align-items:center;gap:9px}
+.gm28head strong{font:500 19px Oswald,sans-serif}.gm28head span{font-size:13px;color:#cfcadd}.gm28head b{margin-left:auto;color:#ffac60}
+.gm28row{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 20% 26%;gap:6px;padding:10px 0;text-align:right;border-top:1px solid #ffffff17;font-size:15px}
+.gm28row>span:first-child{text-align:left;overflow-wrap:anywhere;line-height:1.25}.gm28row img{flex:none}.gm28row strong{color:#77c9ef;font-size:18px}.gm28mine strong{color:#ffac60}
+.gm28labels{font-size:12px;color:#d1cde1;line-height:1.2;border:0;padding:14px 0 7px}
+.gm28bar{background:#545063;display:flex;justify-content:space-between;height:5px;overflow:hidden;border-radius:8px;margin-top:4px}
+@media(max-width:520px){.gm28card{padding:11px}.gm28row{font-size:13px;grid-template-columns:minmax(0,1fr) 18% 28%}.gm28labels{font-size:11px}.gm28row strong{font-size:14px}.gm28row>span:first-child{gap:5px}.gm28row img{width:24px!important;height:24px!important}}
 .ag26 h2{font-size:clamp(24px,3vw,31px)}.ag26 h3{font:500 18px Oswald;margin:20px 0 10px}.agcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px;margin:12px 0 18px}.agp,.agnext{display:flex;align-items:center;gap:13px;border:1px solid #ffffff23;border-radius:15px;padding:15px;background:#ffffff06;color:white!important;text-decoration:none}.agp:hover,.agnext:hover{border-color:var(--accent,#ffc06a)}.agp b,.agp small,.agnext small{display:block}.agp b,.agnext strong{font-size:17px;line-height:1.25;margin:4px 0}.agp small,.agnext small{font-size:13px;color:#e1e1ec}.agp strong{font-size:12px;letter-spacing:1px;color:#78eac1}.agp.red{border-color:#f35768aa;background:linear-gradient(115deg,#9e243d62,#5a172851);border-left:4px solid #ff566e}.agp.red strong{color:#ff9ba6}.agp.amber{border-color:#f9ba525a;border-left:4px solid #ffc559;background:#ee990e15}.agp.amber strong{color:#ffce78}.agp .trade-player-photo{flex-shrink:0;background:#ffffff15}.agnext{margin-top:14px}.agnext>b{margin-left:auto;font-size:22px}
 .evo26 svg{width:100%;display:block;margin:10px 0;touch-action:pan-y}.evtop,.evteam,.evdates{display:flex;align-items:center;justify-content:space-between;gap:6px}.evtop{flex-wrap:wrap}.evtop small,.evtop span{color:#c9c3df;font-size:13px}.evtop strong{color:#ffb16b}.evdates{overflow:auto;margin-bottom:15px;padding-bottom:5px}.vx .evdates button{flex:1;min-width:34px;font-size:clamp(10px,2.6vw,14px);padding:9px 1px}.evteam{border-left:4px solid;margin-top:9px;border-radius:7px;background:#ffffff07;padding:10px;font-size:14px}.evteam span{margin-left:auto}.evteam strong{font:600 21px Oswald;min-width:66px;text-align:right}
 @media(max-width:740px){.gmcentral .gmhero{min-height:264px}.gmcentral .gmfaces img:first-child{height:76%}.gmcentral .gmfaces img:nth-child(2){height:62%}.agp,.agnext{padding:12px;gap:10px}.agp b{font-size:16px}.evdates{gap:3px}.gmcentral .vperson{min-width:145px}.evteam{font-size:13px}}
@@ -24322,13 +24333,13 @@ function GMReport({roster,cal,feed}){
 function VGM(){
  const s=vUse(),{fav,pick,people,matches,rank,live,cal,err}=s,[edit,E]=useState(false),name=getTeamNameFromRouteSlug(fav);
  if(!name||edit)return V('main',{className:'abWrap vx'},vHead('Escolha sua franquia','CENTRAL DO GM',vLink('#/inicio','Voltar')),vNote('A preferência fica neste navegador. Você pode mudar quando quiser.'),V('div',{onClick:e=>{if(e.target.closest('button')){E(false);window.scrollTo(0,0)}}},V(VPick)),V('button',{onClick:()=>{pick('');location.hash='#/inicio'}},'Continuar como visitante'));
- const roster=people.filter(p=>p.owner===fav),r=rank.find(x=>vKey(x.team)===fav),m=matches.find(x=>vIs(x,fav)),w=cal.weeks.find(x=>x.number===live),next=cal.weeks.find(x=>x.number===live+1),out=roster.filter(x=>x.status==='OUT'),dtd=roster.filter(x=>x.status==='DAY_TO_DAY');
+ const roster=people.filter(p=>p.owner===fav),r=rank.find(x=>vKey(x.team)===fav),m=matches.find(x=>vIs(x,fav)),w=cal.weeks.find(x=>x.number===live),out=roster.filter(x=>x.status==='OUT'),dtd=roster.filter(x=>x.status==='DAY_TO_DAY');
  const sum=n=>{const a=roster.filter(p=>p.a!=null).slice(0,n);return a.length>=n?vFmt(a.reduce((v,p)=>v+p.a,0)):'—'};
  const active=roster.filter(x=>x.status!=='OUT'),best=MP.optimize(active.map(x=>({...x,central:x.a}))),floor=Math.min(...active.filter(p=>p.a!=null).map(p=>p.a)),free=people.filter(p=>!p.owner&&p.status!=='OUT'&&p.a>floor&&p.gp>=5).slice(0,3);
- const plan=vPlan(people,cal,w,fav,m?.status==='ENCERRADO'),pair=next?.pairs.find(o=>o.some(t=>vKey(t)===fav)),other=pair?.find(t=>vKey(t)!==fav),mine=vPlan(people,cal,next,fav),theirs=other&&vPlan(people,cal,next,vKey(other));
+ const plan=vPlan(people,cal,w,fav,m?.status==='ENCERRADO');
  return V('main',{className:'abWrap vx gmcentral'},V(GMHero,{name,roster,change:()=>E(true)}),
  vStats([['Posição',r?r.position+'º':'—'],['Campanha',r?r.w+'V · '+r.l+'D':'—'],['Zona de playoffs',r?r.position<=8?'Dentro':'Fora':'—'],['Jogos a iniciar',plan?.count??'—']]),
- m&&V(VCard,{m,n:live,w}),V(Agenda26,{out,dtd,free,roster,cal,other,next,mine,theirs,err}),
+ m&&V(VCard,{m,n:live,w}),V(Agenda26,{out,dtd,free,roster,cal,err}),
 
  roster.length>0&&V(GMReport,{key:fav,roster,cal,feed:s.feed}),V(VForm,{team:fav}),!roster.length?vNote(err?'Elencos indisponíveis.':'Atualizando elenco…'):V(React.Fragment,null,vStats([['Melhores 7 · AVG',sum(7)],['Melhores 8 · AVG',sum(8)],['AVG com posições',best.lineup.every(Boolean)?vFmt(best.total):'—'],['Ativos / elenco',(active.length-dtd.length)+' / '+roster.length]]),
  vBox('Elenco e disponibilidade',vNote('AVG de 2026/27. A soma com posições respeita os sete slots, exclui OUT e inclui dúvidas. GP indica partidas disputadas. Saúde histórica disponível para keepers com registro no arquivo da liga.'),vTable(['Jogador','Status','GP','AVG','Proj. ESPN','Δ','Saúde histórica'],roster.map(p=>[vPlayer(p),vStatus(p),p.gp??'—',vFmt(p.a),vFmt(p.proj),vFmt(p.delta),p.health]))),
@@ -24361,7 +24372,29 @@ function vArchive(n,m,raw,recap){
  const daily=days26(n,m,raw,recap);
  return {box,daily}
 }
-function Agenda26({out,dtd,free,roster,cal,other,next,mine,theirs,err}){
+
+function Upcoming28(){
+ const s=vUse(),{cal,live,fav,people,feed,err}=s;
+ const rounds=React.useMemo(()=>cal.weeks.filter(w=>w.number>live).sort((a,b)=>a.number-b.number).flatMap(w=>{
+ const pair=w.pairs?.find(p=>p.length===2&&p.every(Boolean)&&p.some(t=>vKey(t)===fav));
+ return pair?[{w,m:{home:pair[0],away:pair[1],status:'AGENDADO'}}]:[]
+ }).slice(0,2).map(({w,m})=>({w,m,model:vModel(m,s,w)})),[cal,live,fav,people,feed.error]);
+ if(!rounds.length)return null;
+ return V('div',{className:'gm28'},V('h3',null,rounds.length===2?'Próximas rodadas':'Próxima rodada'),
+ V('div',{className:'gm28grid'},...rounds.map(({w,m,model})=>{
+ const order=vKey(m.home)===fav?[0,1]:[1,0];
+ return V('a',{className:'gm28card',key:w.number,href:vUrl(w.number,m)},
+ V('div',{className:'gm28head'},V('strong',null,'Rodada '+w.number),V('span',null,vPeriod(w)),V('b',{'aria-hidden':true},'↗')),
+ V('div',{className:'gm28row gm28labels'},V('span',null,'Franquia'),V('span',null,'Jogos elegíveis'),V('span',null,'Chance de vitória')),
+ ...order.map((i,j)=>{
+ const name=i?m.away:m.home,side=model?.sides[i];
+ return V('div',{key:i,className:'gm28row'+(j?'':' gm28mine')},V('span',null,V(TeamLogo,{team:name,size:32}),V('b',null,getTeam(name).name)),V('b',null,side?.count??'—'),V('strong',null,model?vFmt(model.chance[i])+'%':'—'))
+ }),
+ model?V('div',{className:'gm28bar','aria-hidden':true},...order.map((i,j)=>V('i',{key:i,style:{width:model.chance[i]+'%',background:j?'#77c9ef':'#ffac60'}}))):vNote(err||feed.error||people.length?'Projeção indisponível.':'Carregando elencos…'))
+ })),
+ rounds.some(r=>r.model)&&vNote('Projeções com os elencos atuais e a melhor escalação de cada dia. A chance de empate fica fora dos percentuais de vitória.'))
+}
+function Agenda26({out,dtd,free,roster,cal,err}){
  const games=(cal.games||[]).filter(g=>Date.parse(g.utc)>Date.now()&&!/FINAL|POSTPONED|CANCELED/i.test(g.status)).sort((a,b)=>Date.parse(a.utc)-Date.parse(b.utc));
  const alerts=[...out,...dtd],match=p=>games.find(g=>[g.home,g.away].includes(MP.nba(p.nba)));
  function card(p,kind){
@@ -24373,7 +24406,7 @@ function Agenda26({out,dtd,free,roster,cal,other,next,mine,theirs,err}){
  return V('section',{className:'vbox ag26'},V('div',{className:'gmrow'},V('h2',null,'Agenda e alertas'),V('b',null,out.length+' fora  ·  '+dtd.length+' em dúvida')),
  alerts.length?V('div',{className:'agcards'},...alerts.map(p=>card(p,p.status==='OUT'?'red':'amber'))):vNote(err?'Sem atualização da ESPN.':roster.length?'Nenhum jogador fora ou em dúvida.':'Carregando elenco…'),
  playing.length>0&&V('div',{className:'agday'},V('h3',null,'Próximos jogos · '+vDate(day)+' · Brasília'),V('div',{className:'agcards'},...playing.map(p=>{const g=match(p);return V('a',{key:p.id,className:'agp',href:'#/jogador/'+p.id},V(PlayerPhoto,{player:p,size:48}),V('div',null,V('b',null,p.name),V('small',null,g.away+' × '+g.home+' · '+new Date(g.utc).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}))))}))),
- other&&V('a',{className:'agnext',href:'#/calendario/'+next.number},V(TeamLogo,{team:other,size:50}),V('div',null,V('strong',null,'Rodada '+next.number+' · '+getTeam(other).name),V('small',null,vPeriod(next)+(mine&&theirs?' · Jogos elegíveis '+mine.count+' × '+theirs.count:''))),V('b',null,'→')),
+ V(Upcoming28),
  free.length>0&&V('div',null,V('h3',null,'Livres acima da menor AVG ativa do elenco'),V('div',{className:'agcards'},...free.map(p=>card(p,'green')))),vLink('#/jogadores','Ver jogadores →'))
 }
 function days26(n,m,raw,recap){
