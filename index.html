@@ -24149,7 +24149,7 @@ function vPlayers(data){const base=vRead('gm25.stats',gmStart.stats),end=Math.ro
 }
 const vCache=new Map();
 function vLoad(path,ttl=60000){const c=vCache.get(path);if(c&&Date.now()-c.at<ttl)return c.p;
- const p=fetch(new URL(path,LEAGUE_PLAYERS_API_URL),{signal:AbortSignal.timeout(16000)}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()}).catch(e=>{vCache.delete(path);throw e});vCache.set(path,{at:Date.now(),p});return p}
+ const p=fetch(new URL(path,LEAGUE_PLAYERS_API_URL),{signal:AbortSignal.timeout(path.startsWith('/week-recap')?65000:16000)}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()}).catch(e=>{vCache.delete(path);throw e});vCache.set(path,{at:Date.now(),p});return p}
 function vSession(feed,page){
  const [fav,select]=useState(()=>vRead('team','')),[people,update]=useState([]),[err,error]=useState(false),[seen,visit]=useState(()=>vRead('seen',false));
  const pick=t=>{select(t);visit(true);vSave('team',t);vSave('seen',true)};
@@ -24380,7 +24380,7 @@ function days26(n,m,raw,recap){
  const game=raw?.matchups.find(x=>vKey(x.home.name)===vKey(m.home)&&vKey(x.away.name)===vKey(m.away));
  if(!game)return {};
  const ids=[game.home.teamId,game.away.teamId],days={};
- for(const d of recap?.days||[]){const pair=ids.map(id=>d.points?.[id]);if(pair.every(Number.isFinite))days[d.id]=pair}
+ for(const d of recap?.days||[]){const pair=ids.map(id=>d.points?.[id]);if(pair.some(Number.isFinite))days[d.id]=pair.map(x=>Number.isFinite(x)?x:null)}
  if(n===7&&!Object.keys(days).length&&ids.every(id=>R7_DATA.daily[id]))R7_DATA.daily[ids[0]].forEach((_,i)=>days[42+i]=ids.map(id=>R7_DATA.daily[id][i]));
  return days
 }
@@ -24391,13 +24391,13 @@ function VChart({m,n,w,daily,table}){
  if(!now||now<start)return vNote('Aguardando o início da rodada.');
  let sum=[0,0],rows=[],missing=false,adjust=null;
  for(let id=start;id<=now;id++){
- const last=id===now,d=last&&sum&&(!final||!daily[id])?scores.map((v,k)=>Math.round((v-sum[k])*100)/100):daily[id];
- if(!d)missing=true;if(last&&final&&sum&&d)adjust=scores.map((v,k)=>Math.round((v-sum[k]-d[k])*100)/100);
- sum=last?scores:d&&sum?d.map((v,k)=>v+sum[k]):null;
+ const last=id===now,pair=scores.map((v,k)=>daily[id]?.[k]??(last&&sum?Math.round((v-sum[k])*100)/100:null)),d=pair.some(Number.isFinite)?pair:null;
+ if(!pair.every(Number.isFinite))missing=true;if(last&&sum&&pair.every(Number.isFinite))adjust=scores.map((v,k)=>Math.round((v-sum[k]-d[k])*100)/100);
+ sum=last?scores:pair.every(Number.isFinite)&&sum?d.map((v,k)=>v+sum[k]):null;
  rows.push({date:vDate(dates[id-start]),d,sum,tag:last&&live?(s.feed.error?'Última leitura':'AO VIVO'):d?'Final':'Sem parcial',id})
  }
- const hint=adjust?.some(v=>v!==0)?vNote('Ajuste entre os fechamentos diários e o placar final da ESPN · '+adjust.map((v,k)=>v?names[k]+' '+(v>0?'+':'')+vFmt(v)+' FP':'').filter(Boolean).join(' · ')):missing?vNote('Alguns fechamentos ainda não estão disponíveis na ESPN. O placar acumulado aparece na última data.'):null;
- if(table)return vBox('Pontuação por dia',vTable(['Data',...names],rows.map(r=>[r.date+' · '+r.tag,...[0,1].map(k=>vFmt(r.d?.[k]))])),hint);
+ const hint=adjust?.some(v=>v!==0)?vNote('Diferença entre a soma diária e o placar da ESPN · '+adjust.map((v,k)=>v?names[k]+' '+(v>0?'+':'')+vFmt(v)+' FP':'').filter(Boolean).join(' · ')):missing?vNote('Alguns fechamentos ainda não estão disponíveis na ESPN. O placar acumulado aparece na última data.'):null;
+ if(table)return vBox('Pontuação por dia',vTable(['Data',...names],[...rows.map(r=>[r.date+' · '+r.tag,...[0,1].map(k=>vFmt(r.d?.[k]))]),['Total ESPN',...scores.map(vFmt)]]),hint);
  const r=rows.find(o=>o.id===sel)||rows.at(-1),colors=['#ff9e50','#63d5ff'],high=Math.max(1,...rows.flatMap(o=>o.sum||[])),low=Math.min(0,...rows.flatMap(o=>o.sum||[])),x=i=>12+576*(i+1)/rows.length,y=a=>166-150*(a-low)/(high-low);
  return V('div',{className:'evo26'},V('div',{className:'evtop'},V('b',null,'Placar acumulado'),V('small',null,live?abStamp(s.feed):'Rodada encerrada')),
  V('svg',{viewBox:'0 0 600 182',role:'img','aria-label':'Pontuação acumulada de cada franquia por dia',onPointerMove:e=>{const b=e.currentTarget.getBoundingClientRect();set(rows[Math.max(0,Math.min(rows.length-1,Math.round(((e.clientX-b.left)*600/b.width-12)*rows.length/576)-1))].id)},onPointerLeave:()=>set(null)},
@@ -24415,10 +24415,40 @@ function VChart({m,n,w,daily,table}){
 
 
 
+
+function Box27({m,raw,recap,w}){
+ const [id,set]=useState(0),days=recap?.days||[],game=raw?.matchups?.find(g=>String(g.id)===String(m.id));
+ if(!game||!days.length)return vNote(recap?.error?'Não foi possível carregar as escalações. Nova tentativa em até um minuto.':recap?'A ESPN ainda não enviou as escalações diárias desta rodada.':'Carregando escalações da ESPN…');
+ const label=d=>vDate(new Date(Date.parse('2026-10-20')+(d.id-1)*86400000).toISOString().slice(0,10));
+ const selected=id?days.filter(d=>d.id===id):days;
+ return V(React.Fragment,null,
+ vBox('Escalações da ESPN',V('div',{className:'evdates',style:{display:'flex',flexWrap:'wrap',gap:6}},...[{id:0},...days].map(d=>V('button',{key:d.id,type:'button','aria-pressed':id===d.id,onClick:()=>set(d.id),style:{padding:'9px 13px',borderRadius:8,border:'1px solid #554c68',cursor:'pointer',background:id===d.id?'#ff9e50':'#231c34',color:id===d.id?'#181021':'white'}},d.id?label(d):'Rodada'))),
+ vNote('Somente titulares. Dias conta as escalações, inclusive quando o atleta não entrou em quadra. O traço indica pontuação indisponível.')),
+ ...[game.home,game.away].map((team,i)=>{
+ const key=team.teamId,players=new Map(),missing=[];
+ for(const d of selected){
+ const rows=d.lineups?.[key];
+ if(!rows){missing.push(label(d));continue}
+ for(const p of rows){
+ const row=players.get(p.id)||{...p,total:0,count:0,known:0};
+ row.count++;if(Number.isFinite(p.points)){row.known++;row.total+=p.points}
+ players.set(p.id,row)
+ }}
+ const list=[...players.values()].sort((a,b)=>(b.known?b.total:-Infinity)-(a.known?a.total:-Infinity)||a.name.localeCompare(b.name));
+ const score=id?selected[0]?.points?.[key]:[m.scoreH,m.scoreA][i];
+ const partial=list.some(p=>p.known<p.count);
+ const diff=Number.isFinite(score)?Math.round((score-list.reduce((s,p)=>s+p.total,0))*100)/100:null;
+ return vBox(getTeam(team.name).name+' · '+vFmt(score)+' FP',
+ list.length?vTable(['Atleta',id?'Vaga':'Dias','Pontos'],list.map(p=>[V('a',{href:'#/jogador/'+p.id,style:{color:'inherit'}},p.name),id?p.slot:p.count,p.known?vFmt(p.total)+(p.known<p.count?' *':''):'—'])):vNote(missing.length?'Escalação indisponível.':'Nenhum titular registrado.'),
+ missing.length?vNote('Sem escalação em '+missing.join(', ')+'.'):null,
+ partial&&!id?vNote('* Soma parcial dos dias com pontos disponíveis.'):null,
+ diff&&list.length?vNote('Diferença entre o placar e os pontos individuais disponíveis · '+vFmt(diff)+' FP'):null)
+ }))
+}
 function VGame(){
  const s=vUse(),[, ,week,slug]=location.hash.split('/'),n=Number(week),{w,games,raw}=VWeek(n),m=games.find(x=>vKey(x.home)===slug||vKey(x.away)===slug);
  const [tab,T]=useState('Visão geral'),[recap,R]=useState(null),[past,P]=useState(null);
- useEffect(()=>{let ok=true;if(n<=s.live&&tab!=='Histórico')vLoad('/week-recap?week='+n,60000).then(r=>{if(ok&&r.matchupPeriodId===n)R(r)}).catch(()=>{});return()=>{ok=false}},[n,s.live,tab,Math.floor(Date.now()/60000)]);
+ useEffect(()=>{let ok=true;if(n<=s.live&&tab!=='Histórico')vLoad('/week-recap?week='+n,60000).then(r=>{if(ok&&r.matchupPeriodId===n)R(r)}).catch(()=>{if(ok)R(old=>old?.matchupPeriodId===n&&old.days?old:{matchupPeriodId:n,error:true})});return()=>{ok=false}},[n,s.live,tab,Math.floor(Date.now()/60000)]);
  useEffect(()=>{let ok=true;if(tab==='Histórico'&&!past)(async()=>{const all=[];for(let j=1;j<Math.min(n,s.live);j++){if(!ok)return;try{const p=await vLoad('/matchups?week='+j,3600000);if(p.matchupPeriodId===j)all.push(...liveCarouselRows(p,s.cal))}catch{}}if(ok)P(all)})();return()=>{ok=false}},[tab,n,s.live]);
  const model=React.useMemo(()=>vModel(m,s,w),[m,s.people,w,s.feed.error,s.live]);
  if(!m)return V('main',{className:'abWrap vx'},vNote('Confronto indisponível ou em atualização.'),vLink('#/calendario','Calendário'));
@@ -24432,8 +24462,8 @@ function VGame(){
  V('section',{className:'varena'},V('small',null,(s.feed.error&&n===s.live?'ÚLTIMA LEITURA':m.status)+'   /   '+(n===s.live?abStamp(s.feed):'AIRBALL')),V('div',{className:'vduel'},...names.map((t,i)=>V('div',{key:t},V(TeamLogo,{team:t,size:76}),V('h2',null,getTeam(t).name),V(VScore,{n:scores[i]}),model&&V('small',null,vFmt(model.chance[i])+'% de vitória · '+model.sides[i].count+' jogos')))),model&&V('div',{className:'vprob',style:{background:'linear-gradient(90deg,#ff873d '+model.chance[0]+'%,#aaa '+model.chance[0]+'%,#aaa '+(100-model.chance[1])+'%,#7c66bb '+(100-model.chance[1])+'%)'}}),vNote(insight)),
  vTab(['Visão geral','Box Score','Dia a dia','Estatísticas','Projeções','Histórico'],tab,T),
  tab==='Visão geral'&&V(React.Fragment,null,vBox('Evolução do confronto',V(VChart,{key:n+m.home,m,n,w,daily})),vBox('Cenário da rodada',forecast),leader&&vBox('Destaque do arquivo',vPlayer({...leader,nba:'FP',position:vFmt(leader.total)}))),
- tab==='Box Score'&&V(React.Fragment,null,vNote('Pontos individuais registrados na rodada. Os arquivos da liga podem listar somente destaques. Não somamos os elencos de hoje a resultados antigos.'),...names.map((name,i)=>vBox(getTeam(name).name,box[i].length?vTable(['Atleta','Pontos'],box[i].map(p=>[p.name,vFmt(p.total)])):vNote('A ESPN não forneceu a pontuação individual, titulares ou banco desta rodada.')))),
- tab==='Dia a dia'&&V(React.Fragment,null,V(VChart,{m,n,w,daily,table:true}),model?model.sides.map(p=>vBox(p.name+' · escalação projetada',...p.days.map(d=>V('details',{key:d.date},V('summary',null,vDate(d.date)+' · '+vFmt(d.total)+' FP'),vTable(['Slot','Atleta','Média usada'],d.lineup.map((x,i)=>[MP.slots[i],x?.name||'—',vFmt(x?.central)])),vNote('Banco projetado: '+(d.bench.map(x=>x.name).join(', ')||'—')+' · Fora: '+(d.out.map(x=>x.name).join(', ')||'—')))))):null),
+ tab==='Box Score'&&V(Box27,{key:n+'-'+m.id,m,raw,w,recap:recap?.matchupPeriodId===n?recap:null}),
+ tab==='Dia a dia'&&V(React.Fragment,null,V(VChart,{m,n,w,daily,table:true}),recap?.days?.some(d=>d.derived?.some(k=>raw?.matchups?.find(g=>g.id===m.id&&[g.home.teamId,g.away.teamId].includes(k))))&&vNote('Um dia sem parcial foi calculado pela diferença para o total da ESPN.'),V('button',{className:'vbtn',onClick:()=>T('Box Score')},'Ver escalações e pontos por jogador →')),
  tab==='Estatísticas'&&vBox('Comparativo atual',vTable(['Indicador',...names],['Posição','Campanha','PF','PS','Elenco atual','Fora','Em dúvida'].map((label,j)=>[label,...names.map(t=>{const r=s.feed.payload?.standings?.find(x=>vKey(x.name)===vKey(t)),p=s.people.filter(x=>x.owner===vKey(t));return [r?.position,r?r.wins+'–'+r.losses:null,vFmt(r?.pointsFor),vFmt(r?.pointsAgainst),p.length||null,p.length?p.filter(x=>x.status==='OUT').length:null,p.length?p.filter(x=>x.status==='DAY_TO_DAY').length:null][j]??'—'})]))),
  tab==='Projeções'&&vBox('Simulação',forecast),tab==='Histórico'&&vBox('Encontros anteriores · 2026/27',!history?vNote('Consultando rodadas…'):history.length?history.map(x=>vNote(x.period+' · '+x.home+' '+vFmt(x.scoreH)+' × '+vFmt(x.scoreA)+' '+x.away)):vNote('Nenhum encontro encontrado nas rodadas anteriores disponíveis.'),vLink('#/historico','Consultar os Anais →')))
 }
