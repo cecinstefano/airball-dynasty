@@ -24456,15 +24456,15 @@ function Box27({m,raw,recap,w}){
  const selected=id?days.filter(d=>d.id===id):days;
  return V(React.Fragment,null,
  vBox('Escalações da ESPN',V('div',{className:'evdates',style:{display:'flex',flexWrap:'wrap',gap:6}},...[{id:0},...days].map(d=>V('button',{key:d.id,type:'button','aria-pressed':id===d.id,onClick:()=>set(d.id),style:{padding:'9px 13px',borderRadius:8,border:'1px solid #554c68',cursor:'pointer',background:id===d.id?'#ff9e50':'#231c34',color:id===d.id?'#181021':'white'}},d.id?label(d):'Rodada'))),
- vNote('Somente titulares. Dias conta as escalações, inclusive quando o atleta não entrou em quadra. O traço indica pontuação indisponível.')),
+ vNote(id?'Somente titulares. O traço indica pontuação indisponível.':'FP/jogo é o total do confronto dividido pelos dias com pontuação positiva ou negativa. Dias com zero pontos ficam fora da média.')),
  ...[game.home,game.away].map((team,i)=>{
  const key=team.teamId,players=new Map(),missing=[];
  for(const d of selected){
  const rows=d.lineups?.[key];
  if(!rows){missing.push(label(d));continue}
  for(const p of rows){
- const row=players.get(p.id)||{...p,total:0,count:0,known:0};
- row.count++;if(Number.isFinite(p.points)){row.known++;row.total+=p.points}
+ const row=players.get(p.id)||{...p,total:0,count:0,known:0,scoredDays:0};
+ row.count++;if(Number.isFinite(p.points)){row.known++;if(p.points!==0)row.scoredDays++;row.total+=p.points}
  players.set(p.id,row)
  }}
  const list=[...players.values()].sort((a,b)=>(b.known?b.total:-Infinity)-(a.known?a.total:-Infinity)||a.name.localeCompare(b.name));
@@ -24472,9 +24472,9 @@ function Box27({m,raw,recap,w}){
  const partial=list.some(p=>p.known<p.count);
  const diff=Number.isFinite(score)?Math.round((score-list.reduce((s,p)=>s+p.total,0))*100)/100:null;
  return vBox(getTeam(team.name).name+' · '+vFmt(score)+' FP',
- list.length?vTable(['Atleta',id?'Vaga':'Dias','Pontos'],list.map(p=>[V('a',{href:'#/jogador/'+p.id,style:{color:'inherit'}},p.name),id?p.slot:p.count,p.known?vFmt(p.total)+(p.known<p.count?' *':''):'—'])):vNote(missing.length?'Escalação indisponível.':'Nenhum titular registrado.'),
+ list.length?vTable(id?['Atleta','Vaga','Pontos']:['Atleta','Dias','Total (FP)','FP/jogo'],list.map(p=>[V('a',{href:'#/jogador/'+p.id,style:{color:'inherit'}},p.name),id?p.slot:p.scoredDays,p.known?vFmt(p.total)+(p.known<p.count||missing.length?' *':''):'—',...id?[]:[p.scoredDays?vFmt(p.total/p.scoredDays)+(p.known<p.count||missing.length?' *':''):'—']])):vNote(missing.length?'Escalação indisponível.':'Nenhum titular registrado.'),
  missing.length?vNote('Sem escalação em '+missing.join(', ')+'.'):null,
- partial&&!id?vNote('* Soma parcial dos dias com pontos disponíveis.'):null,
+ (partial||missing.length)&&!id&&list.length?vNote('* Total e média calculados com os dados disponíveis.'):null,
  diff&&list.length?vNote('Diferença entre o placar e os pontos individuais disponíveis · '+vFmt(diff)+' FP'):null)
  }))
 }
