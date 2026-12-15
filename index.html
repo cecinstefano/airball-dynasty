@@ -24319,7 +24319,7 @@ function vPlayers(data,stats35){const base=stats35||vRead('gm25.stats',gmStart.s
  const team=p.fantasyTeam&&p.fantasyTeam!=='Livre'?vKey(p.fantasyTeam):'';
  const series=[...dates.map(d=>log[d]?.[key]?.[1]),a].filter(x=>x!=null);
  const yahoo=AirBallTradeRules.baseAverage({name:p.name,proTeam:p.proTeam}).value;
- return {...p,id:key,a,proj,gp,series,yahoo,ia:ia.get(key)??null,health:health.get(p.name)||'—',old:vN(p.avg2025),delta:a!=null&&proj!=null?a-proj:null,central:a??proj,form35:recentAvg35(base,key),nba:p.proTeam||p.team,owner:team,seven:gmSlice(base.data[key]||[],end,7).avg,fifteen:gmSlice(base.data[key]||[],end,15).avg,thirty:gmSlice(base.data[key]||[],end,30).avg,keeper:!!p.isKeeper}
+ return {...p,id:key,a,proj,gp,series,yahoo,ia:ia.get(key)??null,health:health.get(p.name)||'—',old:vN(p.avg2025),delta:a!=null&&proj!=null?a-proj:null,central:a??proj,form35:recentAvg35(base,key),history36:(base.data?.[key]||[]).map(g=>g[1]).filter(Number.isFinite),nba:p.proTeam||p.team,owner:team,seven:gmSlice(base.data[key]||[],end,7).avg,fifteen:gmSlice(base.data[key]||[],end,15).avg,thirty:gmSlice(base.data[key]||[],end,30).avg,keeper:!!p.isKeeper}
  }).sort((a,b)=>(b.a??-999)-(a.a??-999));
  log[day]=today;for(let k in log)if(+k<day-31)delete log[k];vSave('averages',log);return players
 }
@@ -24382,20 +24382,60 @@ function vPlan(people,cal,w,key,final,locks){
  const players=days.flatMap(d=>d.lineup.filter(Boolean));
  return {days,players,count:players.length,total:days.reduce((s,d)=>s+d.total,0)}
 }
+// Historical residuals preserve each player's unusual highs and lows.
+// Pool by scoring level to stabilize short samples. No projection is a final score.
+const samples36=new WeakMap();
+function profiles36(people){
+ if(samples36.has(people))return samples36.get(people);
+ const buckets=new Map(),own=new Map(),all=[];
+ for(const p of people){
+  const xs=p.history36||[];if(xs.length<2||p.a==null)continue;
+  const avg=xs.reduce((a,b)=>a+b,0)/xs.length,values=xs.map(v=>v-avg);
+  own.set(p.id,values);
+  if(xs.length<5)continue;
+  const band=Math.floor(p.a/10);
+  if(!buckets.has(band))buckets.set(band,[]);
+  buckets.get(band).push(...values);all.push(...values)
+ }
+ const profile=p=>{
+  const ownGames=own.get(p.id)||[],bucket=buckets.get(Math.floor(p.a/10)),pool=bucket?.length>=40?bucket:all;
+  return {avg:p.central,ownGames,pool,weight:ownGames.length/(ownGames.length+8),miss:p.status==='DAY_TO_DAY'?.25:.03}
+ };
+ samples36.set(people,profile);return profile
+}
+function chance36(x){
+ if(x>99.9)return '>99,9%';
+ if(x<0.1)return '<0,1%';
+ return x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'
+}
+function draw36(p,rand){
+ if(rand()<p.miss)return 0;
+ const xs=rand()<p.weight?p.ownGames:p.pool;
+ const swing=xs.length?xs[Math.floor(rand()*xs.length)]:(rand()+rand()+rand()+rand()-2)*1.732*Math.max(7,p.avg*.45);
+ return Math.round((p.avg+swing)*2)/2
+}
 function vModel(m,s,w){
  if(!m||!w||m.status==='ENCERRADO'||s.feed.error||w.number<s.live)return null;
  const sides=[m.home,m.away].map((n,i)=>{let p=vPlan(s.people,s.cal,w,vKey(n),false,s.locks);return p&&{...p,name:n,score:(i?m.scoreA:m.scoreH)??0}});if(!sides.every(Boolean))return null;
  const [a,b]=sides,base=a.score-b.score;
  if(!a.count&&!b.count)return null;
+ const profile=profiles36(s.people),lists=sides.map(x=>x.players.map(profile)),runs=10000;
  let seed=117+Number(w.number),rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
- const roll=x=>x.players.reduce((v,p)=>v+(p.status==='DAY_TO_DAY'&&rand()<.25?0:Math.round((p.central+Math.max(6,p.central*.35)*(rand()+rand()+rand()+rand()-2)*1.732)*2)/2),0);
- let wins=0,ties=0;for(let j=0;j<10000;j++){const d=base+roll(a)-roll(b);if(d>0)wins++;else if(d===0)ties++}
- return {sides,chance:[wins/100,(10000-wins-ties)/100],ties:ties/100}
+ const roll=list=>{let sum=0;for(const p of list)sum+=draw36(p,rand);return sum};
+ let wins=0,ties=0;
+ const scores=[new Float64Array(runs),new Float64Array(runs)];
+ for(let j=0;j<runs;j++){
+  const x=a.score+roll(lists[0]),y=b.score+roll(lists[1]);
+  scores[0][j]=x;scores[1][j]=y;
+  if(x>y)wins++;else if(x===y)ties++
+ }
+ const ranges=scores.map(xs=>{xs.sort();return [xs[1000],xs[8999]]});
+ return {sides,ranges,chance:[wins/100,(runs-wins-ties)/100],ties:ties/100}
 }
 function VCard({m,n,w}){
  const s=vUse(),model=React.useMemo(()=>vModel(m,s,w),[s.people,m,w,s.feed.error,s.live,s.locks,s.cal]);
  return V('a',{href:vUrl(n,m),className:'vcard '+(vIs(m,s.fav)?'vfav':'')},V('small',null,s.feed.error&&s.live===n?'ÚLTIMA LEITURA':m.status),
- ...[m.home,m.away].map((name,i)=>{const r=s.rank.find(r=>vKey(r.name)===vKey(name)),p=model?.sides[i];return V('div',{className:'vside',key:name},V(TeamLogo,{team:name,size:42}),V('div',null,V('b',null,getTeam(name).name),V('small',null,p?p.count+' jogos • '+vFmt(model.chance[i])+'% de vitória':r?'Campanha atual · '+r.w+'V '+r.l+'D':'')),V(VScore,{n:i?m.scoreA:m.scoreH}))}),V('footer',null,'Game Center  ↗'))
+ ...[m.home,m.away].map((name,i)=>{const r=s.rank.find(r=>vKey(r.name)===vKey(name)),p=model?.sides[i];return V('div',{className:'vside',key:name},V(TeamLogo,{team:name,size:42}),V('div',null,V('b',null,getTeam(name).name),V('small',null,p?p.count+' jogos • '+chance36(model.chance[i])+' de vitória':r?'Campanha atual · '+r.w+'V '+r.l+'D':'')),V(VScore,{n:i?m.scoreA:m.scoreH}))}),V('footer',null,'Game Center  ↗'))
 }
 function VCalendar(){
  const {live,cal,rank,fav,feed}=vUse(),[sel,S]=useState(+location.hash.split('/')[2]||0),[team,T]=useState(''),n=sel||live||1,{w,games}=VWeek(n),rail=React.useRef(null);
@@ -24587,7 +24627,7 @@ function Upcoming28(){
  V('div',{className:'gm28row gm28labels'},V('span',null,'Franquia'),V('span',null,'Jogos elegíveis'),V('span',null,'Chance de vitória')),
  ...order.map((i,j)=>{
  const name=i?m.away:m.home,side=model?.sides[i];
- return V('div',{key:i,className:'gm28row'+(j?'':' gm28mine')},V('span',null,V(TeamLogo,{team:name,size:32}),V('b',null,getTeam(name).name)),V('b',null,side?.count??'—'),V('strong',null,model?vFmt(model.chance[i])+'%':'—'))
+ return V('div',{key:i,className:'gm28row'+(j?'':' gm28mine')},V('span',null,V(TeamLogo,{team:name,size:32}),V('b',null,getTeam(name).name)),V('b',null,side?.count??'—'),V('strong',null,model?chance36(model.chance[i]):'—'))
  }),
  model?V('div',{className:'gm28bar','aria-hidden':true},...order.map((i,j)=>V('i',{key:i,style:{width:model.chance[i]+'%',background:j?'#77c9ef':'#ffac60'}}))):vNote(err||feed.error||people.length?'Projeção indisponível.':'Carregando elencos…'))
  })),
@@ -24703,10 +24743,10 @@ function VGame(){
  const history=past?.filter(x=>vIs(x,vKey(m.home))&&vIs(x,vKey(m.away)));
  const line=model?.sides.map(p=>p.score+p.total),diff=model?line[0]-line[1]:null;
  const insight=scores.includes(null)?'Aguardando o início da rodada.':gap===0?'Placar empatado.':getTeam(names[+(scores[1]>scores[0])]).name+(m.status==='ENCERRADO'?' venceu por ':' lidera por ')+vFmt(gap)+' pontos.'+(model&&diff*(scores[0]-scores[1])<0?' A projeção de jogos futuros indica uma possível virada.':'');
- const method='Modelo AirBall · 10.000 cenários. Cada jogo vale 75% da média da temporada e 25% da média dos últimos 30 dias. Sem L30, vale a média da temporada. Sem média atual, o jogador fica fora. Por partida, usamos variação simulada de 35% (mínimo de 6 pontos) e chance hipotética de 25% de ausência para dúvidas. OUT fica fora. Otimização diária por PG, SG, SF, PF, C e dois UTIL. Não inclui pontos ainda por fazer em jogos já iniciados, alterações futuras de elenco ou limites não fornecidos. Estimativa não calibrada.';
- const forecast=model?V(React.Fragment,null,vTable(['Franquia','Jogos aproveitáveis','AVG restante','Proj. final','Vitória'],model.sides.map((p,i)=>[getTeam(p.name).name,p.count,p.count?vFmt(p.total/p.count):'—',vFmt(line[i]),vFmt(model.chance[i])+'%'])),vNote('Empate em '+vFmt(model.ties)+'% dos cenários. '+method)):vNote(m.status==='ENCERRADO'?'Rodada encerrada.':!s.people.length&&!s.err?'Atualizando os elencos…':'Sem projeção disponível. Só entram partidas futuras com agenda e elenco confirmados na base.');
+ const method='Modelo AirBall · 10.000 cenários. Cada jogo vale 75% da média da temporada e 25% da média dos últimos 30 dias. Sem L30, vale a média da temporada. Sem média atual, o jogador fica fora. A faixa mostra os 80% centrais dos placares simulados. O fator Gambling sorteia oscilações reais do atleta e de jogadores de média semelhante. Sem histórico, usa variação estimada. Assumimos 3% de ausência por jogo para ativos e 25% para dúvidas, sem reposição. As chances extremas aparecem como >99,9% ou <0,1% até o encerramento. OUT fica fora. Otimização diária por PG, SG, SF, PF, C e dois UTIL. Não inclui pontos ainda por fazer em jogos já iniciados, alterações futuras de elenco ou limites não fornecidos. Estimativa não calibrada.';
+ const forecast=model?V(React.Fragment,null,vTable(['Franquia','Jogos aproveitáveis','AVG restante','Base 75/25','Faixa de 80%','Vitória'],model.sides.map((p,i)=>[getTeam(p.name).name,p.count,p.count?vFmt(p.total/p.count):'—',vFmt(line[i]),model.ranges[i].map(v=>vFmt(v)).join(' – '),chance36(model.chance[i])])),vNote('Fator Gambling · Empate em '+chance36(model.ties)+' dos cenários. '+method)):vNote(m.status==='ENCERRADO'?(scores.includes(null)?'Rodada encerrada.':gap===0?'Resultado final · Empate':getTeam(names[+(scores[1]>scores[0])]).name+' · Vitória confirmada (100%)'):!s.people.length&&!s.err?'Atualizando os elencos…':'Sem projeção disponível. Só entram partidas futuras com agenda e elenco confirmados na base.');
  return V('main',{className:'abWrap vx'},vHead('Game Center','RODADA '+n+'  /  '+vPeriod(w),vLink('#/calendario/'+n,'← Calendário')),
- V('section',{className:'varena'},V('small',null,(s.feed.error&&n===s.live?'ÚLTIMA LEITURA':m.status)+'   /   '+(n===s.live?abStamp(s.feed):'AIRBALL')),V('div',{className:'vduel'},...names.map((t,i)=>V('div',{key:t},V(TeamLogo,{team:t,size:76}),V('h2',null,getTeam(t).name),V(VScore,{n:scores[i]}),model&&V('small',null,vFmt(model.chance[i])+'% de vitória · '+model.sides[i].count+' jogos')))),model&&V('div',{className:'vprob',style:{background:'linear-gradient(90deg,#ff873d '+model.chance[0]+'%,#aaa '+model.chance[0]+'%,#aaa '+(100-model.chance[1])+'%,#7c66bb '+(100-model.chance[1])+'%)'}}),vNote(insight)),
+ V('section',{className:'varena'},V('small',null,(s.feed.error&&n===s.live?'ÚLTIMA LEITURA':m.status)+'   /   '+(n===s.live?abStamp(s.feed):'AIRBALL')),V('div',{className:'vduel'},...names.map((t,i)=>V('div',{key:t},V(TeamLogo,{team:t,size:76}),V('h2',null,getTeam(t).name),V(VScore,{n:scores[i]}),model?V('small',null,chance36(model.chance[i])+' de vitória · '+model.sides[i].count+' jogos'):m.status==='ENCERRADO'&&!scores.includes(null)&&scores[i]>scores[1-i]?V('small',null,'Vitória confirmada · 100%'):null))),model&&V('div',{className:'vprob',style:{background:'linear-gradient(90deg,#ff873d '+model.chance[0]+'%,#aaa '+model.chance[0]+'%,#aaa '+(100-model.chance[1])+'%,#7c66bb '+(100-model.chance[1])+'%)'}}),vNote(insight)),
  vTab(['Visão geral','Box Score','Dia a dia','Estatísticas','Projeções','Histórico'],tab,T),
  tab==='Visão geral'&&V(React.Fragment,null,vBox('Evolução do confronto',V(VChart,{key:n+m.home,m,n,w,daily})),vBox('Cenário da rodada',forecast),leader&&vBox('Destaque do arquivo',vPlayer({...leader,nba:'FP',position:vFmt(leader.total)}))),
  tab==='Box Score'&&V(Box27,{key:n+'-'+m.id,m,raw,w,recap:recap?.matchupPeriodId===n?recap:null}),
