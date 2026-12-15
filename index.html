@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script>if(!location.hash)location.hash='/noticias/oitava-rodada-2026-27'</script>
+<head>
 <script>if(location.protocol==='file:'){const base=document.createElement('base');base.href='https://cecinstefano.github.io/airball-dynasty/';document.head.append(base);document.addEventListener('click',function(e){const a=e.target.closest('a');const v=a?.getAttribute('href');if(!e.defaultPrevented&&v?.startsWith('#')){e.preventDefault();location.hash=v}})}</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23676,8 +23676,8 @@ const MP = (() => {
  function schedule(data){if(!Array.isArray(data.events))throw Error('Calendário inválido');return data.events.filter(e=>e.season?.year===2027&&e.season?.type===2).flatMap(e=>{const c=e.competitions?.[0],home=c?.competitors?.find(t=>t.homeAway==='home'),away=c?.competitors?.find(t=>t.homeAway==='away');if(!home||!away||!e.date)return [];return [{id:e.id,date:day(e.date),utc:e.date,home:nba(home.team.abbreviation),away:nba(away.team.abbreviation),status:e.status?.type?.name||'',name:e.shortName}];});}
  // Dynamic programming over occupied slots. Every player is processed once;
  // assignments are globally optimal, including multi-position players and UTIL.
- function optimize(players){let dp=new Map([[0,{total:0,lineup:Array(slots.length).fill(null)}]]);const seen=new Set();for(const p of players){if(seen.has(p.id)||num(p.central)===null)continue;seen.add(p.id);const positions=String(p.position||'').toUpperCase().split(/[^A-Z]+/).filter(Boolean);const next=new Map(dp);for(const [mask,state] of dp){slots.forEach((slot,i)=>{if(mask&(1<<i)||slot!=='UTIL'&&!positions.includes(slot))return;const newMask=mask|(1<<i),total=state.total+Number(p.central);if(!next.has(newMask)||total>next.get(newMask).total){const lineup=[...state.lineup];lineup[i]=p;next.set(newMask,{total,lineup});}});}dp=next;}return [...dp.values()].sort((a,b)=>b.total-a.total||b.lineup.filter(Boolean).length-a.lineup.filter(Boolean).length)[0];}
- function project(roster,games,date){const onDay=games.filter(g=>g.date===date&&!/POSTPONED|CANCELED/i.test(g.status));const active=roster.map(p=>({...p,games:onDay.filter(g=>g.home===nba(p.nba)||g.away===nba(p.nba))})).filter(p=>p.games.length);const out=active.filter(p=>String(p.raw?.status||p.status||'').trim().toUpperCase()==='OUT');const outIds=new Set(out.map(p=>p.id));const eligible=active.filter(p=>!outIds.has(p.id));const valid=eligible.filter(p=>num(p.central)!==null);const best=optimize(valid);const used=new Set(best.lineup.filter(Boolean).map(p=>p.id));return {...best,active,out,bench:valid.filter(p=>!used.has(p.id)),missing:eligible.filter(p=>num(p.central)===null),date};}
+ function optimize(players,blocked=0){let dp=new Map([[blocked,{total:0,lineup:Array(slots.length).fill(null)}]]);const seen=new Set();for(const p of players){if(seen.has(p.id)||num(p.central)===null)continue;seen.add(p.id);const positions=String(p.position||'').toUpperCase().split(/[^A-Z]+/).filter(Boolean);const next=new Map(dp);for(const [mask,state] of dp){slots.forEach((slot,i)=>{if(mask&(1<<i)||slot!=='UTIL'&&!positions.includes(slot))return;const newMask=mask|(1<<i),total=state.total+Number(p.central);if(!next.has(newMask)||total>next.get(newMask).total){const lineup=[...state.lineup];lineup[i]=p;next.set(newMask,{total,lineup});}});}dp=next;}return [...dp.values()].sort((a,b)=>b.total-a.total||b.lineup.filter(Boolean).length-a.lineup.filter(Boolean).length)[0];}
+ function project(roster,games,date,blocked=0){const onDay=games.filter(g=>g.date===date&&!/POSTPONED|CANCELLED|CANCELED/i.test(g.status));const active=roster.map(p=>({...p,games:onDay.filter(g=>g.home===nba(p.nba)||g.away===nba(p.nba))})).filter(p=>p.games.length);const out=active.filter(p=>String(p.raw?.status||p.status||'').trim().toUpperCase().match(/^(OUT|INACTIVE|SUSPENDED|OUT_FOR_SEASON|SUSPENSION|IR)$/));const outIds=new Set(out.map(p=>p.id));const eligible=active.filter(p=>!outIds.has(p.id));const valid=eligible.filter(p=>num(p.central)!==null);const best=optimize(valid,blocked);const used=new Set(best.lineup.filter(Boolean).map(p=>p.id));return {...best,active,out,bench:valid.filter(p=>!used.has(p.id)),missing:eligible.filter(p=>num(p.central)===null),date};}
  return {slots,num,nba,day,dates,schedule,optimize,project};
 })();
 
@@ -23708,22 +23708,24 @@ function MatchupProjectedStandings({model,data,sourceLabel}){
 
 function MatchupForecastPage(){
  const e=React.createElement;
- const [projectionSource,setProjectionSource]=useState('hashtag'),[hashtag,setHashtag]=useState(hashtag14),[hashtagStatus,setHashtagStatus]=useState('loading');
- const sourceLabel=projectionSource==='ia'?'IA':projectionSource==='espn'?'AVG 2025/26':projectionSource==='espn2027'?'Projeção ESPN':'Hashtag';
+ const [recent35,setRecent35]=useState(null); const [projectionSource,setProjectionSource]=useState('mix'),[hashtag,setHashtag]=useState(hashtag14),[hashtagStatus,setHashtagStatus]=useState('loading');
+ const sourceLabel=projectionSource==='mix'?'75% temporada + 25% L30':projectionSource==='ia'?'IA':projectionSource==='espn'?'AVG 2025/26':projectionSource==='espn2027'?'Projeção ESPN':'Hashtag';
  const [data,setData]=useState(null),[payload,setPayload]=useState(null),[status,setStatus]=useState('loading'),[error,setError]=useState(''),[reload,setReload]=useState(0),[weekNo,setWeekNo]=useState(1),[team,setTeam]=useState('all'),[chosen,setChosen]=useState(''),[date,setDate]=useState(''),[refreshing,setRefreshing]=useState(false);
- useEffect(()=>{let active=true;const c=new AbortController();const timer=setTimeout(()=>c.abort(),25000);setStatus('loading');setError('');Promise.all([fetch('./assets/matchup-projections/schedule-2026-27.json',{signal:c.signal}).then(r=>{if(!r.ok)throw Error('Calendário indisponível');return r.json();}),fetch(LEAGUE_PLAYERS_API_URL,{signal:c.signal}).then(r=>{if(!r.ok)throw Error('Elencos indisponíveis');return r.json();})]).then(([d,p])=>{if(!active)return;const rows=Array.isArray(p)?p:p.players;if(!Array.isArray(rows)||!rows.length)throw Error('Worker sem jogadores');setData(d);setPayload(p);setStatus('ready');}).catch(err=>{if(active){setError(err.message);setStatus('error');}}).finally(()=>clearTimeout(timer));return()=>{active=false;c.abort();clearTimeout(timer);};},[reload]);
+ useEffect(()=>{let active=true;const c=new AbortController();const timer=setTimeout(()=>c.abort(),25000);setStatus('loading');setError('');Promise.all([fetch('./assets/matchup-projections/schedule-2026-27.json',{signal:c.signal}).then(r=>{if(!r.ok)throw Error('Calendário indisponível');return r.json();}),fetch(LEAGUE_PLAYERS_API_URL,{signal:c.signal}).then(r=>{if(!r.ok)throw Error('Elencos indisponíveis');return r.json();})]).then(([d,p])=>{if(!active)return;const rows=Array.isArray(p)?p:p.players;if(!Array.isArray(rows)||!rows.length)throw Error('Worker sem jogadores');if(!reload){const today=MP.day(Date.now()),current=d.weeks.find(w=>w.end>=today);if(current){setWeekNo(current.number);if(today>=current.start)setDate(today)}}setData(d);setPayload(p);setStatus('ready');}).catch(err=>{if(active){setError(err.message);setStatus('error');}}).finally(()=>clearTimeout(timer));return()=>{active=false;c.abort();clearTimeout(timer);};},[reload]);
+ useEffect(()=>{let on=true;gmGet('stats',reload>0).then(r=>{if(on)setRecent35(r)});return()=>{on=false}},[reload]);
  useEffect(()=>{const c=new AbortController();let active=true;const timer=setTimeout(()=>c.abort(),20000);setHashtagStatus('loading');Promise.resolve(hashtag14).then(d=>{if(!Array.isArray(d.players)||!d.players.length)throw Error();if(active){setHashtag(d);setHashtagStatus('ready');}}).catch(()=>{if(active)setHashtagStatus('error');}).finally(()=>clearTimeout(timer));return()=>{active=false;c.abort();clearTimeout(timer);};},[reload]);
  const model=React.useMemo(()=>{
  const base=DA.build(payload,DRAFT_ANALYSIS_PROJECTIONS,TEAMS_MASTER,LIVE_DRAFT_PICKS_MANUAL);
  if(projectionSource==='ia')return base;
  const byId=new Map((hashtag?.players||[]).map(p=>[String(p.id),DA.number(p.avg)]));
  return {...base,rows:base.rows.map(t=>({...t,roster:t.roster.map(p=>{
+ if(projectionSource==='mix'){const avg=vAvg(p.raw),l30=recentAvg35(recent35,p.id);return {...p,central:blend35(avg,l30),avgSource:avg==null?'indisponível':l30==null?'temporada':DA.fmt(avg)+' · L30 '+DA.fmt(l30)}}
  const historical=DA.number(p.raw?.avg2025 ?? p.raw?.avg),fallback=byId.get(String(p.id))??null;
  if(projectionSource==='espn2027'){const projected=espnProjectedAverage(p.raw||{});return {...p,central:projected??historical,historyFallback:projected===null&&historical!==null,avgSource:projected!==null?'Projeção ESPN':historical!==null?'AVG 2025/26':'N/D'};}
  const useHistory=projectionSource==='espn'&&historical!==null&&historical>0;
  return {...p,central:useHistory?historical:fallback,avgSource:useHistory?'ESPN':fallback!==null?'Hashtag':'N/D'};
  })}))};
- },[payload,projectionSource,hashtag]);
+ },[payload,projectionSource,hashtag,recent35]);
  const canonical=n=>TEAMS_MASTER.find(t=>DA.key(t.name)===DA.key(n))?.name||n;
  const week=data?.weeks.find(w=>w.number===Number(weekNo));
  const days=React.useMemo(()=>week?MP.dates(week.start,week.end):[],[week]);
@@ -23744,8 +23746,8 @@ function MatchupForecastPage(){
  e('div',{className:'mf-scroll'},e('table',null,e('thead',null,e('tr',null,['SLOT','JOGADOR','JOGO · HORÁRIO BRASÍLIA','PROJEÇÃO'].map(s=>e('th',{key:s},s)))),e('tbody',null,rows))),
  e('details',null,e('summary',null,'Banco com jogo: '+d.bench.length+' · Sem projeção: '+d.missing.length),[...d.bench,...d.missing].map(p=>e('div',{className:'mf-bench',key:p.id},photo(p),e('span',null,p.name+(p.historyFallback?' *':''),e('small',null,gameText(p))),e('strong',null,DA.fmt(p.central))))),d.out.length?e('details',null,e('summary',null,'OUT · fora da projeção: '+d.out.length),d.out.map(p=>e('div',{className:'mf-bench',key:p.id},photo(p),e('span',null,p.name,e('small',null,'OUT · '+gameText(p))),e('strong',null,'Não pontua')))):null,e('p',null,'Banco e jogadores OUT não entram no total diário. Jogadores sem jogo não são escalados.'));
  };
- return e('main',{className:'mf-page'},e('header',{className:'mf-panel'},e('span',{className:'mf-kicker'},'AIRBALL · PROJEÇÃO DE CONFRONTOS'),e('h1',null,'MATCHUPS · DIA A DIA'),e('p',null,'Melhor combinação diária por projeção '+sourceLabel+': PG, SG, SF, PF, C, UTIL, UTIL. Cada jogador ocupa um único slot; UTIL aceita qualquer posição.'),e('p',null,'Estimativa baseada no elenco atual e no calendário, sem prever lesões, descansos, trocas futuras ou mudanças de minutos. Jogadores OUT ficam fora de todas as datas projetadas enquanto mantiverem esse status; ACTIVE e DAY_TO_DAY continuam elegíveis.'),e('div',{className:'mf-controls'},e('label',null,'Projeção',e('select',{'aria-label':'Projeção',value:projectionSource,onChange:ev=>setProjectionSource(ev.target.value)},e('option',{value:'ia'},'IA'),e('option',{value:'hashtag',disabled:!hashtag},'Hashtag'),e('option',{value:'espn',disabled:!hashtag},'AVG 2025/26'),e('option',{value:'espn2027'},'Projeção ESPN'))),e('label',null,'Semana',e('select',{'aria-label':'Semana',value:weekNo,onChange:ev=>{setWeekNo(Number(ev.target.value));setDate('');}},(data?.weeks||[]).map(w=>e('option',{key:w.number,value:w.number},`Semana ${w.number} · ${fmtDate(w.start)} a ${fmtDate(w.end)}`)))),e('label',null,'Time',e('select',{'aria-label':'Time',value:team,onChange:ev=>{setTeam(ev.target.value);setChosen(ev.target.value);}},e('option',{value:'all'},'Todos os times'),TEAMS_MASTER.map(t=>e('option',{key:t.name,value:t.name},t.name)))),e('button',{onClick:()=>setReload(v=>v+1)},'Atualizar elencos'),e('button',{disabled:!data||refreshing,onClick:refresh},refreshing?'Atualizando…':'Atualizar calendário NBA')),
- e('p',{role:'status'},'Base ativa: '+sourceLabel+'. Escalações, totais e ranking usam esta mesma fonte. Sem projeção: N/D, fora dos cálculos.'),projectionSource==='espn2027'?e('small',null,'* Sem projeção ESPN: usado AVG 2025/26. Sem ambos os valores: N/D, fora dos cálculos.'):null,projectionSource==='espn'?e('small',null,'AVG do Worker ESPN. Ausente ou zerado: usa Hashtag. Sem ambos: N/D.'):null,hashtagStatus==='error'?e('p',{role:'alert'},'Falha ao carregar Hashtag. Clique em Atualizar elencos para tentar novamente.'):null,projectionSource==='hashtag'?e('small',null,'Hashtag · arquivo importado em '+(hashtag?.importedOn||'data indisponível')):null,e('small',null,'Dias agrupados pelo calendário da NBA (horário de Nova York); horários dos jogos em Brasília. Última semana: 15 a 28/02/2027.'),data?e('small',null,'Calendário consultado em '+new Date(data.updatedAt).toLocaleString('pt-BR')+' · ESPN / NBA · '+data.games.length+' jogos publicados no período'):null,payload?.updatedAt?e('small',null,'Elencos: '+new Date(payload.updatedAt).toLocaleString('pt-BR')):null,e('a',{href:'https://www.nba.com/news/2026-27-schedule-team-by-team-index',target:'_blank',rel:'noopener noreferrer'},'Calendário oficial da NBA ↗')),
+ return e('main',{className:'mf-page'},e('header',{className:'mf-panel'},e('span',{className:'mf-kicker'},'AIRBALL · PROJEÇÃO DE CONFRONTOS'),e('h1',null,'MATCHUPS · DIA A DIA'),e('p',null,'Melhor combinação diária por projeção '+sourceLabel+': PG, SG, SF, PF, C, UTIL, UTIL. Cada jogador ocupa um único slot; UTIL aceita qualquer posição.'),e('p',null,'Estimativa baseada no elenco atual e no calendário, sem prever lesões, descansos, trocas futuras ou mudanças de minutos. Jogadores OUT ficam fora de todas as datas projetadas enquanto mantiverem esse status; ACTIVE e DAY_TO_DAY continuam elegíveis.'),e('div',{className:'mf-controls'},e('label',null,'Projeção',e('select',{'aria-label':'Projeção',value:projectionSource,onChange:ev=>setProjectionSource(ev.target.value)},e('option',{value:'mix'},'75% temporada + 25% L30'),e('option',{value:'ia'},'IA'),e('option',{value:'hashtag',disabled:!hashtag},'Hashtag'),e('option',{value:'espn',disabled:!hashtag},'AVG 2025/26'),e('option',{value:'espn2027'},'Projeção ESPN'))),e('label',null,'Semana',e('select',{'aria-label':'Semana',value:weekNo,onChange:ev=>{setWeekNo(Number(ev.target.value));setDate('');}},(data?.weeks||[]).map(w=>e('option',{key:w.number,value:w.number},`Semana ${w.number} · ${fmtDate(w.start)} a ${fmtDate(w.end)}`)))),e('label',null,'Time',e('select',{'aria-label':'Time',value:team,onChange:ev=>{setTeam(ev.target.value);setChosen(ev.target.value);}},e('option',{value:'all'},'Todos os times'),TEAMS_MASTER.map(t=>e('option',{key:t.name,value:t.name},t.name)))),e('button',{onClick:()=>setReload(v=>v+1)},'Atualizar elencos'),e('button',{disabled:!data||refreshing,onClick:refresh},refreshing?'Atualizando…':'Atualizar calendário NBA')),
+ e('p',{role:'status'},'Base ativa: '+sourceLabel+'. Escalações, totais e ranking usam esta mesma fonte. Sem projeção: N/D, fora dos cálculos.'),projectionSource==='mix'&&e('small',null,!recent35?'Consultando L30…':'Sem L30 disponível, vale a média da temporada.'),projectionSource==='espn2027'?e('small',null,'* Sem projeção ESPN: usado AVG 2025/26. Sem ambos os valores: N/D, fora dos cálculos.'):null,projectionSource==='espn'?e('small',null,'AVG do Worker ESPN. Ausente ou zerado: usa Hashtag. Sem ambos: N/D.'):null,hashtagStatus==='error'?e('p',{role:'alert'},'Falha ao carregar Hashtag. Clique em Atualizar elencos para tentar novamente.'):null,projectionSource==='hashtag'?e('small',null,'Hashtag · arquivo importado em '+(hashtag?.importedOn||'data indisponível')):null,e('small',null,'Dias agrupados pelo calendário da NBA (horário de Nova York); horários dos jogos em Brasília. Última semana: 15 a 28/02/2027.'),data?e('small',null,'Calendário consultado em '+new Date(data.updatedAt).toLocaleString('pt-BR')+' · ESPN / NBA · '+data.games.length+' jogos publicados no período'):null,payload?.updatedAt?e('small',null,'Elencos: '+new Date(payload.updatedAt).toLocaleString('pt-BR')):null,e('a',{href:'https://www.nba.com/news/2026-27-schedule-team-by-team-index',target:'_blank',rel:'noopener noreferrer'},'Calendário oficial da NBA ↗')),
  status!=='ready'?e('div',{className:'mf-panel',role:'status'},status==='loading'?'Carregando elencos e calendário…':'Não foi possível carregar os dados. '+error):null,
  status==='ready'?e(React.Fragment,null,error?e('p',{role:'alert'},error):null,pending?e('p',{className:'mf-panel'},`${pending} jogos nesta semana têm participantes ainda indefinidos. Projeções parciais: esses jogos não foram atribuídos aos jogadores.`):null,
  e('div',{className:'mf-matchups'},pairs.map(([a,b])=>e('button',{className:'mf-matchup',key:a,'aria-pressed':pair?.[0]===a,onClick:()=>setChosen(a)},e('span',null,logo(a),a,e('strong',null,DA.fmt(results[a]?.total))),e('b',null,'×'),e('span',null,logo(b),b,e('strong',null,DA.fmt(results[b]?.total)))))),
@@ -24299,7 +24301,15 @@ function vSave(k,x){try{localStorage.setItem('air27.'+k,JSON.stringify(x))}catch
 const vCtx=React.createContext(null),vUse=()=>React.useContext(vCtx);
 const vN=x=>x==null||x===''||!Number.isFinite(+x)?null:+x;
 function vAvg(p){return p&&(!p.currentAvgSeasonId||+p.currentAvgSeasonId===2027)&&p.currentSeasonGames!==0?vN(p.currentSeasonAverage??p.currentAvg??p.current_season_average):null}
-function vPlayers(data){const base=vRead('gm25.stats',gmStart.stats),end=Math.round((Date.parse(MP.day(base.at))-Date.parse('2026-10-20'))/86400000)+1;
+function recentAvg35(stats,id){
+ if(!stats?.at||Math.abs(Date.now()-stats.at)>86400000)return null;
+ const span=stats.periods?.[id]?.[3];
+ if(span?.n&&vN(span.avg)!=null)return +span.avg;
+ const end=Math.round((Date.parse(MP.day(stats.at))-Date.parse('2026-10-20'))/86400000)+1;
+ return gmSlice(stats.data?.[id]||[],end,30).avg
+}
+function blend35(a,l){return a==null?null:l==null?a:0.75*a+0.25*l}
+function vPlayers(data,stats35){const base=stats35||vRead('gm25.stats',gmStart.stats),end=Math.round((Date.parse(MP.day(base.at))-Date.parse('2026-10-20'))/86400000)+1;
  const day=Math.floor(Date.parse(MP.day(data.updatedAt||Date.now()))/86400000),log=vRead('averages',{}),today={};
  const ia=new Map(DRAFT_ANALYSIS_PROJECTIONS.map(x=>[String(x.id),x.central])),health=new Map(Object.values(KEEPERS_DATA).flatMap(x=>x.players||[]).map(x=>[x.name,x.health])),dates=Object.keys(log).map(Number).filter(d=>d<day).sort((a,b)=>a-b).slice(-9);
  const players=data.players.map(p=>{
@@ -24309,7 +24319,7 @@ function vPlayers(data){const base=vRead('gm25.stats',gmStart.stats),end=Math.ro
  const team=p.fantasyTeam&&p.fantasyTeam!=='Livre'?vKey(p.fantasyTeam):'';
  const series=[...dates.map(d=>log[d]?.[key]?.[1]),a].filter(x=>x!=null);
  const yahoo=AirBallTradeRules.baseAverage({name:p.name,proTeam:p.proTeam}).value;
- return {...p,id:key,a,proj,gp,series,yahoo,ia:ia.get(key)??null,health:health.get(p.name)||'—',old:vN(p.avg2025),delta:a!=null&&proj!=null?a-proj:null,central:a??proj,nba:p.proTeam||p.team,owner:team,seven:gmSlice(base.data[key]||[],end,7).avg,fifteen:gmSlice(base.data[key]||[],end,15).avg,thirty:gmSlice(base.data[key]||[],end,30).avg,keeper:!!p.isKeeper}
+ return {...p,id:key,a,proj,gp,series,yahoo,ia:ia.get(key)??null,health:health.get(p.name)||'—',old:vN(p.avg2025),delta:a!=null&&proj!=null?a-proj:null,central:a??proj,form35:recentAvg35(base,key),nba:p.proTeam||p.team,owner:team,seven:gmSlice(base.data[key]||[],end,7).avg,fifteen:gmSlice(base.data[key]||[],end,15).avg,thirty:gmSlice(base.data[key]||[],end,30).avg,keeper:!!p.isKeeper}
  }).sort((a,b)=>(b.a??-999)-(a.a??-999));
  log[day]=today;for(let k in log)if(+k<day-31)delete log[k];vSave('averages',log);return players
 }
@@ -24321,9 +24331,15 @@ function vSession(feed,page){
  const pick=t=>{select(t);visit(true);vSave('team',t);vSave('seen',true)};
  const live=feed.payload?.matchupPeriodId,cal=feed.calendar?.weeks?.[0]?.pairs?feed.calendar:vSchedule;
  const matches=React.useMemo(()=>feed.payload?liveCarouselRows(feed.payload,cal):[],[feed.payload,cal]);
- useEffect(()=>{if(!['GM','GAME','CALENDÁRIO','JOGADORES','POWER','PROFILE','RADAR','COMPARE'].includes(page))return;let ok=true;function get(){if(document.hidden)return;vLoad('/players',180000).then(d=>{if(ok){update(vPlayers(d));error(false)}}).catch(()=>ok&&error(true))}get();const id=setInterval(get,180000);return()=>{ok=false;clearInterval(id)}},[page]);
+ useEffect(()=>{if(!['GM','GAME','CALENDÁRIO','JOGADORES','POWER','PROFILE','RADAR','COMPARE'].includes(page))return;let ok=true;function get(){if(document.hidden)return;vLoad('/players',180000).then(d=>{if(ok){update(vPlayers(d));gmGet('stats').then(stats=>{if(ok)update(vPlayers(d,stats))});error(false)}}).catch(()=>ok&&error(true))}get();const id=setInterval(get,180000);return()=>{ok=false;clearInterval(id)}},[page]);
  useEffect(()=>{if(!live||feed.error)return;for(const m of matches){if(m.scoreH==null||m.scoreA==null||m.status==='AGENDADO')continue;const k='log'+live+vKey(m.home),log=vRead(k,[]),last=log.at(-1);if(!last||last[1]!==m.scoreH||last[2]!==m.scoreA){log.push([Date.parse(feed.payload.updatedAt)||Date.now(),m.scoreH,m.scoreA]);vSave(k,log.slice(-600))}}},[matches,live,feed.error]);
- return {feed,cal,people,fav,pick,seen,err,live,matches,rank:liveStandingsRows(feed)}
+ const [locks,setLocks]=useState(null);
+ useEffect(()=>{if(!live||!['GAME','CALENDÁRIO','GM'].includes(page))return;let active=true;
+ function read(){if(document.hidden)return;const now=Date.now(),day=MP.day(now);
+ const today=cal.games?.filter(g=>g.date===day)||[];
+ if(today.some(g=>Date.parse(g.utc)<=now)&&today.some(g=>Date.parse(g.utc)>now))vLoad('/week-recap?week='+live,60000).then(r=>{if(active&&r.matchupPeriodId===live)setLocks(r)}).catch(()=>{})}
+ read();const id=setInterval(read,60000);return()=>{active=false;clearInterval(id)}},[cal,live,page]);
+ return {locks,feed,cal,people,fav,pick,seen,err,live,matches,rank:liveStandingsRows(feed)}
 }
 function vOpt(value,name){return V('option',{key:value,value},name)}
 function vSelect(label,v,set,items){return V('label',null,label,V('select',{value:v,onChange:e=>set(e.target.value)},...items.map(x=>Array.isArray(x)?vOpt(...x):vOpt(x,x))))}
@@ -24342,18 +24358,33 @@ function VWeek(n){
  return {w,games,raw:n===live?feed.payload:raw}
 }
 const vDate=d=>d?.slice(5).split('-').reverse().join('/'),vPeriod=w=>w?vDate(w.start)+' até '+vDate(w.end):'';
-function vPlan(people,cal,w,key,final){
+function vPlan(people,cal,w,key,final,locks){
  if(!people.length||!w||final||!cal.games?.length)return null;
- const roster=people.filter(x=>x.owner===key);
+ const roster=people.filter(x=>x.owner===key).map(p=>({...p,central:blend35(p.a,p.form35)}));
  if(!roster.length)return null;
- const future=cal.games.filter(g=>g.date>=w.start&&g.date<=w.end&&Date.parse(g.utc)>Date.now()&&!/FINAL|POSTPONED|CANCELED/i.test(g.status));
- const days=MP.dates(w.start,w.end).filter(d=>future.some(g=>g.date===d)).map(d=>MP.project(roster,future,d));
+ const now=Date.now(),scheduled=cal.games.filter(g=>g.date>=w.start&&g.date<=w.end&&!/POSTPONED|CANCELLED|CANCELED/i.test(g.status));
+ const started=g=>Date.parse(g.utc)<=now||/FINAL|IN_PROGRESS|HALFTIME/i.test(g.status);
+ const future=scheduled.filter(g=>!started(g));
+ const tid=locks?.standings?.find(t=>vKey(t.name)===key)?.teamId;
+ const days=MP.dates(w.start,w.end).filter(d=>future.some(g=>g.date===d)).map(d=>{
+ const underway=scheduled.filter(g=>g.date===d&&started(g)),locked=[];
+ let mask=0,estimated=false;
+ if(underway.length){
+ const period=1+Math.round((Date.parse(d)-Date.parse('2026-10-20'))/86400000);
+ const actual=locks?.days?.find(x=>x.id===period)?.lineups?.[tid];
+ const began=p=>p&&underway.some(g=>[MP.nba(g.home),MP.nba(g.away)].includes(MP.nba(p.nba)));
+ const reserve=(slot,p)=>{const i=MP.slots.findIndex((v,j)=>v===slot&&!(mask&(1<<j)));if(i>=0){mask|=1<<i;locked.push(slot+' · '+p.name)}};
+ if(actual?.length){for(const x of actual){const p=roster.find(t=>String(t.id)===String(x.id));if(began(p)||(!p&&x.points))reserve(x.slot,x)}}
+ else{estimated=true;MP.project(roster,scheduled,d).lineup.forEach((p,i)=>{if(began(p))reserve(MP.slots[i],p)})}
+ }
+ return {...MP.project(roster,future,d,mask),locked,estimated}
+ });
  const players=days.flatMap(d=>d.lineup.filter(Boolean));
  return {days,players,count:players.length,total:days.reduce((s,d)=>s+d.total,0)}
 }
 function vModel(m,s,w){
  if(!m||!w||m.status==='ENCERRADO'||s.feed.error||w.number<s.live)return null;
- const sides=[m.home,m.away].map((n,i)=>{let p=vPlan(s.people,s.cal,w,vKey(n),false);return p&&{...p,name:n,score:(i?m.scoreA:m.scoreH)??0}});if(!sides.every(Boolean))return null;
+ const sides=[m.home,m.away].map((n,i)=>{let p=vPlan(s.people,s.cal,w,vKey(n),false,s.locks);return p&&{...p,name:n,score:(i?m.scoreA:m.scoreH)??0}});if(!sides.every(Boolean))return null;
  const [a,b]=sides,base=a.score-b.score;
  if(!a.count&&!b.count)return null;
  let seed=117+Number(w.number),rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -24362,7 +24393,7 @@ function vModel(m,s,w){
  return {sides,chance:[wins/100,(10000-wins-ties)/100],ties:ties/100}
 }
 function VCard({m,n,w}){
- const s=vUse(),model=React.useMemo(()=>vModel(m,s,w),[s.people,m,w,s.feed.error,s.live]);
+ const s=vUse(),model=React.useMemo(()=>vModel(m,s,w),[s.people,m,w,s.feed.error,s.live,s.locks,s.cal]);
  return V('a',{href:vUrl(n,m),className:'vcard '+(vIs(m,s.fav)?'vfav':'')},V('small',null,s.feed.error&&s.live===n?'ÚLTIMA LEITURA':m.status),
  ...[m.home,m.away].map((name,i)=>{const r=s.rank.find(r=>vKey(r.name)===vKey(name)),p=model?.sides[i];return V('div',{className:'vside',key:name},V(TeamLogo,{team:name,size:42}),V('div',null,V('b',null,getTeam(name).name),V('small',null,p?p.count+' jogos • '+vFmt(model.chance[i])+'% de vitória':r?'Campanha atual · '+r.w+'V '+r.l+'D':'')),V(VScore,{n:i?m.scoreA:m.scoreH}))}),V('footer',null,'Game Center  ↗'))
 }
@@ -24504,7 +24535,7 @@ function VGM(){
  const roster=people.filter(p=>p.owner===fav),r=rank.find(x=>vKey(x.team)===fav),m=matches.find(x=>vIs(x,fav)),w=cal.weeks.find(x=>x.number===live),out=roster.filter(x=>x.status==='OUT'),dtd=roster.filter(x=>x.status==='DAY_TO_DAY');
  const sum=n=>{const a=roster.filter(p=>p.a!=null).slice(0,n);return a.length>=n?vFmt(a.reduce((v,p)=>v+p.a,0)):'—'};
  const active=roster.filter(x=>x.status!=='OUT'),best=MP.optimize(active.map(x=>({...x,central:x.a}))),floor=Math.min(...active.filter(p=>p.a!=null).map(p=>p.a)),free=people.filter(p=>!p.owner&&p.status!=='OUT'&&p.a>floor&&p.gp>=5).slice(0,3);
- const plan=vPlan(people,cal,w,fav,m?.status==='ENCERRADO');
+ const plan=vPlan(people,cal,w,fav,m?.status==='ENCERRADO',s.locks);
  return V('main',{className:'abWrap vx gmcentral'},bar,V(GMHero,{name,roster,change:()=>E(true)}),
  vStats([['Posição',r?r.position+'º':'—'],['Campanha',r?r.w+'V · '+r.l+'D':'—'],['Zona de playoffs',r?r.position<=8?'Dentro':'Fora':'—'],['Jogos a iniciar',plan?.count??'—']]),
  auth.d?.my===fav&&auth.d?.my&&V(Watch33,{d:auth.d}),m&&V(VCard,{m,n:live,w}),V(Agenda26,{out,dtd,free,roster,cal,err}),
@@ -24560,7 +24591,7 @@ function Upcoming28(){
  }),
  model?V('div',{className:'gm28bar','aria-hidden':true},...order.map((i,j)=>V('i',{key:i,style:{width:model.chance[i]+'%',background:j?'#77c9ef':'#ffac60'}}))):vNote(err||feed.error||people.length?'Projeção indisponível.':'Carregando elencos…'))
  })),
- rounds.some(r=>r.model)&&vNote('Projeções com os elencos atuais e a melhor escalação de cada dia. A chance de empate fica fora dos percentuais de vitória.'))
+ rounds.some(r=>r.model)&&vNote('Melhor escalação diária por posição · 75% da média da temporada + 25% dos últimos 30 dias. Sem L30, vale a temporada. A chance de empate fica fora dos percentuais de vitória.'))
 }
 function Agenda26({out,dtd,free,roster,cal,err}){
  const games=(cal.games||[]).filter(g=>Date.parse(g.utc)>Date.now()&&!/FINAL|POSTPONED|CANCELED/i.test(g.status)).sort((a,b)=>Date.parse(a.utc)-Date.parse(b.utc));
@@ -24646,19 +24677,34 @@ function Box27({m,raw,recap,w}){
  diff&&list.length?vNote('Diferença entre o placar e os pontos individuais disponíveis · '+vFmt(diff)+' FP'):null)
  }))
 }
+function Daily35({model}){
+ const [a,b]=model.sides;
+ return vBox('Escalações projetadas por dia',vNote('Abra uma data para conferir as vagas e o banco. Só entram jogos a iniciar. DTD indica dúvida.'),
+ ...a.days.map((day,i)=>V('details',{key:day.date,style:{borderTop:'1px solid #ffffff25',padding:'14px 0'}},
+ V('summary',{style:{cursor:'pointer',fontWeight:800}},new Date(day.date+'T12:00Z').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'UTC'})+'   ·   '+vFmt(day.total)+' × '+vFmt(b.days[i].total)+' Fpts'),
+ V('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,360px),1fr))',gap:18}},
+ ...model.sides.map(t=>{const d=t.days[i],rows=d.lineup.flatMap((p,j)=>p?[[MP.slots[j],p.name+(p.status==='DAY_TO_DAY'?' · DTD':''),vFmt(p.a),vFmt(p.form35),vFmt(p.central)]]:[]);
+ return V('section',{key:t.name},V('h3',null,getTeam(t.name).name),V('strong',{style:{color:'#ffac60'}},rows.length+' escalados · '+vFmt(d.total)+' Fpts'),
+ rows.length>0&&vTable(['Vaga','Jogador','AVG','L30','Fpts'],rows),
+ d.locked.length>0&&vNote((d.estimated?'Vagas já ocupadas (estimativa) — ':'Vagas já ocupadas — ')+d.locked.join(', ')),
+ d.bench.length>0&&vNote('Banco por limite de vagas — '+d.bench.map(p=>p.name+' ('+vFmt(p.central)+')').join(', ')),
+ d.out.length>0&&vNote('Fora — '+d.out.map(p=>p.name).join(', ')),
+ d.missing.length>0&&vNote('Sem média — '+d.missing.map(p=>p.name).join(', ')))
+ })))))
+}
 function VGame(){
  const s=vUse(),[, ,week,slug]=location.hash.split('/'),n=Number(week),{w,games,raw}=VWeek(n),m=games.find(x=>vKey(x.home)===slug||vKey(x.away)===slug);
  const [tab,T]=useState('Visão geral'),[recap,R]=useState(null),[past,P]=useState(null);
  useEffect(()=>{let ok=true;if(n<=s.live&&tab!=='Histórico')vLoad('/week-recap?week='+n,60000).then(r=>{if(ok&&r.matchupPeriodId===n)R(r)}).catch(()=>{if(ok)R(old=>old?.matchupPeriodId===n&&old.days?old:{matchupPeriodId:n,error:true})});return()=>{ok=false}},[n,s.live,tab,Math.floor(Date.now()/60000)]);
  useEffect(()=>{let ok=true;if(tab==='Histórico'&&!past)(async()=>{const all=[];for(let j=1;j<Math.min(n,s.live);j++){if(!ok)return;try{const p=await vLoad('/matchups?week='+j,3600000);if(p.matchupPeriodId===j)all.push(...liveCarouselRows(p,s.cal))}catch{}}if(ok)P(all)})();return()=>{ok=false}},[tab,n,s.live]);
- const model=React.useMemo(()=>vModel(m,s,w),[m,s.people,w,s.feed.error,s.live]);
+ const model=React.useMemo(()=>vModel(m,s,w),[m,s.people,w,s.feed.error,s.live,s.locks,s.cal]);
  if(!m)return V('main',{className:'abWrap vx'},vNote('Confronto indisponível ou em atualização.'),vLink('#/calendario','Calendário'));
  const {daily,box}=vArchive(n,m,raw,recap?.matchupPeriodId===n?recap:null),names=[m.home,m.away],scores=[m.scoreH,m.scoreA],leader=box.flat().sort((a,b)=>b.total-a.total)[0],gap=Math.abs(scores[0]-scores[1]);
  const history=past?.filter(x=>vIs(x,vKey(m.home))&&vIs(x,vKey(m.away)));
  const line=model?.sides.map(p=>p.score+p.total),diff=model?line[0]-line[1]:null;
  const insight=scores.includes(null)?'Aguardando o início da rodada.':gap===0?'Placar empatado.':getTeam(names[+(scores[1]>scores[0])]).name+(m.status==='ENCERRADO'?' venceu por ':' lidera por ')+vFmt(gap)+' pontos.'+(model&&diff*(scores[0]-scores[1])<0?' A projeção de jogos futuros indica uma possível virada.':'');
- const method='Modelo AirBall · 10.000 cenários. A base é a AVG atual, com projeção ESPN quando a média falta. Por partida, usamos variação simulada de 35% (mínimo de 6 pontos) e chance hipotética de 25% de ausência para dúvidas. OUT fica fora. Otimização diária por PG, SG, SF, PF, C e dois UTIL. Não inclui pontos ainda por fazer em jogos já iniciados, alterações futuras de elenco ou limites não fornecidos. Estimativa não calibrada.';
- const forecast=model?V(React.Fragment,null,vTable(['Franquia','Jogos a iniciar','AVG restante','Proj. final','Vitória'],model.sides.map((p,i)=>[getTeam(p.name).name,p.count,p.count?vFmt(p.total/p.count):'—',vFmt(line[i]),vFmt(model.chance[i])+'%'])),vNote('Empate em '+vFmt(model.ties)+'% dos cenários. '+method)):vNote(m.status==='ENCERRADO'?'Rodada encerrada.':!s.people.length&&!s.err?'Atualizando os elencos…':'Sem projeção disponível. Só entram partidas futuras com agenda e elenco confirmados na base.');
+ const method='Modelo AirBall · 10.000 cenários. Cada jogo vale 75% da média da temporada e 25% da média dos últimos 30 dias. Sem L30, vale a média da temporada. Sem média atual, o jogador fica fora. Por partida, usamos variação simulada de 35% (mínimo de 6 pontos) e chance hipotética de 25% de ausência para dúvidas. OUT fica fora. Otimização diária por PG, SG, SF, PF, C e dois UTIL. Não inclui pontos ainda por fazer em jogos já iniciados, alterações futuras de elenco ou limites não fornecidos. Estimativa não calibrada.';
+ const forecast=model?V(React.Fragment,null,vTable(['Franquia','Jogos aproveitáveis','AVG restante','Proj. final','Vitória'],model.sides.map((p,i)=>[getTeam(p.name).name,p.count,p.count?vFmt(p.total/p.count):'—',vFmt(line[i]),vFmt(model.chance[i])+'%'])),vNote('Empate em '+vFmt(model.ties)+'% dos cenários. '+method)):vNote(m.status==='ENCERRADO'?'Rodada encerrada.':!s.people.length&&!s.err?'Atualizando os elencos…':'Sem projeção disponível. Só entram partidas futuras com agenda e elenco confirmados na base.');
  return V('main',{className:'abWrap vx'},vHead('Game Center','RODADA '+n+'  /  '+vPeriod(w),vLink('#/calendario/'+n,'← Calendário')),
  V('section',{className:'varena'},V('small',null,(s.feed.error&&n===s.live?'ÚLTIMA LEITURA':m.status)+'   /   '+(n===s.live?abStamp(s.feed):'AIRBALL')),V('div',{className:'vduel'},...names.map((t,i)=>V('div',{key:t},V(TeamLogo,{team:t,size:76}),V('h2',null,getTeam(t).name),V(VScore,{n:scores[i]}),model&&V('small',null,vFmt(model.chance[i])+'% de vitória · '+model.sides[i].count+' jogos')))),model&&V('div',{className:'vprob',style:{background:'linear-gradient(90deg,#ff873d '+model.chance[0]+'%,#aaa '+model.chance[0]+'%,#aaa '+(100-model.chance[1])+'%,#7c66bb '+(100-model.chance[1])+'%)'}}),vNote(insight)),
  vTab(['Visão geral','Box Score','Dia a dia','Estatísticas','Projeções','Histórico'],tab,T),
@@ -24666,7 +24712,7 @@ function VGame(){
  tab==='Box Score'&&V(Box27,{key:n+'-'+m.id,m,raw,w,recap:recap?.matchupPeriodId===n?recap:null}),
  tab==='Dia a dia'&&V(React.Fragment,null,V(VChart,{m,n,w,daily,table:true}),recap?.days?.some(d=>d.derived?.some(k=>raw?.matchups?.find(g=>g.id===m.id&&[g.home.teamId,g.away.teamId].includes(k))))&&vNote('Um dia sem parcial foi calculado pela diferença para o total da ESPN.'),V('button',{className:'vbtn',onClick:()=>T('Box Score')},'Ver escalações e pontos por jogador →')),
  tab==='Estatísticas'&&vBox('Comparativo atual',vTable(['Indicador',...names],['Posição','Campanha','PF','PS','Elenco atual','Fora','Em dúvida'].map((label,j)=>[label,...names.map(t=>{const r=s.feed.payload?.standings?.find(x=>vKey(x.name)===vKey(t)),p=s.people.filter(x=>x.owner===vKey(t));return [r?.position,r?r.wins+'–'+r.losses:null,vFmt(r?.pointsFor),vFmt(r?.pointsAgainst),p.length||null,p.length?p.filter(x=>x.status==='OUT').length:null,p.length?p.filter(x=>x.status==='DAY_TO_DAY').length:null][j]??'—'})]))),
- tab==='Projeções'&&vBox('Simulação',forecast),tab==='Histórico'&&vBox('Encontros anteriores · 2026/27',!history?vNote('Consultando rodadas…'):history.length?history.map(x=>vNote(x.period+' · '+x.home+' '+vFmt(x.scoreH)+' × '+vFmt(x.scoreA)+' '+x.away)):vNote('Nenhum encontro encontrado nas rodadas anteriores disponíveis.'),vLink('#/historico','Consultar os Anais →')))
+ tab==='Projeções'&&vBox('Simulação',forecast),tab==='Projeções'&&model&&V(Daily35,{model}),tab==='Histórico'&&vBox('Encontros anteriores · 2026/27',!history?vNote('Consultando rodadas…'):history.length?history.map(x=>vNote(x.period+' · '+x.home+' '+vFmt(x.scoreH)+' × '+vFmt(x.scoreA)+' '+x.away)):vNote('Nenhum encontro encontrado nas rodadas anteriores disponíveis.'),vLink('#/historico','Consultar os Anais →')))
 }
 function VForm({team}){
  const {cal,live,rank}=vUse(),[history,H]=useState([]);
