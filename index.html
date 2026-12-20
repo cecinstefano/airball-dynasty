@@ -18223,7 +18223,16 @@ const AirBallTradeRules=(()=>{
         const raw=vAvg(p)??undefined;
         const games=number(p.currentSeasonGames??p.current_season_games);
         const season=number(p.currentAvgSeasonId);
-        if(raw!==undefined&&games!==0&&(season===null||season===2027))return {value:round(raw),source:'Média atual ESPN · 2026–27'};
+        if(raw!==undefined&&games!==0&&(season===null||season===2027)){
+        const previous=number(p.avg2025),previousSeason=number(p.avgSeasonId);
+        if(games>0&&games<10&&previous!==null&&(previousSeason===null||previousSeason===2026)){
+            const mean=(raw+previous)/2;
+            const value=Math.sign(mean)*Math.round((Math.abs(mean)+Number.EPSILON*Math.abs(mean))*10)/10;
+            const fmt=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2});
+            return {value,source:games+' '+(games===1?'jogo':'jogos')+' · ('+fmt(raw)+' + '+fmt(previous)+') ÷ 2',adjusted:true};
+        }
+        return {value:round(raw),source:'Média atual ESPN · 2026–27'};
+    }
         for(const key of getPlayerProjectionKeyCandidates(name)){
             const rows=YAHOO_AVG_PROJECTIONS_2026_27.filter(r=>r.key===key&&Number.isFinite(Number(r.avg))&&Number(r.avg)>0),exact=rows.filter(r=>r.team===team),match=exact.length===1?exact[0]:rows.length===1?rows[0]:null;
             if(match)return {value:round(Number(match.avg)),source:'Projeção Yahoo · sem média atual'};
@@ -18352,7 +18361,7 @@ function HonestometroPage({market}={}) {
             id,
             name,
             fantasyPoints,
-            averageSource: average.source,
+            averageSource: average.source, adjusted44:average.adjusted,
             currentSeasonGames: p.currentSeasonGames ?? p.current_season_games ?? null,
             totalPoints: Number(totalPoints.toFixed ? totalPoints.toFixed(1) : totalPoints),
             position,
@@ -18393,7 +18402,7 @@ function HonestometroPage({market}={}) {
             if (normalized.length) {
                 setPlayers(normalized);
                 setDataLive(true);
-                setDataStatus(`${normalized.length} jogadores carregados • Média atual ESPN 2026–27; sem média atual: projeção Yahoo`);
+                setDataStatus(`${normalized.length} jogadores carregados • Até o 9º jogo, média das duas temporadas`);
             }
             else {
                 setDataStatus('API conectada, mas sem jogadores válidos');
@@ -18669,7 +18678,7 @@ function HonestometroPage({market}={}) {
             const pickInfo = isPickAsset(p) ? ` | equivale a ${p.projectedPlayerName}` : '';
             return `• ${p.name} — AVG ${c.rawAvg}${totalInfo}${floorNote}${pickInfo} × ${c.multiplierLabel} = ${c.value}`;
         }).join('\n') : '• Nenhum ativo';
-        return `⚖️ HONESTÔMETRO AIRBALL\n\nBase: média atual ESPN 2026–27; sem média atual, projeção Yahoo.\n\nRegras: piso ${FLOOR_AVG} pts, multiplicadores por AVG, compensação de ${SLOT_COMPENSATION} pts por slot de diferença, aprovação se diferença < ${APPROVAL_LIMIT}% e regra especial 1x1: se a diferença de AVG for menor que 3 fantasy points, a troca é aceita. Picks R1-R10 valem o jogador projetado na posição do board e só são válidas com a mesma quantidade de picks e jogadores dos dois lados.\n\n${teamA}\n${getTradeGmLabel(teamA)}\nenvia:\n${list(sideA)}\nSubtotal jogadores: ${playerSubtotalA}\nCompensação de slot: +${slotCompA}\nTotal: ${totalA}\n\n${teamB}\n${getTradeGmLabel(teamB)}\nenvia:\n${list(sideB)}\nSubtotal jogadores: ${playerSubtotalB}\nCompensação de slot: +${slotCompB}\nTotal: ${totalB}\n\nDiferença: ${diffPct}%${oneForOneAvgDiff !== null ? `\nDiferença de AVG 1x1: ${oneForOneAvgDiff}` : ''}\nResultado: ${verdict.label}\nParecer: ${verdict.note}\n\nApós o acordo, publique o comprovante no grupo e finalize na ESPN.`;
+        return `⚖️ HONESTÔMETRO AIRBALL\n\nBase: De 1 a 9 jogos, a base é (média atual + média de 2025/26) ÷ 2. A partir do 10º jogo ou sem média anterior, vale a média atual. Sem média atual, usamos a projeção Yahoo.\n\nRegras: piso ${FLOOR_AVG} pts, multiplicadores por AVG, compensação de ${SLOT_COMPENSATION} pts por slot de diferença, aprovação se diferença < ${APPROVAL_LIMIT}% e regra especial 1x1: se a diferença de AVG for menor que 3 fantasy points, a troca é aceita. Picks R1-R10 valem o jogador projetado na posição do board e só são válidas com a mesma quantidade de picks e jogadores dos dois lados.\n\n${teamA}\n${getTradeGmLabel(teamA)}\nenvia:\n${list(sideA)}\nSubtotal jogadores: ${playerSubtotalA}\nCompensação de slot: +${slotCompA}\nTotal: ${totalA}\n\n${teamB}\n${getTradeGmLabel(teamB)}\nenvia:\n${list(sideB)}\nSubtotal jogadores: ${playerSubtotalB}\nCompensação de slot: +${slotCompB}\nTotal: ${totalB}\n\nDiferença: ${diffPct}%${oneForOneAvgDiff !== null ? `\nDiferença de AVG 1x1: ${oneForOneAvgDiff}` : ''}\nResultado: ${verdict.label}\nParecer: ${verdict.note}\n\nApós o acordo, publique o comprovante no grupo e finalize na ESPN.`;
     };
     const copyResult = async () => {
         const text = exportText();
@@ -18682,35 +18691,61 @@ function HonestometroPage({market}={}) {
             window.prompt('Copie o resultado:', text);
         }
     };
-    const printResultCard = async () => {
-        if (!resultCardRef.current || printing)
-            return;
-        setPrinting(true);
-        try {
-            if (window.html2canvas) {
-                const canvas = await window.html2canvas(resultCardRef.current, {
-                    onclone: doc=>doc.querySelector('.arCapture').classList.add('arExport'),
-                    backgroundColor:'#1c1a2b',
-                    scale: 2.5,
-                    useCORS: true,
-                    logging: false
-                });
-                const link = document.createElement('a');
-                link.download = `honestometro-${safeFileName(teamA)}-x-${safeFileName(teamB)}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-            }
-            else {
-                window.print();
-            }
+    const [export45,setExport45]=useState(null);
+    useEffect(()=>()=>{if(export45?.url)URL.revokeObjectURL(export45.url)},[export45]);
+    const reason45=()=>!pickStructureValid?'Quantidades de picks e jogadores incompatíveis':oneForOneException?'Regra 1 × 1 · diferença de '+num(oneForOneAvgDiff)+' AVG':diffPct<APPROVAL_LIMIT?'Diferença abaixo de '+APPROVAL_LIMIT+'%':'A diferença precisa ficar abaixo de '+APPROVAL_LIMIT+'%';
+    const save45=async ext=>{
+      if(printing||!sideA.length||!sideB.length)return;
+      setPrinting(true);setExport45(null);
+      try{
+        const sides=[[market?.nameA||teamA,sideA,slotCompA,totalA],[market?.nameB||teamB,sideB,slotCompB,totalB]];
+        const images=new Map();
+        const load=url=>{if(!url||images.has(url))return;images.set(url,null);return new Promise(done=>{
+          const im=new Image();im.crossOrigin='anonymous';
+          const timer=setTimeout(()=>{im.onload=null;done()},4200);
+          im.onload=()=>{clearTimeout(timer);images.set(url,im);done()};im.onerror=()=>{clearTimeout(timer);done()};im.src=url
+        })};
+        const crest=n=>getTeam(n)?.logo;
+        await Promise.all(sides.flatMap(([name,ps])=>[load(crest(name)),...ps.map(p=>load(p.photoUrl))]));
+        const canvas=document.createElement('canvas'),H=322+sides.reduce((v,[,ps,comp])=>v+204+ps.length*126+(comp?62:0),0);
+        canvas.width=1080;canvas.height=H;
+        const c=canvas.getContext('2d'),white='#f8f8ff',gray='#bdc1d7',gold='#ffac68',pass=verdict.cls==='good',accent=pass?'#abf980':'#ff8094';
+        const box=(x,y,w,h,bg,r=0)=>{c.fillStyle=bg;c.beginPath();if(r&&c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fill()};
+        const txt=(str,x,y,size,col,max,weight=700,align='left')=>{c.font=weight+' '+size+'px Arial, sans-serif';c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.fillText(String(str),x,y,max)};
+        const icon=(url,x,y,s,name,logo=false)=>{const img=images.get(url);c.save();c.beginPath();c.arc(x,y,s/2,0,2*Math.PI);c.fillStyle='#353654';c.fill();if(!logo)c.clip();
+        if(img){const scale=s/Math.max(img.width,img.height),w=img.width*scale,h=img.height*scale;c.drawImage(img,x-w/2,y-h/2,w,h)}
+        else txt(name.split(/\s+/).slice(0,2).map(a=>a[0]).join('').toUpperCase(),x,y,30,white,s-8,800,'center');c.restore()};
+        box(0,0,1080,H,'#0d0d1c');box(0,0,1080,9,gold);
+        txt('HONESTÔMETRO',44,60,45,white,560,900);txt('AIRBALL  /  DYNASTY LEAGUE',1036,60,23,gold,430,800,'right');
+        box(36,108,1008,136,pass?'#17332e':'#401e30',22);
+        txt(verdict.label.toUpperCase(),64,157,52,accent,610,900);txt(reason45(),65,209,25,white,670,500);
+        txt(num(diffPct)+'%',1012,158,45,accent,255,800,'right');txt('DIFERENÇA',1012,209,21,gray,250,700,'right');
+        let y=270;
+        for(const [name,ps,comp,total] of sides){
+          const height=180+126*ps.length+(comp?62:0);
+          box(36,y,1008,height,'#191a30',22);
+          icon(crest(name),103,y+56,78,name,true);
+          txt('ENVIA',166,y+34,21,gold,660);txt(name,166,y+75,36,white,800);y+=108;
+          for(const p of ps){
+            const v=calcPlayer(p);
+            box(58,y,964,124,'#22243e',12);icon(p.photoUrl,122,y+61,92,p.name);
+            txt(p.name,192,y+39,36,white,640);
+            txt(num(v.rawAvg)+' Fpts'+(v.rawAvg<v.effectiveAvg?' → '+num(v.effectiveAvg):'')+'  ×  '+v.multiplier.toFixed(2).replace('.',',')+(p.adjusted44?'   ·   Média ajustada':''),192,y+86,26,gray,634,500);
+            txt(num(v.value),990,y+63,42,white,150,800,'right');y+=126;
+          }
+          if(comp){txt('Compensação por vagas livres',76,y+33,26,gray,700);txt('+'+num(comp),990,y+33,29,white,200,700,'right');y+=62}
+          txt('TOTAL ENVIADO',76,y+36,23,gold,550);txt(num(total),990,y+36,38,gold,340,800,'right');y+=96
         }
-        catch (e) {
-            window.print();
-        }
-        finally {
-            setPrinting(false);
-        }
+        txt('TEMPORADA 2026/27',46,H-32,21,gray,450);
+        txt(new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' BRT',1034,H-32,21,gray,510,500,'right');
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,ext==='jpg'?'image/jpeg':'image/png',.96));
+        if(!blob)throw Error();
+        const url=URL.createObjectURL(blob),name='honestometro-'+safeFileName(sides[0][0])+'-x-'+safeFileName(sides[1][0])+'-'+verdict.label.toLowerCase()+'.'+ext;
+        setExport45({url,name,sideA,sideB,teamA,teamB});
+        const link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+      }catch{setExport45({error:true})}finally{setPrinting(false)}
     };
+
     const clearTrade = () => { setSideA([]); setSideB([]); setTeamA('Time A'); setTeamB('Time B'); setQueryA(''); setQueryB(''); setManualA(''); setManualB(''); setSelectedA(null); setSelectedB(null); };
     const el=React.createElement,clean={'data-html2canvas-ignore':'true'},num=n=>Number(n).toFixed(1).replace('.',',');
     const ready=!!(sideA.length&&sideB.length);
@@ -18723,7 +18758,7 @@ function HonestometroPage({market}={}) {
           onKeyDown:e=>{if(e.key==='Escape')setQuery('');if(e.key==='Enter'&&query.trim()){e.preventDefault();add(choice)}}}),
         el('button',{disabled:!query.trim()||!!market&&!choice,onClick:()=>add(choice),'aria-label':'Adicionar ao time '+key},'+'),
         query.trim()&&el('div',{className:'arMenu'},suggestions.length?suggestions.map(p=>el('button',{key:p.id,onClick:()=>add(p)},
-          el(PlayerPhoto,{player:p,size:38}),el('span',null,el('b',null,p.name),el('small',null,[p.fantasyTeam,p.position,p.draftOverall?'Pick '+p.draftOverall:''].filter(Boolean).join(' · '))),el('b',null,num(p.fantasyPoints)))):market?el('button',{disabled:true},'Nenhum jogador desta franquia'):el('button',{onClick:()=>add()},'Adicionar manualmente com piso de '+FLOOR_AVG+' pts')));
+          el(PlayerPhoto,{player:p,size:38}),el('span',null,el('b',null,p.name),el('small',null,[p.fantasyTeam,p.position,p.adjusted44?'Média ajustada':'',p.draftOverall?'Pick '+p.draftOverall:''].filter(Boolean).join(' · '))),el('b',null,num(p.fantasyPoints)))):market?el('button',{disabled:true},'Nenhum jogador desta franquia'):el('button',{onClick:()=>add()},'Adicionar manualmente com piso de '+FLOOR_AVG+' pts')));
       return el('section',{className:'arPanel ar'+key},
        el('div',{className:'arTeam'},getTeam(team).logo&&!getTeam(team).logo.endsWith('default-team.png')?el(TeamLogo,{team,size:54}):el('b',{className:'arLetter'},key),
          el('div',null,el('input',{...clean,readOnly:!!market,value:team,'aria-label':'Nome do time '+key,onChange:e=>setTeam(e.target.value),onFocus:e=>e.target.select()}),
@@ -18733,7 +18768,7 @@ function HonestometroPage({market}={}) {
         return el('div',{key:p.id,className:'arAthlete'},
         el('button',{...clean,className:'arRemove','aria-label':'Remover '+p.name,onClick:()=>removePlayer(key,p.id)},'×'),
         el(PlayerPhoto,{player:p,size:128}),el('b',null,p.name),
-        el('small',{title:p.averageSource||'Valor manual'},num(c.rawAvg)+' Fpts'+(c.rawAvg<c.effectiveAvg?' → '+num(c.effectiveAvg):'')+' × '+c.multiplier.toFixed(2).replace('.',',')),
+        p.adjusted44&&el('small',{style:{color:'#ffb476',whiteSpace:'normal',fontSize:11}},p.averageSource),el('small',{title:p.averageSource||'Valor manual'},num(c.rawAvg)+' Fpts'+(c.rawAvg<c.effectiveAvg?' → '+num(c.effectiveAvg):'')+' × '+c.multiplier.toFixed(2).replace('.',',')),
         el('strong',null,num(c.value)))
        }):el('div',{className:'arEmpty'},el('span',null,'＋'),'Adicione o primeiro jogador')),
        input,comp>0&&side.length>0&&el('div',{className:'arComp'},'Vagas livres +'+num(comp)),
@@ -18750,9 +18785,10 @@ function HonestometroPage({market}={}) {
         el('span',null,!ready?'Selecione jogadores dos dois times':!pickStructureValid?pickStructureNote:oneForOneException?'Regra 1 × 1 · diferença de '+num(oneForOneAvgDiff)+' AVG':diffPct<APPROVAL_LIMIT?'Diferença abaixo de '+APPROVAL_LIMIT+'%':'A diferença precisa ficar abaixo de '+APPROVAL_LIMIT+'%'))),
       el('div',{className:'arTools'},market&&el('button',{className:'send32',disabled:market.busy||!ready||verdict.cls!=='good',onClick:()=>market.send(sideA,sideB)},market.parent?'Enviar contraproposta':'Enviar proposta'),el('span',{className:dataLive?'arOnline':''},dataLive?'ESPN · 2026/27':dataStatus),
        el('button',{disabled:!ready,onClick:copyResult},copied?'Copiado!':'Copiar resultado'),
-       el('button',{disabled:!ready||printing,onClick:printResultCard},printing?'Gerando…':'Salvar imagem')),
+       ...['png','jpg'].map(ext=>el('button',{key:ext,disabled:!ready||printing,onClick:()=>save45(ext)},printing?'Gerando…':'Salvar '+ext.toUpperCase()))),
+      export45?.error?el('p',{role:'alert'},'Não foi possível gerar a imagem. Tente novamente.'):export45?.sideA===sideA&&export45.sideB===sideB&&export45.teamA===teamA&&export45.teamB===teamB&&el('div',{style:{textAlign:'center',padding:'12px'}},el('a',{href:export45.url,target:'_blank',rel:'noopener',style:{color:'#ffbc82'}},'Abrir imagem para salvar ou compartilhar')),
       el('details',null,el('summary',null,'Como é calculado?'),ready&&el('p',null,verdict.note),
-       el('p',null,'Usamos a média atual da ESPN ou, se ela faltar, a projeção Yahoo. Aplicamos um piso de '+FLOOR_AVG+' pontos e o multiplicador da faixa. Cada vaga livre soma '+SLOT_COMPENSATION+' pontos.'),
+       el('p',null,'De 1 a 9 jogos, a base é (média atual + média de 2025/26) ÷ 2. A partir do 10º jogo ou sem média anterior, vale a média atual. Sem média atual, usamos a projeção Yahoo. Aplicamos um piso de '+FLOOR_AVG+' pontos e o multiplicador da faixa. Cada vaga livre soma '+SLOT_COMPENSATION+' pontos.'),
        el('p',null,'A diferença percentual usa o maior total como base. A troca passa abaixo de '+APPROVAL_LIMIT+'%. No 1 × 1, também passa se a diferença de AVG for menor que 3. A busca por número da pick encontra o jogador draftado.'),
        el('div',{className:'arBands'},MULTIPLIERS.map(r=>el('span',{key:r.label},r.label+' × '+r.mult.toFixed(2))))));
 }
@@ -23260,7 +23296,7 @@ function PulseCalculatorPage({players,status,toggle,favorites}){
             (!anchor||search)?pe('div',{className:'pc-search-results',role:'group','aria-label':'Jogadores para buscar trocas'},matches.map(p=>pe('button',{type:'button',key:p.id,onClick:()=>choose(p)},photo(p),pe('span',null,pe('strong',null,p.name),pe('small',null,p.team)),pe('span',null,'HT '+PulseData.fmt(p.projection)))),!matches.length?pe('p',null,status==='loading'?'Carregando jogadores…':'Nenhum jogador encontrado.'):null):null,
             anchor?pe('div',{className:'pc-anchor'},photo(anchor),pe('div',null,pe('strong',null,anchor.name),pe(PulseTeam,{player:anchor}),pe('p',null,PulseData.key(anchor.team)===PulseData.key(ownTeam)?'Você oferece este jogador. As sugestões incluem parceiros de outras franquias.':'Você recebe este jogador. No 3x2, entra também um companheiro do elenco dele.')),pe('dl',null,[['AVG Honestômetro',anchor.fantasyPoints],['Atual',anchor.current],['Hashtag',anchor.projection]].map(([label,v])=>pe('div',{key:label},pe('dt',null,label),pe('dd',null,PulseData.fmt(v))))),pe('button',{type:'button',onClick:()=>{setSelected('');setSecondId('');setSecondQuery('');setSearch('');}},'Trocar jogador')):null,
             receiving?pe('div',{className:'pc-second-target'},pe('h4',null,'SEGUNDO ALVO · OPCIONAL'),pe('p',null,'Selecione outro jogador de '+anchor.team+' para receber os dois juntos em uma troca 2x2 ou 3x2.'),secondTarget?pe('div',{className:'pc-anchor'},photo(secondTarget),pe('div',null,pe('strong',null,secondTarget.name),pe('small',null,'Honestômetro '+PulseData.fmt(secondTarget.fantasyPoints)+' · Hashtag '+PulseData.fmt(secondTarget.projection))),pe('button',{type:'button',onClick:()=>{setSecondId('');setSecondQuery('');},'aria-label':'Remover segundo alvo '+secondTarget.name},'Remover segundo alvo')):pe(React.Fragment,null,pe('label',{className:'pc-search-label'},'Buscar segundo alvo',pe('input',{type:'search',value:secondQuery,onChange:ev=>setSecondQuery(ev.target.value),'aria-label':'Buscar segundo alvo',placeholder:'Outro jogador do mesmo time…'})),pe('div',{className:'pc-search-results',role:'group','aria-label':'Segundo alvo do mesmo time'},secondOptions.map(p=>pe('button',{type:'button',key:p.id,onClick:()=>{setSecondId(p.id);setSecondQuery('');setFormat(f=>['2x2','3x2'].includes(f)?f:'all');},'aria-label':'Adicionar segundo alvo '+p.name},photo(p),pe('span',null,pe('strong',null,p.name),pe('small',null,p.team)),pe('span',null,'HT '+PulseData.fmt(p.projection)))),!secondOptions.length?pe('p',null,'Nenhum companheiro encontrado.'):null))):null,
-            pe('details',{className:'pc-rules'} ,pe('summary',null,'Critérios do Honestômetro'),pe('p',null,'Mesma base da aba Honestômetro: média atual da temporada 2026–27 do Worker ESPN; sem média atual, projeção Yahoo. Piso 20, multiplicadores por faixa e compensação de 20 por slot de diferença. Aprovação abaixo de 10% ou, no 1x1, diferença de AVG menor que 3. Hashtag mede o potencial do pacote, sem substituir a regra de aprovação.'))),
+            pe('details',{className:'pc-rules'} ,pe('summary',null,'Critérios do Honestômetro'),pe('p',null,'De 1 a 9 jogos, a base é (média atual + média de 2025/26) ÷ 2. A partir do 10º jogo ou sem média anterior, vale a média atual. Sem média atual, usamos a projeção Yahoo. Piso 20, multiplicadores por faixa e compensação de 20 por slot de diferença. Aprovação abaixo de 10% ou, no 1x1, diferença de AVG menor que 3. Hashtag mede o potencial do pacote, sem substituir a regra de aprovação.'))),
         busy?pe('p',{className:'pc-panel',role:'status','aria-live':'polite'},progress):null,error?pe('p',{className:'pc-panel',role:'alert'},error):null,
         !busy&&result?pe('section',{className:'pc-results','aria-label':'Sugestões de trocas válidas'},pe('div',{className:'pc-results-heading'},pe('h3',null,'SUGESTÕES APROVADAS'),pe('p',null,result.validCount.toLocaleString('pt-BR')+' pacotes válidos · '+result.evaluated.toLocaleString('pt-BR')+' combinações avaliadas · exibindo '+Math.min(visible,result.rows.length)+' de até 100 melhores')),!result.rows.length?pe('p',{className:'pc-panel'},'Nenhuma troca aprovada para este jogador e formato com os dados disponíveis.'):null,
             result.rows.slice(0,visible).map((r,i)=>pe('article',{className:'pc-proposal',key:r.key},pe('header',null,pe('span',{className:'pc-format'},r.format),pe('h4',null,r.partner),pe('span',{className:'pc-approved'},'✓ Aprovada · '+PulseData.fmt(r.check.diffPct)+'%')),pe('div',{className:'pc-package-grid'},pe('section',null,pe('h5',null,'VOCÊ ENVIA'),r.sent.map(member)),pe('section',null,pe('h5',null,'VOCÊ RECEBE'),r.received.map(member))),pe('div',{className:'pc-gains'},metric('Saldo Hashtag · recebido − enviado',r.hashtagGain,true),metric('Potencial líquido até o Hashtag',r.potential,true)),pe('details',null,pe('summary',null,'Conferir cálculo'),pe('div',{className:'pc-detail-grid'},pe('p',null,'Enviado: '+PulseData.fmt(r.check.subtotalSent)+' + '+PulseData.fmt(r.check.slotSent)+' de slots = '+PulseData.fmt(r.check.totalSent)),pe('p',null,'Recebido: '+PulseData.fmt(r.check.subtotalReceived)+' + '+PulseData.fmt(r.check.slotReceived)+' de slots = '+PulseData.fmt(r.check.totalReceived)),pe('p',null,'Hashtag enviado / recebido: '+PulseData.fmt(r.hashtagSent)+' / '+PulseData.fmt(r.hashtagReceived)),pe('p',null,'Atual enviado / recebido: '+PulseData.fmt(r.currentSent)+' / '+PulseData.fmt(r.currentReceived))),r.check.oneForOneException?pe('p',null,'Exceção 1x1: diferença de AVG '+PulseData.fmt(r.check.oneForOneAvgDiff)+' (< 3).'):null,pe('small',null,'Potencial líquido = (Hashtag − atual) recebido − (Hashtag − atual) enviado. Saldo Hashtag é a diferença bruta; a compensação de slots vale apenas no Honestômetro.')))),
