@@ -10619,6 +10619,26 @@ input::placeholder,textarea::placeholder{color:#aaa5bb}
 .fc43 .fscenario:has(button){position:sticky;top:84px;z-index:2;box-shadow:0 8px 25px #06091299}
 @media(max-width:850px){.fc43 .fscenario:has(button){top:67px;padding:7px}.fc43 .fscenario:has(button) .fmetric span{display:none}.fc43 .fscenario:has(button) .fmetric{padding:6px}.fc43 .fscenario:has(button) .fmetrics{margin-top:4px}.fc43 .fscenario:has(button) .fmetric b{font-size:16px;margin:0}.fc43 .fscenario:has(button) .fflex{gap:5px}}
 .fc43 .fpick{scroll-margin-top:330px}
+</style><style>.g46 .abBar>div{align-items:center}.g46 .page46{min-width:42px;text-align:center;font-size:13px;font-weight:700;color:#ded7f2;font-variant-numeric:tabular-nums}
+.g46 .rail46{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;touch-action:pan-y pinch-zoom}
+.g46 .card46{display:block;text-decoration:none;padding:12px;transition:box-shadow .15s}
+.g46 .card46:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #ff974e}
+.g46 .card46 .side46{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:6px;min-height:39px;align-items:center}
+.g46 .card46 .side46+.side46{border-top:1px solid #ffffff12}
+.g46 .name46{font:600 13px/1.22 Inter,Arial,sans-serif;overflow-wrap:anywhere}
+.g46 .vscore{font-size:17px;white-space:nowrap}
+.g46 .hint46,.g46 .odds46{font:600 11px/1.25 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#c0b9d3;min-width:52px;text-align:center}
+.g46 .odds46{background:#ffffff0b;border-radius:7px;padding:4px 2px}
+.g46 .lead46{background:#53e2b219;color:#85eac7}
+.g46 .hint46{font-size:10px;font-weight:500}
+@media(max-width:1170px){.g46 .rail46{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.g46 .rail46{gap:7px}.g46 .card46{padding:10px 9px}.g46 .card46 .side46{grid-template-columns:26px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 6px;padding:7px 0}.g46 .name46{grid-column:2/4;font-size:12px}.g46 .vscore{grid-column:2;grid-row:2;font-size:16px}.g46 .odds46{grid-column:3;grid-row:2;font-size:10px;min-width:46px}.g46 .card46 .side46>:first-child{grid-row:1/3}.g46 .abBar>div{gap:2px}.g46 .page46{min-width:32px;font-size:11px}.g46 .abBar h2{line-height:1.25}.g46 .card46 b{font-size:9px}.g46 .hint46{font-size:9px;min-width:44px}}
+@media(max-width:375px){.g46 .card46 .side46{gap:3px}.g46 .card46{padding:8px 6px}.g46 .vscore{font-size:14px}.g46 .odds46{min-width:42px;font-size:9px}.g46 .card46 b{letter-spacing:0}}
+</style><style>
+.g46 .abGame b.projection47:before{display:none;content:none}
+.g46 .abGame b.projection47{color:#c8c0dc;line-height:inherit}
+.g46 .abBar>div{gap:7px}
+@media(max-width:375px){.g46 .card46>div:first-child{gap:2px}.g46 .card46>div:first-child b{font-size:8.5px;letter-spacing:.1px}}
 </style></head>
 <body>
 <div id="root"></div>
@@ -14926,11 +14946,31 @@ function ABBoard({feed,small=false}){
  !small&&!week&&h('p',{className:'abNote'},'V e D = vitórias e derrotas · AP% = aproveitamento · PF e PS = pontos feitos e sofridos · Saldo = PF − PS.'))
 }
 function ABGames({feed}){
- const h=elA,ref=React.useRef(null),games=feed.payload?liveCarouselRows(feed.payload,feed.calendar):[];
- const {fav,live}=vUse();games.sort((a,b)=>+vIs(b,fav)-+vIs(a,fav));const span=games[0]?.dateRange; const move=d=>{const r=ref.current,w=r.firstChild.offsetWidth+12;r.scrollTo({left:d===1&&r.scrollLeft+r.clientWidth>=r.scrollWidth-2?0:d===-1&&r.scrollLeft<2?r.scrollWidth:r.scrollLeft+w*d,behavior:'smooth'})};
- return h('section',{className:'abGames'},h('div',{className:'abBar'},h('h2',null,'Rodada '+(feed.payload?.matchupPeriodId||'')+(span?.includes(' – ')?' – '+span.replace(' – ',' até '):'')),h('small',null,abStamp(feed)),games.length>0&&h('div',null,...[-1,1].map(d=>h('button',{key:d,'aria-label':d===1?'Próximo confronto':'Confronto anterior',onClick:()=>move(d)},d===1?'›':'‹')))),
- h('div',{className:'abRail',ref,key:fav},...games.map(m=>h('div',{className:'abGame'+(vIs(m,fav)?' vfav':''),key:m.id},h('div',null,h('b',{className:!feed.error&&m.status==='AO VIVO'?'vlive':''},feed.error?'ÚLTIMA LEITURA':m.status),null),...[[m.home,m.scoreH,m.scoreA],[m.away,m.scoreA,m.scoreH]].map(([team,v,o])=>h('div',{key:team,className:v<o?'vbehind':''},h('a',{href:vUrl(live,m)},h(TeamLogo,{team,size:25}),getTeam(team).name),h(VScore,{n:v}))),h('a',{className:'vcover',href:vUrl(live,m),'aria-label':'Game Center · '+m.home+' × '+m.away})))))
+ const h=elA,s=vUse(),{fav,live,matches,cal}=s,[page,setPage]=useState(0),touch=React.useRef(null);
+ const games=React.useMemo(()=>[...matches].sort((a,b)=>+vIs(b,fav)-+vIs(a,fav)),[matches,fav]);
+ const [size47,resize47]=useState(()=>window.matchMedia('(max-width: 767px)').matches?2:4);
+ useEffect(()=>{const query=window.matchMedia('(max-width: 767px)'),change=()=>{resize47(query.matches?2:4);setPage(0)};query.addEventListener('change',change);return()=>query.removeEventListener('change',change)},[]);
+ const count=Math.max(1,Math.ceil(games.length/size47)),current=Math.min(page,count-1),move=d=>setPage(x=>(Math.min(x,count-1)+d+count)%count);
+ useEffect(()=>setPage(0),[fav,live]);
+ const span=games[0]?.dateRange,w=cal.weeks.find(x=>x.number===live);
+ const start=e=>{touch.current=e.touches.length===1?e.touches[0]:null};
+ const end=e=>{const t=touch.current;touch.current=null;if(!t||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-t.clientX,dy=e.changedTouches[0].clientY-t.clientY;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)};
+ return h('section',{className:'abGames g46','aria-label':'Confrontos da rodada',onKeyDown:e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}},
+ h('div',{className:'abBar'},h('h2',null,'Rodada '+(feed.payload?.matchupPeriodId||'')+(span?.includes(' – ')?' – '+span.replace(' – ',' até '):'')),h('small',null,abStamp(feed)),count>1&&h('div',null,h('button',{'aria-label':'Página anterior',onClick:()=>move(-1)},'‹'),h('button',{'aria-label':'Próxima página',onClick:()=>move(1)},'›'))),
+ h('div',{className:'rail46',onTouchStart:start,onTouchEnd:end,onTouchCancel:()=>touch.current=null},...games.slice(current*size47,(current+1)*size47).map(m=>h(Game46,{key:live+'-'+m.id,m,w}))))
 }
+function Game46({m,w}){
+ const h=elA,s=vUse(),{feed,live,fav}=s;
+ const prediction=React.useMemo(()=>vModel(m,s,w),[m.home,m.away,m.scoreH,m.scoreA,m.status,s.people,w,feed.error,live,s.locks,s.cal,feed.payload?.scoringPeriodId,Math.floor(Date.now()/60000)]);
+ const teams=[m.home,m.away],scores=[m.scoreH,m.scoreA],odds=teams.map((_,i)=>prediction?chance36(prediction.chance[i]):'');
+ const label=teams.map((t,i)=>getTeam(t).name+' '+vFmt(scores[i])+(odds[i]?', '+odds[i]+' de vitória':'')).join(' contra ');
+ return h('a',{href:vUrl(live,m),className:'abGame card46'+(vIs(m,fav)?' vfav':''),'aria-label':'Game Center · '+label},
+ h('div',null,h('b',{className:!feed.error&&m.status==='AO VIVO'?'vlive':''},feed.error?'ÚLTIMA LEITURA':m.status),prediction&&h('b',{className:'projection47'},'PROJEÇÃO')),
+ ...teams.map((team,i)=>h('div',{key:team,className:'side46'+(scores[i]<scores[1-i]?' vbehind':'')},
+ h(TeamLogo,{team,size:26}),h('span',{className:'name46'},getTeam(team).name),h(VScore,{n:scores[i]}),
+ prediction&&h('span',{className:'odds46'+(prediction.chance[i]>prediction.chance[1-i]?' lead46':''),title:odds[i]+' de chance de vitória'},odds[i]))))
+}
+
 function ABStories({all=false}){const {fav}=vUse(),favName=getTeamNameFromRouteSlug(fav)||'';
  const h=elA,items=[[duoNews,{}],[round8News,{photoUrl:round8News.img}],[PN36,{photoUrl:PN36.img}],[NQ_NEWS,NQ_PLAYERS[2]],[GA_NEWS,GA_PLAYERS[0]],[R7_NEWS,{photoUrl:'./assets/news/setima-rodada/capa.jpg'}],[DB_NEWS,DB_PLAYERS[0]],[YW_NEWS,YW_PLAYERS[0]],[PW_NEWS],[SG_NEWS],[WP_NEWS],[R5_NEWS],[R4_NEWS],[R2_NEWS],[GW_NEWS],[R1_NEWS],[HN_NEWS],[BM_NEWS]];
  const links=items.map(([n,p])=>[n.route,n.title,p?.photoUrl]);
@@ -24089,10 +24129,10 @@ function vSession(feed,page){
  const pick=t=>{select(t);visit(true);vSave('team',t);vSave('seen',true)};
  const live=feed.payload?.matchupPeriodId,cal=feed.calendar?.weeks?.[0]?.pairs?feed.calendar:vSchedule;
  const matches=React.useMemo(()=>feed.payload?liveCarouselRows(feed.payload,cal):[],[feed.payload,cal]);
- useEffect(()=>{if(!['GM','GAME','CALENDÁRIO','JOGADORES','POWER','PROFILE','RADAR','COMPARE'].includes(page))return;let ok=true;function get(){if(document.hidden)return;vLoad('/players',180000).then(d=>{if(ok){update(vPlayers(d));gmGet('stats').then(stats=>{if(ok)update(vPlayers(d,stats))});error(false)}}).catch(()=>ok&&error(true))}get();const id=setInterval(get,180000);return()=>{ok=false;clearInterval(id)}},[page]);
+ useEffect(()=>{if(!['HOME','GM','GAME','CALENDÁRIO','JOGADORES','POWER','PROFILE','RADAR','COMPARE'].includes(page))return;let ok=true;function get(){if(document.hidden)return;vLoad('/players',180000).then(d=>{if(ok){update(vPlayers(d));gmGet('stats').then(stats=>{if(ok)update(vPlayers(d,stats))});error(false)}}).catch(()=>ok&&error(true))}get();const id=setInterval(get,180000);return()=>{ok=false;clearInterval(id)}},[page]);
  useEffect(()=>{if(!live||feed.error)return;for(const m of matches){if(m.scoreH==null||m.scoreA==null||m.status==='AGENDADO')continue;const k='log'+live+vKey(m.home),log=vRead(k,[]),last=log.at(-1);if(!last||last[1]!==m.scoreH||last[2]!==m.scoreA){log.push([Date.parse(feed.payload.updatedAt)||Date.now(),m.scoreH,m.scoreA]);vSave(k,log.slice(-600))}}},[matches,live,feed.error]);
  const [locks,setLocks]=useState(null);
- useEffect(()=>{if(!live||!['GAME','CALENDÁRIO','GM'].includes(page))return;let active=true;
+ useEffect(()=>{if(!live||!['HOME','GAME','CALENDÁRIO','GM'].includes(page))return;let active=true;
  function read(){if(document.hidden)return;const now=Date.now(),day=MP.day(now);
  const today=cal.games?.filter(g=>g.date===day)||[];
  if(today.some(g=>Date.parse(g.utc)<=now)&&today.some(g=>Date.parse(g.utc)>now))vLoad('/week-recap?week='+live,60000).then(r=>{if(active&&r.matchupPeriodId===live)setLocks(r)}).catch(()=>{})}
